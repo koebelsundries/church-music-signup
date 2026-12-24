@@ -483,11 +483,33 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       return '';
     }
   }
+  const demoPdfBlobCache = {};
+  function blobUrlFromPdfDataUrl(dataUrl) {
+    const base64 = dataUrlToBase64(dataUrl);
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  }
   function safePdfUrl(url) {
     const raw = String(url || '').trim();
     if (!raw) return '';
     if (/^blob:/i.test(raw)) return raw;
     if (/^data:application\/pdf[;,]/i.test(raw)) return raw;
+    return safeHttpUrl(raw);
+  }
+  function viewablePdfUrl(setlist) {
+    const raw = String((setlist && setlist.pdfUrl) || '').trim();
+    if (!raw) return '';
+    if (/^blob:/i.test(raw)) return raw;
+    if (/^data:application\/pdf[;,]/i.test(raw)) {
+      const key = String(setlist.date || '') + '|' + String(setlist.updatedAt || '') + '|' + raw.length;
+      if (!demoPdfBlobCache[key]) {
+        try { demoPdfBlobCache[key] = blobUrlFromPdfDataUrl(raw); }
+        catch (e) { return ''; }
+      }
+      return demoPdfBlobCache[key];
+    }
     return safeHttpUrl(raw);
   }
   function emptySetlist(date) {
@@ -904,7 +926,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     const setlist = setlistFor(date);
     const text = String(setlist.text || '');
     const hasText = !!text.trim();
-    const pdfHref = safePdfUrl(setlist.pdfUrl);
+    const pdfHref = viewablePdfUrl(setlist);
     const hasPdf = !!pdfHref;
     let body = '';
     if (hasText) body += '<div class="setlist-text">' + linkifySetlistText(text) + '</div>';
