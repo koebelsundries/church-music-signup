@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Music Sign-Up">
+<meta name="theme-color" content="#ECEAE6">
+<title>Church Music Sign-Up</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#ECEAE6;--bg2:#FAFAF8;--bg3:#F2F0EC;--bg4:#E4E2DE;
+  --text:#1A1A2E;--text2:#4A4A6A;--text3:#7A7A96;
+  --accent:#B8860B;--accent2:#3B5998;--accent3:#5A78B0;
+  --green:#3A6B52;--red:#C0392B;--orange:#B8860B;--purple:#6B4A8A;
+  --border:#C8C6C0;--border2:#DAD8D2;--border3:#BBB9B3;
+  --shadow:rgba(26,26,46,0.08);
+  --card-bg:#FAFAF8;--chip-bg:#FAFAF8;--input-bg:#F2F0EC;
+  --tag-bg:#E0E4F0;--tag-c:#3B5998;
+  --cat-bg:#FFF3DE;--cat-c:#B8860B;
+  --note-bg:#FFF3DE;--note-c:#B8860B;
+  --use-bg:#EDE8F5;--use-c:#6B4A8A;
+  --inst-bg:#E0E4EE;--inst-c:#3B5998;
+  --ghost-bg:#DDDBD7;--ghost-c:#4A4A6A;
+  --green-bg:#E0F0E4;--green-c:#3A6B52;
+  --orange-bg:#FFF3DE;--red-bg:#FDEAEA;
+  --overlay:rgba(26,26,46,0.5);--bar-bg:#D6D4CE;
+  --tab-bg:#FAFAF8;--tab-border:#C8C6C0;
+  --preview-bg:#FAFAF8;--hover-bg:#E8E6E2;
+  --piano-bg:#FFF3DE;--piano-c:#B8860B;
+  --sing-bg:#E0E4F0;--sing-c:#3B5998;
+  --drum-bg:#EDE8F5;--drum-c:#6B4A8A;
+  --guitar-bg:#F3E6DC;--guitar-c:#A05A2C;
+  --bass-bg:#E0EEF0;--bass-c:#2A6B78;
+  --sound-bg:#E0F0E4;--sound-c:#3A6B52;
+}
+[data-theme="dark"]{
+  --bg:#1C1C1E;--bg2:#2A2A2E;--bg3:#333338;--bg4:#3A3A40;
+  --text:#E0DED8;--text2:#9A98A8;--text3:#6A6878;
+  --accent:#D4A530;--accent2:#6B8AC4;--accent3:#8AA4D8;
+  --green:#5AAE6A;--red:#E05A4F;--orange:#D4A530;--purple:#8B7ABF;
+  --border:#3A3A42;--border2:#32323A;--border3:#3A3A42;
+  --shadow:rgba(0,0,0,0.35);
+  --card-bg:#2A2A2E;--chip-bg:#333338;--input-bg:#333338;
+  --tag-bg:#282840;--tag-c:#8AA4D8;
+  --cat-bg:#2A2410;--cat-c:#D4A530;
+  --note-bg:#2A2410;--note-c:#D4A530;
+  --use-bg:#2A2238;--use-c:#8B7ABF;
+  --inst-bg:#282840;--inst-c:#8AA4D8;
+  --ghost-bg:#3A3A40;--ghost-c:#9A98A8;
+  --green-bg:#1A3020;--green-c:#5AAE6A;
+  --orange-bg:#2A2410;--red-bg:#2A1818;
+  --overlay:rgba(0,0,0,0.7);--bar-bg:#3A3A42;
+  --tab-bg:#1C1C1E;--tab-border:#3A3A42;
+  --preview-bg:#2A2A2E;--hover-bg:#3A3A40;
+  --piano-bg:#2A2410;--piano-c:#D4A530;
+  --sing-bg:#282840;--sing-c:#8AA4D8;
+  --drum-bg:#2A2238;--drum-c:#8B7ABF;
+  --guitar-bg:#2A2018;--guitar-c:#D4A07A;
+  --bass-bg:#1A2A2E;--bass-c:#6BB8C4;
+  --sound-bg:#1A3020;--sound-c:#5AAE6A;
+}
+html,body{height:100%;height:100dvh;overflow:hidden;background:var(--bg)}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none;transition:background .25s,color .25s}
+#app{width:100%;height:100%;height:100dvh;display:flex;flex-direction:column;min-height:0}
+.header{flex-shrink:0;width:100%;max-width:500px;margin:0 auto;position:relative;z-index:100;
+  background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}
+.app-main{flex:1;min-height:0;width:100%;max-width:500px;margin:0 auto;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 24px}
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-icon{width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;
+  box-shadow:0 1px 3px var(--shadow);background:var(--card-bg)}
+.logo{font-family:'DM Serif Display',serif;font-size:18px;color:var(--accent);letter-spacing:-0.3px;line-height:1.15}
+@media (min-width:420px){.logo{font-size:22px}}
+.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.theme-toggle,.icon-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;
+  font-size:16px;cursor:pointer;line-height:1;color:var(--text2)}
+.icon-btn{font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;padding:6px 8px}
+.identity-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--card-bg);border-radius:10px;padding:10px 12px;margin-bottom:10px;
+  box-shadow:0 1px 3px var(--shadow)}
+.identity-name{font-size:14px;font-weight:600;color:var(--text)}
+.identity-sub{font-size:12px;color:var(--text2);margin-top:1px}
+.banner{font-size:12px;line-height:1.4;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.banner-demo{background:var(--note-bg);color:var(--note-c)}
+.banner-error{background:var(--red-bg);color:var(--red)}
+.practice-notice{background:var(--note-bg);color:var(--note-c);border:1px solid var(--border2);
+  border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;margin-bottom:12px;
+  font-size:13px;line-height:1.45;font-weight:500;box-shadow:0 1px 3px var(--shadow)}
+.practice-notice p+p{margin-top:4px}
+.banner strong{font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.chip{flex-shrink:0;padding:6px 12px;border-radius:20px;border:1.5px solid var(--border);
+  background:var(--chip-bg);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  color:var(--text2);cursor:pointer;white-space:nowrap}
+.chip.active{border-color:var(--accent);background:var(--accent);color:#fff}
+.section-label{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;
+  letter-spacing:0.5px;margin:4px 0 8px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.btn{padding:8px 12px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:600;cursor:pointer}
+.btn-copper{background:var(--accent);color:#fff}
+.btn-navy{background:var(--accent2);color:#fff}
+.btn-ghost{background:var(--ghost-bg);color:var(--ghost-c)}
+.btn-green{background:var(--green-bg);color:var(--green-c)}
+.btn-block{width:100%;padding:12px;font-size:15px;border-radius:10px}
+.card{background:var(--card-bg);border-radius:10px;padding:14px 16px;margin-bottom:10px;
+  box-shadow:0 1px 3px var(--shadow);border-left:3px solid var(--accent2)}
+.card.needs{border-left-color:var(--orange)}
+.card.covered{border-left-color:var(--green)}
+.card.mine{border-left-color:var(--accent)}
+.card.practice{border-left-color:var(--purple)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.card-date{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent);line-height:1.15}
+.card-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center}
+.badge-note{background:var(--note-bg);color:var(--note-c)}
+.badge-need{background:var(--orange-bg);color:var(--orange)}
+.badge-ok{background:var(--green-bg);color:var(--green-c)}
+.badge-practice{background:var(--use-bg);color:var(--use-c)}
+.coverage-row{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px}
+.role-slot{background:var(--bg3);border-radius:8px;padding:10px;margin-bottom:6px}
+.role-slot.needed{outline:1.5px solid var(--orange);background:var(--orange-bg)}
+.role-slot.mine{outline:1.5px solid var(--green)}
+.role-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.role-title{font-size:13px;font-weight:700}
+.role-Piano{color:var(--piano-c)}
+.role-Singing{color:var(--sing-c)}
+.role-Drums{color:var(--drum-c)}
+.role-Guitar{color:var(--guitar-c)}
+.role-Bass{color:var(--bass-c)}
+.role-Soundboard{color:var(--sound-c)}
+.pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;margin:0 4px 4px 0}
+.pill-Piano{background:var(--piano-bg);color:var(--piano-c)}
+.pill-Singing{background:var(--sing-bg);color:var(--sing-c)}
+.pill-Drums{background:var(--drum-bg);color:var(--drum-c)}
+.pill-Guitar{background:var(--guitar-bg);color:var(--guitar-c)}
+.pill-Bass{background:var(--bass-bg);color:var(--bass-c)}
+.pill-Soundboard{background:var(--sound-bg);color:var(--sound-c)}
+.need-text{font-size:12px;color:var(--orange);font-weight:600}
+.slot-count{font-size:11px;font-weight:700;color:var(--text2);margin-left:6px}
+.slot-count.full{color:var(--green)}
+.filled-by{font-size:12px;color:var(--text2);font-weight:600}
+.admin-remove{background:none;border:none;color:inherit;font-size:12px;font-weight:700;
+  cursor:pointer;margin-left:4px;padding:0 2px;line-height:1}
+.role-btn{border:none;border-radius:8px;padding:8px 10px;font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.role-btn.off{background:var(--accent);color:#fff}
+.role-btn.on{background:var(--green-bg);color:var(--green-c)}
+.team-card{background:var(--card-bg);border-radius:10px;padding:14px 16px;margin-bottom:8px;
+  box-shadow:0 1px 3px var(--shadow);border-left:3px solid var(--accent2)}
+.team-name{font-size:15px;font-weight:600}
+.team-role{font-size:12px;color:var(--text2);margin-top:2px}
+.tab-bar{position:relative;flex-shrink:0;z-index:200;background:var(--tab-bg);
+  border-top:1px solid var(--tab-border);display:flex;justify-content:center;
+  padding-bottom:env(safe-area-inset-bottom,8px)}
+.tab-bar-inner{display:flex;max-width:500px;width:100%}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:10px 0 6px;border:none;background:none;font-family:'DM Sans',sans-serif;
+  cursor:pointer;color:var(--text3);font-size:11px}
+.tab.active{color:var(--accent);font-weight:600}
+.tab-icon{font-size:18px}
+.overlay{position:fixed;inset:0;z-index:300;background:var(--overlay);
+  display:flex;align-items:center;justify-content:center;padding:16px}
+.preview-box{background:var(--preview-bg);border-radius:12px;max-width:500px;width:100%;
+  max-height:85vh;overflow:auto;box-shadow:0 8px 32px var(--shadow)}
+.preview-header{padding:16px 20px;border-bottom:1px solid var(--border2);
+  display:flex;justify-content:space-between;align-items:center;gap:8px}
+.preview-body{padding:16px 20px 20px}
+.input,select.input{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;
+  background:var(--input-bg);font-family:'DM Sans',sans-serif;font-size:16px;color:var(--text);outline:none}
+.input:focus{border-color:var(--accent)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.empty{text-align:center;padding:36px 16px;color:var(--text2)}
+.sync{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+.sync-saving{background:var(--orange-bg);color:var(--orange)}
+.sync-saved{background:var(--green-bg);color:var(--green-c)}
+.sync-demo{background:var(--note-bg);color:var(--note-c)}
+.gate{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  width:100%;max-width:500px;margin:0 auto}
+.gate-card{width:100%;background:var(--card-bg);border-radius:12px;padding:24px 20px;
+  box-shadow:0 1px 3px var(--shadow);text-align:center}
+.gate-card img{width:72px;height:72px;border-radius:16px;margin-bottom:12px;box-shadow:0 1px 3px var(--shadow)}
+.gate-card h1{font-family:'DM Serif Display',serif;font-size:26px;color:var(--accent);margin-bottom:6px}
+.gate-card p{font-size:14px;color:var(--text2);line-height:1.45;margin-bottom:16px}
+.name-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.name-chip{padding:8px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--chip-bg);
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--text);cursor:pointer}
+.hidden{display:none !important}
+.toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  background:var(--text);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;z-index:400;
+  max-width:90%;box-shadow:0 8px 24px var(--shadow)}
+.remove-link{background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-nav button{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;
+  font-size:16px;cursor:pointer;color:var(--accent2);font-family:'DM Sans',sans-serif;min-width:40px}
+.cal-range{font-size:14px;font-weight:600;color:var(--accent2);text-align:center;flex:1}
+.cal-shell{overflow:hidden;touch-action:pan-y;margin-bottom:10px}
+.cal-track{transition:transform .28s ease,opacity .28s ease}
+.cal-track.slide-next{transform:translateX(-28px);opacity:.2}
+.cal-track.slide-prev{transform:translateX(28px);opacity:.2}
+.cal-month{background:var(--card-bg);border-radius:10px;padding:8px 8px 6px;margin-bottom:8px;
+  box-shadow:0 1px 3px var(--shadow)}
+.cal-month-title{font-family:'DM Serif Display',serif;font-size:16px;color:var(--accent);margin:0 4px 6px}
+.cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-weekdays span{text-align:center;font-size:10px;font-weight:700;color:var(--text3);padding:2px 0}
+.cal-day{min-height:42px;border:none;background:transparent;border-radius:8px;padding:2px 1px 3px;
+  font-family:'DM Sans',sans-serif;color:var(--text3);cursor:default;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;gap:2px}
+.cal-day .num{font-size:12px;font-weight:600;line-height:1.2}
+.cal-day.sunday,.cal-day.service,.cal-day.practice{cursor:pointer;color:var(--text)}
+.cal-day.sunday{background:var(--cat-bg)}
+.cal-day.service:not(.sunday){background:var(--tag-bg)}
+.cal-day.practice{background:var(--use-bg)}
+.cal-day.selected{outline:2px solid var(--accent);outline-offset:-2px}
+.cal-day.today .num{color:var(--accent2)}
+.cal-day.past{opacity:.55}
+.cal-day.muted{visibility:hidden}
+.dots{display:flex;gap:1px;justify-content:center;min-height:6px}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--border)}
+.dot.on-Piano{background:var(--piano-c)}
+.dot.on-Singing{background:var(--sing-c)}
+.dot.on-Drums{background:var(--drum-c)}
+.dot.on-Guitar{background:var(--guitar-c)}
+.dot.on-Bass{background:var(--bass-c)}
+.dot.on-Soundboard{background:var(--sound-c)}
+.practice-mark{font-size:8px;font-weight:700;letter-spacing:.3px;color:var(--use-c);line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:11px;color:var(--text2)}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.song-box{background:var(--card-bg);border-radius:10px;padding:14px 16px;margin:0 0 12px;
+  box-shadow:0 1px 3px var(--shadow);border-left:3px solid var(--accent)}
+.song-box.suggest{border-left-color:var(--accent2)}
+.song-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sotm-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--accent);line-height:1.2;margin-bottom:4px}
+.song-link{display:inline-flex;align-items:center;margin-top:8px;color:var(--accent2);font-weight:600;
+  font-size:14px;text-decoration:none}
+.song-link:hover,.song-link:focus{text-decoration:underline}
+.suggest-item{background:var(--bg3);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.suggest-song{font-size:14px;font-weight:600}
+.suggest-meta{font-size:12px;color:var(--text2);margin-top:2px}
+.admin-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;
+  background:var(--use-bg);color:var(--use-c);margin-left:4px}
+.role-toggle{display:flex;gap:6px;margin-top:8px}
+.setlist-box{background:var(--bg3);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.setlist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.setlist-text{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.setlist-link{color:var(--accent2);font-weight:600;text-decoration:none;word-break:break-all}
+.setlist-link:hover,.setlist-link:focus{text-decoration:underline}
+.setlist-empty{font-size:12px;color:var(--text3)}
+.setlist-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.setlist-pdf .btn{display:inline-flex;align-items:center;text-decoration:none}
+.setlist-pdf-name{font-size:12px;color:var(--text2);word-break:break-all}
+.setlist-mark{font-size:9px;line-height:1;color:var(--accent);font-weight:700}
+textarea.input{min-height:150px;resize:vertical;line-height:1.45}
+.file-input{width:100%;font-size:13px;color:var(--text2)}
+.hint{font-size:12px;color:var(--text3);margin-top:4px;line-height:1.4}
+</style>
+</head>
+<body>
+<script>
+  // ============================================================
+  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES
+  // Example: https://script.google.com/macros/s/XXXX/exec
+  // Leave blank to run in Preview / Demo Mode.
+  // Passcodes do NOT go here. TEAM_PASSCODE and ADMIN_PASSCODE live only in Code.gs.
+  // ============================================================
+  const APPS_SCRIPT_URL = "";
+</script>
+
+<div id="app">
+  <div id="unlock-screen" class="gate hidden">
+    <div class="gate-card">
+      <img src="icon-192.png" alt="Church Music Sign-Up">
+      <h1>Church Music Sign-Up</h1>
+      <p id="unlock-copy">Enter the team or admin passcode to see who is serving and sign up for Piano, Guitar, Bass, Drums, Singing, or Soundboard.</p>
+      <div id="unlock-error" class="banner banner-error hidden"></div>
+      <form id="unlock-form">
+        <div class="field" style="text-align:left">
+          <label for="passcode-input">Team or admin passcode</label>
+          <input class="input" id="passcode-input" type="password" autocomplete="current-password" placeholder="Passcode">
+        </div>
+        <button class="btn btn-copper btn-block" type="submit">Unlock</button>
+      </form>
+      <button class="btn btn-ghost hidden" id="unlock-back" type="button" style="margin-top:12px">Back to Demo Mode</button>
+      <button class="btn btn-ghost" id="unlock-theme" type="button" style="margin-top:12px">Toggle theme</button>
+    </div>
+  </div>
+
+  <div id="name-screen" class="gate hidden">
+    <div class="gate-card">
+      <img src="icon-192.png" alt="">
+      <h1>Who is serving?</h1>
+      <p>Pick your name, or type a new one. Your phone will remember it for next time.</p>
+      <div class="name-grid" id="name-grid"></div>
+      <form id="name-form">
+        <div class="field" style="text-align:left">
+          <label for="name-input">Name or nickname</label>
+          <input class="input" id="name-input" maxlength="40" placeholder="Your name" autocomplete="name">
+        </div>
+        <button class="btn btn-copper btn-block" type="submit">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="main-ui" class="hidden" style="display:flex;flex-direction:column;height:100%;min-height:0">
+    <header class="header">
+      <div class="header-row">
+        <div class="brand">
+          <img class="brand-icon" src="icon-192.png" alt="">
+          <div>
+            <div class="logo">Church Music<br>Sign-Up</div>
+            <div>
+              <span id="sync-badge" class="sync sync-demo">Demo</span>
+              <span id="admin-badge" class="admin-badge hidden">Admin</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="refresh-btn" type="button" title="Refresh">Refresh</button>
+          <button class="icon-btn hidden" id="lock-btn" type="button">Lock</button>
+          <button class="theme-toggle" id="theme-btn" type="button" aria-label="Toggle theme">☾</button>
+        </div>
+      </div>
+      <div class="identity-bar">
+        <div>
+          <div class="identity-name" id="who-name">—</div>
+          <div class="identity-sub">Tap a Sunday to sign up</div>
+        </div>
+        <button class="btn btn-ghost" id="switch-btn" type="button">Switch person</button>
+      </div>
+      <div id="demo-banner" class="banner banner-demo hidden">
+        <strong>Preview / Demo Mode.</strong> Sample data stays on this phone.
+        <div class="toolbar" style="margin:8px 0 0">
+          <button class="btn btn-ghost" id="setup-btn" type="button">Setup</button>
+          <button class="btn btn-ghost" id="preview-lock-btn" type="button">Preview lock screen</button>
+        </div>
+        <div class="role-toggle" id="demo-role-toggle">
+          <button class="chip" id="demo-member-btn" type="button">Member view</button>
+          <button class="chip active" id="demo-admin-btn" type="button">Admin view</button>
+        </div>
+      </div>
+      <div id="live-banner" class="banner banner-demo hidden">
+        Live Google Sheets sync is on.
+        <button class="btn btn-ghost" id="setup-btn-live" type="button" style="margin-left:6px">Setup</button>
+      </div>
+      <div id="error-banner" class="banner banner-error hidden"></div>
+    </header>
+
+    <main class="app-main" id="main"></main>
+
+    <nav class="tab-bar">
+      <div class="tab-bar-inner">
+        <button class="tab active" data-tab="calendar" type="button"><span class="tab-icon">📅</span>Calendar</button>
+        <button class="tab" data-tab="mine" type="button"><span class="tab-icon">✓</span>My Dates</button>
+        <button class="tab" data-tab="roster" type="button"><span class="tab-icon">👥</span>Team Roster</button>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<div id="modal" class="overlay hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(function () {
+  const ROLES = ['Piano', 'Guitar', 'Bass', 'Drums', 'Singing', 'Soundboard'];
+  const CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 3, Soundboard: 2 };
+  const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const STORE = {
+    person: 'cmsu.person',
+    theme: 'cmsu.theme',
+    passcode: 'cmsu.passcode',
+    api: 'cmsu.apiUrl',
+    demo: 'cmsu.demo.v3',
+    demoAdmin: 'cmsu.demoAdmin'
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const state = {
+    tab: 'calendar',
+    windowStart: null,
+    selectedDate: '',
+    roleFilter: 'All',
+    person: localStorage.getItem(STORE.person) || '',
+    data: { signups: [], dates: [], roster: [], songOfTheMonth: emptySongOfTheMonth(), songSuggestions: [], setlists: {} },
+    sliding: false,
+    sotmEditing: false,
+    sotmDraft: null,
+    suggestDraft: { song: '', note: '', name: '' },
+    isAdmin: false,
+    demoAdmin: localStorage.getItem('cmsu.demoAdmin') !== '0'
+  };
+
+  function qsApi() {
+    const value = new URLSearchParams(location.search).get('api');
+    return value && value.trim() ? value.trim() : '';
+  }
+  function apiUrl() {
+    return qsApi() || localStorage.getItem(STORE.api) || String(APPS_SCRIPT_URL || '').trim();
+  }
+  function isDemo() { return !apiUrl(); }
+  function savedPasscode() { return localStorage.getItem(STORE.passcode) || ''; }
+  function isAdmin() { return isDemo() ? !!state.demoAdmin : !!state.isAdmin; }
+
+  function ymd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function parseYmd(s) {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function today() {
+    const n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function addMonths(d, n) {
+    return new Date(d.getFullYear(), d.getMonth() + n, 1);
+  }
+  function monthLabel(d) {
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+  function shortMonth(d) {
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+  function formatLong(dateStr) {
+    return parseYmd(dateStr).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function namesMatch(a, b) {
+    return String(a || '').trim().replace(/\s+/g, ' ').toLowerCase() === String(b || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+  function normalizeDateEntry(d) {
+    return {
+      date: d.date,
+      label: d.label || '',
+      note: d.note || '',
+      type: d.type === 'practice' ? 'practice' : 'service',
+      time: d.time || ''
+    };
+  }
+  function emptySongOfTheMonth() {
+    return { title: '', url: '', note: '', updatedAt: '' };
+  }
+  function normalizeSongOfTheMonth(song) {
+    song = song || {};
+    return {
+      title: String(song.title || '').trim(),
+      url: String(song.url || '').trim(),
+      note: String(song.note || '').trim(),
+      updatedAt: String(song.updatedAt || '')
+    };
+  }
+  function normalizeSuggestion(item) {
+    return {
+      id: String(item.id || ''),
+      song: String(item.song || '').trim(),
+      note: String(item.note || '').trim(),
+      suggestedBy: String(item.suggestedBy || '').trim(),
+      createdAt: String(item.createdAt || '')
+    };
+  }
+  function safeHttpUrl(url) {
+    const raw = String(url || '').trim();
+    if (!/^https?:\/\//i.test(raw)) return '';
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+      return parsed.href;
+    } catch (e) {
+      return '';
+    }
+  }
+  const demoPdfBlobCache = {};
+  function blobUrlFromPdfDataUrl(dataUrl) {
+    const base64 = dataUrlToBase64(dataUrl);
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  }
+  function safePdfUrl(url) {
+    const raw = String(url || '').trim();
+    if (!raw) return '';
+    if (/^blob:/i.test(raw)) return raw;
+    if (/^data:application\/pdf[;,]/i.test(raw)) return raw;
+    return safeHttpUrl(raw);
+  }
+  function viewablePdfUrl(setlist) {
+    const raw = String((setlist && setlist.pdfUrl) || '').trim();
+    if (!raw) return '';
+    if (/^blob:/i.test(raw)) return raw;
+    if (/^data:application\/pdf[;,]/i.test(raw)) {
+      const key = String(setlist.date || '') + '|' + String(setlist.updatedAt || '') + '|' + raw.length;
+      if (!demoPdfBlobCache[key]) {
+        try { demoPdfBlobCache[key] = blobUrlFromPdfDataUrl(raw); }
+        catch (e) { return ''; }
+      }
+      return demoPdfBlobCache[key];
+    }
+    return safeHttpUrl(raw);
+  }
+  function emptySetlist(date) {
+    return { date: date || '', text: '', pdfUrl: '', pdfFileId: '', pdfName: '', updatedAt: '' };
+  }
+  function normalizeSetlist(item, date) {
+    item = item || {};
+    return {
+      date: String(item.date || date || ''),
+      text: String(item.text || ''),
+      pdfUrl: String(item.pdfUrl || ''),
+      pdfFileId: String(item.pdfFileId || ''),
+      pdfName: String(item.pdfName || ''),
+      updatedAt: String(item.updatedAt || '')
+    };
+  }
+  function normalizeSetlists(raw) {
+    const out = {};
+    if (!raw) return out;
+    if (Array.isArray(raw)) {
+      raw.forEach((item) => {
+        const setlist = normalizeSetlist(item);
+        if (setlist.date) out[setlist.date] = setlist;
+      });
+      return out;
+    }
+    Object.keys(raw).forEach((date) => {
+      const setlist = normalizeSetlist(raw[date], date);
+      if (setlist.date) out[setlist.date] = setlist;
+    });
+    return out;
+  }
+  function setlistFor(date) {
+    return (state.data.setlists && state.data.setlists[date]) || emptySetlist(date);
+  }
+  function hasSetlist(date) {
+    const setlist = setlistFor(date);
+    return !!(String(setlist.text || '').trim() || setlist.pdfUrl || setlist.pdfName);
+  }
+  function linkifySetlistText(text) {
+    const raw = String(text || '');
+    const urlRe = /https?:\/\/[^\s<>"']+/gi;
+    let out = '';
+    let last = 0;
+    let match;
+    while ((match = urlRe.exec(raw))) {
+      out += escapeHtml(raw.slice(last, match.index));
+      let url = match[0];
+      let trailing = '';
+      while (url.length > 8 && /[.,;:!?)]$/.test(url)) {
+        trailing = url.slice(-1) + trailing;
+        url = url.slice(0, -1);
+      }
+      const href = safeHttpUrl(url);
+      if (href) {
+        out += '<a class="setlist-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(url) + '</a>';
+        out += escapeHtml(trailing);
+      } else {
+        out += escapeHtml(match[0]);
+      }
+      last = match.index + match[0].length;
+    }
+    out += escapeHtml(raw.slice(last));
+    return out;
+  }
+  const MAX_PDF_BYTES = 10 * 1024 * 1024;
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Could not read that PDF'));
+      reader.readAsDataURL(file);
+    });
+  }
+  function dataUrlToBase64(dataUrl) {
+    const raw = String(dataUrl || '');
+    const comma = raw.indexOf(',');
+    return comma >= 0 ? raw.slice(comma + 1) : raw;
+  }
+  function formatWhen(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+  function applyData(data) {
+    state.data = {
+      signups: data.signups || [],
+      dates: (data.dates || []).map(normalizeDateEntry),
+      roster: data.roster || [],
+      songOfTheMonth: normalizeSongOfTheMonth(data.songOfTheMonth),
+      songSuggestions: (data.songSuggestions || []).map(normalizeSuggestion).filter((s) => s.song),
+      setlists: normalizeSetlists(data.setlists)
+    };
+    if (!isDemo()) state.isAdmin = !!data.isAdmin;
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(STORE.theme, theme);
+    const dark = theme === 'dark';
+    $('theme-btn').textContent = dark ? '☀' : '☾';
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1C1C1E' : '#ECEAE6');
+  }
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+  }
+
+  function setSync(kind, text) {
+    const el = $('sync-badge');
+    el.className = 'sync ' + (kind === 'saving' ? 'sync-saving' : kind === 'demo' ? 'sync-demo' : 'sync-saved');
+    el.textContent = text;
+  }
+
+  function upcomingSundayList(count) {
+    const start = new Date(today());
+    const add = start.getDay() === 0 ? 0 : 7 - start.getDay();
+    start.setDate(start.getDate() + add);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i * 7);
+      out.push(ymd(d));
+    }
+    return out;
+  }
+
+  function seedDemo() {
+    const sundays = upcomingSundayList(8);
+    const christmas = ymd(today()) <= '2026-12-24' ? '2026-12-24' : '';
+    const dates = [];
+    if (christmas) dates.push({ date: christmas, label: 'Christmas Eve', note: 'Candlelight service', type: 'service', time: '7:00 PM' });
+    dates.push({ date: '2026-12-26', label: 'Christmas rehearsal', note: 'Meet in the sanctuary', type: 'practice', time: '6:00 PM' });
+    const roster = ['Donny', 'Sarah', 'Micah', 'Ruth', 'Caleb'].map((name) => ({ name }));
+    const signups = [];
+    const add = (date, role, name) => signups.push({ date, role, name, updatedAt: new Date().toISOString() });
+    if (sundays[0]) {
+      add(sundays[0], 'Piano', 'Donny');
+      add(sundays[0], 'Singing', 'Sarah');
+      add(sundays[0], 'Singing', 'Ruth');
+      add(sundays[0], 'Guitar', 'Donny');
+      add(sundays[0], 'Soundboard', 'Caleb');
+    }
+    if (sundays[1]) {
+      add(sundays[1], 'Singing', 'Sarah');
+      add(sundays[1], 'Drums', 'Micah');
+    }
+    if (sundays[2]) {
+      add(sundays[2], 'Piano', 'Donny');
+      add(sundays[2], 'Drums', 'Micah');
+      add(sundays[2], 'Soundboard', 'Caleb');
+    }
+    if (christmas) {
+      add(christmas, 'Piano', 'Donny');
+      add(christmas, 'Singing', 'Sarah');
+    }
+    const now = new Date().toISOString();
+    const songOfTheMonth = {
+      title: 'How Great Thou Art',
+      url: 'https://www.youtube.com/results?search_query=How+Great+Thou+Art+hymn',
+      note: 'This month’s hymn · listen, then bring it to Friday practice',
+      updatedAt: now
+    };
+    const songSuggestions = [
+      { id: 'demo-song-1', song: 'Great Is Thy Faithfulness', note: 'Hymnal 44 · good for Communion Sunday', suggestedBy: 'Sarah', createdAt: now },
+      { id: 'demo-song-2', song: '10,000 Reasons', note: 'Matt Redman', suggestedBy: 'Micah', createdAt: now }
+    ];
+    const setlists = {};
+    if (sundays[0]) {
+      setlists[sundays[0]] = {
+        date: sundays[0],
+        text: 'Sunday Setlist\n1. How Great Thou Art\nhttps://www.youtube.com/results?search_query=How+Great+Thou+Art+hymn\n2. Great Is Thy Faithfulness\n3. 10,000 Reasons',
+        pdfUrl: '',
+        pdfFileId: '',
+        pdfName: '',
+        updatedAt: now
+      };
+    }
+    return { signups, dates, roster, songOfTheMonth, songSuggestions, setlists };
+  }
+
+  function loadDemo() {
+    try {
+      const raw = localStorage.getItem(STORE.demo);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        parsed.dates = (parsed.dates || []).map(normalizeDateEntry);
+        if (!parsed.songOfTheMonth || !parsed.songSuggestions || !parsed.setlists) {
+          const seeded = seedDemo();
+          if (!parsed.songOfTheMonth) parsed.songOfTheMonth = seeded.songOfTheMonth;
+          if (!parsed.songSuggestions) parsed.songSuggestions = seeded.songSuggestions;
+          if (!parsed.setlists) parsed.setlists = seeded.setlists;
+          localStorage.setItem(STORE.demo, JSON.stringify(parsed));
+        }
+        parsed.songOfTheMonth = normalizeSongOfTheMonth(parsed.songOfTheMonth);
+        parsed.songSuggestions = (parsed.songSuggestions || []).map(normalizeSuggestion);
+        parsed.setlists = normalizeSetlists(parsed.setlists);
+        return parsed;
+      }
+    } catch (e) {}
+    const seeded = seedDemo();
+    localStorage.setItem(STORE.demo, JSON.stringify(seeded));
+    return seeded;
+  }
+  function saveDemo(data) {
+    try {
+      localStorage.setItem(STORE.demo, JSON.stringify(data));
+    } catch (err) {
+      const slim = JSON.parse(JSON.stringify(data || {}));
+      const setlists = slim.setlists || {};
+      Object.keys(setlists).forEach((date) => {
+        if (String(setlists[date].pdfUrl || '').indexOf('data:') === 0) {
+          setlists[date].pdfUrl = '';
+        }
+      });
+      localStorage.setItem(STORE.demo, JSON.stringify(slim));
+      toast('Setlist text was saved. This PDF is kept for this session only.');
+    }
+  }
+
+  async function api(action, extra) {
+    const payload = Object.assign({ action, passcode: savedPasscode() }, extra || {});
+    const res = await fetch(apiUrl(), {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) { throw new Error('The Google Sheets backend did not return JSON. Check the Web App URL and deployment settings.'); }
+    if (data && data.error === 'unauthorized') {
+      const err = new Error('unauthorized');
+      err.unauthorized = true;
+      throw err;
+    }
+    if (data && data.error === 'slot_taken') {
+      const err = new Error('slot_taken');
+      err.slotTaken = true;
+      err.takenBy = data.takenBy || '';
+      err.payload = data;
+      throw err;
+    }
+    if (!data || data.ok === false) throw new Error((data && data.error) || 'Request failed');
+    return data;
+  }
+
+  function handleUnauthorized() {
+    localStorage.removeItem(STORE.passcode);
+    showUnlock('Incorrect or updated passcode. Enter the current team or admin passcode to continue.');
+  }
+
+  async function refresh(silent) {
+    if (!silent) setSync('saving', isDemo() ? 'Demo' : 'Syncing');
+    $('error-banner').classList.add('hidden');
+    try {
+      if (isDemo()) {
+        applyData(loadDemo());
+        setSync('demo', 'Demo');
+      } else {
+        applyData(await api('getRoster'));
+        setSync('saved', 'Live');
+      }
+      render();
+    } catch (err) {
+      if (err.unauthorized) return handleUnauthorized();
+      $('error-banner').textContent = err.message || 'Could not refresh live data.';
+      $('error-banner').classList.remove('hidden');
+      setSync('saving', 'Offline');
+    }
+  }
+
+  function rosterNames() {
+    const seen = new Set();
+    const names = [];
+    (state.data.roster || []).forEach((r) => {
+      const key = r.name.toLowerCase();
+      if (!seen.has(key)) { seen.add(key); names.push(r.name); }
+    });
+    (state.data.signups || []).forEach((s) => {
+      const key = s.name.toLowerCase();
+      if (!seen.has(key)) { seen.add(key); names.push(s.name); }
+    });
+    names.sort((a, b) => a.localeCompare(b));
+    return names;
+  }
+
+  function dateMap() {
+    const map = {};
+    (state.data.dates || []).forEach((d) => { map[d.date] = d; });
+    return map;
+  }
+  function entryFor(date) { return dateMap()[date] || null; }
+  function isPractice(date) {
+    const entry = entryFor(date);
+    return !!(entry && entry.type === 'practice');
+  }
+  function isServiceDay(date) {
+    if (isPractice(date)) return false;
+    return parseYmd(date).getDay() === 0 || !!(entryFor(date) && entryFor(date).type === 'service');
+  }
+
+  function peopleFor(date, role) {
+    return (state.data.signups || []).filter((s) => s.date === date && s.role === role);
+  }
+  function capacityFor(role) {
+    return CAPACITY[role] || 0;
+  }
+  function slotCountLabel(date, role) {
+    const n = peopleFor(date, role).length;
+    const cap = capacityFor(role);
+    return n + '/' + cap + (n >= cap ? ' Full' : '');
+  }
+  function isSlotFull(date, role) {
+    return peopleFor(date, role).length >= capacityFor(role);
+  }
+  function myRoles(date) {
+    return ROLES.filter((role) => peopleFor(date, role).some((s) => namesMatch(s.name, state.person)));
+  }
+  function missingRoles(date) {
+    return ROLES.filter((role) => peopleFor(date, role).length === 0);
+  }
+
+  function coveragePills(date) {
+    return ROLES.map((role) => {
+      const n = peopleFor(date, role).length;
+      const label = role + ' · ' + slotCountLabel(date, role);
+      return n
+        ? '<span class="badge badge-ok">' + label + '</span>'
+        : '<span class="badge badge-need">' + role + ' needed · ' + slotCountLabel(date, role) + '</span>';
+    }).join('');
+  }
+
+  function coverageDots(date) {
+    return '<span class="dots">' + ROLES.map((role) => {
+      const on = peopleFor(date, role).length > 0;
+      return '<i class="dot' + (on ? ' on-' + role : '') + '" title="' + role + '"></i>';
+    }).join('') + '</span>';
+  }
+
+  function roleSlotHtml(date, role, canEdit) {
+    const people = peopleFor(date, role);
+    const mine = people.some((s) => namesMatch(s.name, state.person));
+    const needed = people.length === 0;
+    const full = isSlotFull(date, role);
+    const cap = capacityFor(role);
+    const names = people.length
+      ? people.map((s) => {
+          const remove = isAdmin() && canEdit
+            ? '<button class="admin-remove" data-admin-remove="' + date + '" data-role="' + role + '" data-name="' + escapeHtml(s.name) + '" type="button" aria-label="Remove ' + escapeHtml(s.name) + '">×</button>'
+            : '';
+          return '<span class="pill pill-' + role + '">' + escapeHtml(s.name) + remove + '</span>';
+        }).join('')
+      : '<div class="need-text">Needs someone</div>';
+    let action = '';
+    if (canEdit && mine) {
+      action = '<button class="role-btn on" data-toggle="' + date + '" data-role="' + role + '" type="button">I\'m on ' + role + ' ✓</button>';
+    } else if (canEdit && full) {
+      action = cap === 1 && people[0]
+        ? '<div class="filled-by">Filled by ' + escapeHtml(people[0].name) + '</div>'
+        : '<div class="filled-by">' + slotCountLabel(date, role) + '</div>';
+    } else if (canEdit) {
+      action = '<button class="role-btn off" data-toggle="' + date + '" data-role="' + role + '" type="button">Sign up · ' + role + '</button>';
+    } else if (full && cap === 1 && people[0] && !mine) {
+      action = '<div class="filled-by">Filled by ' + escapeHtml(people[0].name) + '</div>';
+    }
+    return (
+      '<div class="role-slot' + (needed ? ' needed' : '') + (mine ? ' mine' : '') + '">' +
+        '<div class="role-head">' +
+          '<div class="role-title role-' + role + '">' + role + '<span class="slot-count' + (full ? ' full' : '') + '">' + slotCountLabel(date, role) + '</span></div>' + action +
+        '</div>' +
+        '<div>' + names + '</div>' +
+      '</div>'
+    );
+  }
+
+  function servicePanelHtml(date) {
+    const special = entryFor(date);
+    const missing = missingRoles(date);
+    const mine = myRoles(date);
+    const past = date < ymd(today());
+    const cls = mine.length ? 'mine' : missing.length ? 'needs' : 'covered';
+    const count = (state.data.signups || []).filter((s) => s.date === date).length;
+    const label = special && special.type === 'service'
+      ? (special.label || 'Special service') + (special.time ? ' · ' + special.time : '') + (special.note ? ' · ' + special.note : '')
+      : 'Sunday service';
+    return (
+      '<article class="card ' + cls + '" id="day-panel">' +
+        '<div class="card-top">' +
+          '<div>' +
+            '<div class="card-date">' + escapeHtml(formatLong(date)) + '</div>' +
+            '<div class="card-sub">' + escapeHtml(label) + '</div>' +
+          '</div>' +
+          '<div>' +
+            (missing.length ? '<span class="badge badge-need">' + missing.length + ' role' + (missing.length > 1 ? 's' : '') + ' open</span>' : '<span class="badge badge-ok">Covered</span>') +
+            (isAdmin() && special && special.type === 'service' ? ' <button class="remove-link" data-remove-date="' + date + '" type="button">Remove</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="coverage-row">' + coveragePills(date) + '</div>' +
+        '<div class="card-sub" style="margin-bottom:8px">' + count + ' sign-up' + (count === 1 ? '' : 's') + (past ? ' · past date' : '') + '</div>' +
+        ROLES.map((role) => roleSlotHtml(date, role, !past)).join('') +
+        setlistHtml(date) +
+      '</article>'
+    );
+  }
+
+  function setlistHtml(date) {
+    const setlist = setlistFor(date);
+    const text = String(setlist.text || '');
+    const hasText = !!text.trim();
+    const pdfHref = viewablePdfUrl(setlist);
+    const hasPdf = !!pdfHref;
+    let body = '';
+    if (hasText) body += '<div class="setlist-text">' + linkifySetlistText(text) + '</div>';
+    if (hasPdf) {
+      body += '<div class="setlist-pdf">' +
+        '<a class="btn btn-navy" href="' + escapeHtml(pdfHref) + '" target="_blank" rel="noopener noreferrer">View Setlist PDF</a>' +
+        '<span class="setlist-pdf-name">' + escapeHtml(setlist.pdfName || 'Setlist PDF') + '</span>' +
+      '</div>';
+    }
+    if (!hasText && !hasPdf) body = '<div class="setlist-empty">Setlist not posted yet</div>';
+    return (
+      '<div class="setlist-box">' +
+        '<div class="setlist-head">' +
+          '<div class="section-label" style="margin:0">Setlist</div>' +
+          (isAdmin() ? '<button class="btn btn-ghost edit-setlist-btn" type="button" data-edit-setlist="' + date + '">Edit Setlist</button>' : '') +
+        '</div>' +
+        body +
+      '</div>'
+    );
+  }
+
+  function practicePanelHtml(date) {
+    const entry = entryFor(date) || {};
+    return (
+      '<article class="card practice" id="day-panel">' +
+        '<div class="card-top">' +
+          '<div>' +
+            '<div class="card-date">' + escapeHtml(formatLong(date)) + '</div>' +
+            '<div class="card-sub">' + escapeHtml(entry.label || 'Practice') + (entry.time ? ' · ' + escapeHtml(entry.time) : '') + '</div>' +
+          '</div>' +
+          '<div><span class="badge badge-practice">Practice</span>' + (isAdmin() ? ' <button class="remove-link" data-remove-date="' + date + '" type="button">Remove</button>' : '') + '</div>' +
+        '</div>' +
+        (entry.note ? '<div class="card-sub">' + escapeHtml(entry.note) + '</div>' : '<div class="card-sub">Rehearsal date</div>') +
+      '</article>'
+    );
+  }
+
+  function dateCardHtml(date) {
+    return isPractice(date) ? practicePanelHtml(date) : servicePanelHtml(date);
+  }
+
+  function ensureCalendarState() {
+    if (!state.windowStart) state.windowStart = new Date(today().getFullYear(), today().getMonth(), 1);
+    if (!state.selectedDate) {
+      const todayStr = ymd(today());
+      if (isServiceDay(todayStr) || isPractice(todayStr)) state.selectedDate = todayStr;
+      else state.selectedDate = upcomingSundayList(1)[0];
+    }
+  }
+
+  function monthGridHtml(monthDate) {
+    const year = monthDate.getFullYear();
+    const month = monthDate.getMonth();
+    const firstDow = new Date(year, month, 1).getDay();
+    const last = new Date(year, month + 1, 0).getDate();
+    const todayStr = ymd(today());
+    let cells = '';
+    for (let i = 0; i < firstDow; i++) cells += '<button class="cal-day muted" type="button" tabindex="-1"></button>';
+    for (let day = 1; day <= last; day++) {
+      const date = ymd(new Date(year, month, day));
+      const sunday = new Date(year, month, day).getDay() === 0;
+      const practice = isPractice(date);
+      const service = isServiceDay(date);
+      const selectable = sunday || practice || service;
+      const cls = [
+        'cal-day',
+        sunday ? 'sunday' : '',
+        service && !sunday ? 'service' : '',
+        practice ? 'practice' : '',
+        date === state.selectedDate ? 'selected' : '',
+        date === todayStr ? 'today' : '',
+        date < todayStr ? 'past' : ''
+      ].filter(Boolean).join(' ');
+      const extra = practice
+        ? '<span class="practice-mark">PRAC</span>'
+        : (sunday || service
+          ? coverageDots(date) + (hasSetlist(date) ? '<span class="setlist-mark" title="Setlist posted">♪</span>' : '')
+          : '<span class="dots"></span>');
+      cells += '<button class="' + cls + '" type="button"' + (selectable ? ' data-pick-date="' + date + '"' : ' disabled') + '>' +
+        '<span class="num">' + day + '</span>' + extra + '</button>';
+    }
+    return '<section class="cal-month"><div class="cal-month-title">' + escapeHtml(monthLabel(monthDate)) + '</div>' +
+      '<div class="cal-weekdays">' + WEEKDAYS.map((d) => '<span>' + d + '</span>').join('') + '</div>' +
+      '<div class="cal-grid">' + cells + '</div></section>';
+  }
+
+  function renderCalendar() {
+    ensureCalendarState();
+    const start = state.windowStart;
+    const end = addMonths(start, 2);
+    let html = '<div class="practice-notice" id="practice-notice"><p>Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out).</p><p>Sunday morning practice at 8:30 AM.</p></div>';
+    html += '<div class="cal-nav">' +
+      '<button id="cal-prev" type="button" aria-label="Previous month">‹</button>' +
+      '<div class="cal-range">' + escapeHtml(shortMonth(start) + ' – ' + shortMonth(end)) + '</div>' +
+      '<button id="cal-next" type="button" aria-label="Next month">›</button>' +
+    '</div>';
+    html += '<div class="legend">' +
+      '<span><i style="background:var(--accent)"></i>Sunday</span>' +
+      '<span><i class="dot on-Piano"></i>Piano</span>' +
+      '<span><i class="dot on-Guitar"></i>Guitar</span>' +
+      '<span><i class="dot on-Bass"></i>Bass</span>' +
+      '<span><i class="dot on-Drums"></i>Drums</span>' +
+      '<span><i class="dot on-Singing"></i>Singing</span>' +
+      '<span><i class="dot on-Soundboard"></i>Soundboard</span>' +
+      '<span><i style="background:var(--purple)"></i>Practice</span>' +
+      '<span>♪ Setlist</span>' +
+    '</div>';
+    if (isAdmin()) html += '<div class="toolbar"><button class="btn btn-copper" id="add-date-btn" type="button">Add Practice / Special Date</button></div>';
+    html += '<div class="cal-shell" id="cal-shell"><div class="cal-track" id="cal-track">';
+    for (let i = 0; i < 3; i++) html += monthGridHtml(addMonths(start, i));
+    html += '</div></div>';
+    html += songOfTheMonthHtml();
+    if (state.selectedDate && (isServiceDay(state.selectedDate) || isPractice(state.selectedDate))) {
+      html += dateCardHtml(state.selectedDate);
+    } else {
+      html += '<div class="empty" id="day-panel">Tap a Sunday to sign up, or tap a practice date to see its time.</div>';
+    }
+    html += suggestSongHtml();
+    return html;
+  }
+
+  function songOfTheMonthHtml() {
+    const song = state.data.songOfTheMonth || emptySongOfTheMonth();
+    if (state.sotmEditing && isAdmin()) {
+      const draft = state.sotmDraft || { title: song.title, url: song.url, note: song.note };
+      return (
+        '<section class="song-box" id="song-of-month">' +
+          '<div class="song-box-head"><div class="section-label" style="margin:0">Song of the Month</div></div>' +
+          '<form id="sotm-form">' +
+            '<div class="field"><label for="sotm-title">Title</label><input class="input" id="sotm-title" maxlength="80" required value="' + escapeHtml(draft.title) + '"></div>' +
+            '<div class="field"><label for="sotm-url">Link (YouTube, Spotify, or sheet music)</label><input class="input" id="sotm-url" maxlength="500" placeholder="https://" value="' + escapeHtml(draft.url) + '"></div>' +
+            '<div class="field"><label for="sotm-note">Note (optional)</label><input class="input" id="sotm-note" maxlength="120" value="' + escapeHtml(draft.note) + '"></div>' +
+            '<div class="toolbar" style="margin-bottom:0">' +
+              '<button class="btn btn-copper" type="submit">Save song</button>' +
+              '<button class="btn btn-ghost" id="sotm-cancel" type="button">Cancel</button>' +
+            '</div>' +
+          '</form>' +
+        '</section>'
+      );
+    }
+    const href = safeHttpUrl(song.url);
+    const title = song.title ? escapeHtml(song.title) : 'No song set yet';
+    let link = '';
+    if (href) {
+      link = '<a class="song-link" id="sotm-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">Open song link</a>';
+    } else if (song.url) {
+      link = '<div class="card-sub">Add a full http:// or https:// link to make this clickable.</div>';
+    }
+    return (
+      '<section class="song-box" id="song-of-month">' +
+        '<div class="song-box-head">' +
+          '<div class="section-label" style="margin:0">Song of the Month</div>' +
+          (isAdmin() ? '<button class="btn btn-ghost" id="sotm-edit" type="button">Edit</button>' : '') +
+        '</div>' +
+        '<div class="sotm-title">' + title + '</div>' +
+        (song.note ? '<div class="card-sub">' + escapeHtml(song.note) + '</div>' : '') +
+        link +
+      '</section>'
+    );
+  }
+
+  function suggestSongHtml() {
+    const draft = state.suggestDraft || { song: '', note: '', name: '' };
+    const nameField = state.person
+      ? '<div class="card-sub" style="margin-bottom:10px">Suggesting as <strong>' + escapeHtml(state.person) + '</strong></div>'
+      : '<div class="field"><label for="suggest-name">Your name (optional)</label><input class="input" id="suggest-name" maxlength="40" placeholder="Your name" value="' + escapeHtml(draft.name || '') + '"></div>';
+    const items = (state.data.songSuggestions || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    const list = items.length
+      ? items.map((item) =>
+          '<div class="suggest-item">' +
+            '<div class="suggest-song">' + escapeHtml(item.song) + '</div>' +
+            (item.note ? '<div class="suggest-meta">' + escapeHtml(item.note) + '</div>' : '') +
+            '<div class="suggest-meta">' + escapeHtml(item.suggestedBy || 'Guest') + (item.createdAt ? ' · ' + escapeHtml(formatWhen(item.createdAt)) : '') + '</div>' +
+          '</div>'
+        ).join('')
+      : '<div class="empty" style="padding:16px 8px">No song suggestions yet. Be the first to share one.</div>';
+    return (
+      '<section class="song-box suggest" id="suggest-song">' +
+        '<div class="section-label">Suggest a Song</div>' +
+        '<form id="suggest-form">' +
+          '<div class="field"><label for="suggest-title">Song title</label><input class="input" id="suggest-title" maxlength="80" required placeholder="Song title" value="' + escapeHtml(draft.song || '') + '"></div>' +
+          '<div class="field"><label for="suggest-note">Note (optional)</label><input class="input" id="suggest-note" maxlength="120" placeholder="Artist, hymnal number, or Sunday" value="' + escapeHtml(draft.note || '') + '"></div>' +
+          nameField +
+          '<button class="btn btn-copper btn-block" type="submit">Suggest Song</button>' +
+        '</form>' +
+        '<div class="section-label" style="margin-top:14px">Recent suggestions</div>' +
+        list +
+      '</section>'
+    );
+  }
+
+  function summaryDates() {
+    const todayStr = ymd(today());
+    const dates = upcomingSundayList(12);
+    (state.data.dates || []).forEach((d) => {
+      if (d.date >= todayStr && d.type === 'service' && dates.indexOf(d.date) === -1) dates.push(d.date);
+    });
+    dates.sort();
+    return dates;
+  }
+
+  function renderMine() {
+    const todayStr = ymd(today());
+    const dates = (state.data.signups || [])
+      .filter((s) => namesMatch(s.name, state.person) && s.date >= todayStr)
+      .map((s) => s.date)
+      .filter((d, i, arr) => arr.indexOf(d) === i)
+      .sort();
+    if (!dates.length) return '<div class="empty">You are not signed up for any upcoming dates yet. Open Calendar, tap a Sunday, and choose a role.</div>';
+    return dates.map(dateCardHtml).join('');
+  }
+
+  function renderRoster() {
+    const names = rosterNames();
+    const dates = summaryDates();
+    let html = '<div class="section-label">Coverage by date</div>';
+    html += dates.map((date) => {
+      const missing = missingRoles(date);
+      return '<div class="team-card" data-open-date="' + date + '">' +
+        '<div class="team-name">' + escapeHtml(formatLong(date)) + '</div>' +
+        '<div class="coverage-row">' + coveragePills(date) + '</div>' +
+        (missing.length ? '<div class="need-text">Still needs ' + missing.join(', ') + '</div>' : '<div class="team-role">All six roles have someone signed up</div>') +
+      '</div>';
+    }).join('');
+    const practices = (state.data.dates || []).filter((d) => d.type === 'practice' && d.date >= ymd(today())).sort((a, b) => a.date.localeCompare(b.date));
+    if (practices.length) {
+      html += '<div class="section-label">Practice dates</div>';
+      html += practices.map((d) => '<div class="team-card" data-open-date="' + d.date + '"><div class="team-name">' + escapeHtml(formatLong(d.date)) + '</div><div class="team-role">' + escapeHtml(d.label || 'Practice') + (d.time ? ' · ' + escapeHtml(d.time) : '') + '</div></div>').join('');
+    }
+    html += '<div class="section-label">Team</div>';
+    html += '<div class="filters">' +
+      ['All'].concat(ROLES).map((role) => '<button class="chip' + (state.roleFilter === role ? ' active' : '') + '" data-role-filter="' + role + '" type="button">' + role + '</button>').join('') +
+    '</div>';
+    if (!names.length) return html + '<div class="empty">No team names yet. Sign up for a role to appear here.</div>';
+    html += names.map((name) => {
+      const mine = (state.data.signups || []).filter((s) => namesMatch(s.name, name) && s.date >= ymd(today()));
+      const roles = ROLES.filter((role) => mine.some((s) => s.role === role));
+      if (state.roleFilter !== 'All' && roles.indexOf(state.roleFilter) === -1) return '';
+      return '<div class="team-card">' +
+        '<div class="team-name">' + escapeHtml(name) + (namesMatch(name, state.person) ? ' · you' : '') + '</div>' +
+        '<div class="team-role">' + mine.length + ' upcoming sign-up' + (mine.length === 1 ? '' : 's') + '</div>' +
+        '<div class="coverage-row">' + (roles.length ? roles.map((role) => '<span class="pill pill-' + role + '">' + role + '</span>').join('') : '<span class="team-role">No upcoming roles yet</span>') + '</div>' +
+      '</div>';
+    }).join('');
+    return html;
+  }
+
+  function captureSongDrafts() {
+    if ($('suggest-title')) {
+      state.suggestDraft = {
+        song: $('suggest-title').value,
+        note: $('suggest-note') ? $('suggest-note').value : '',
+        name: $('suggest-name') ? $('suggest-name').value : (state.suggestDraft && state.suggestDraft.name) || ''
+      };
+    }
+    if ($('sotm-title')) {
+      state.sotmDraft = {
+        title: $('sotm-title').value,
+        url: $('sotm-url') ? $('sotm-url').value : '',
+        note: $('sotm-note') ? $('sotm-note').value : ''
+      };
+    }
+  }
+
+  function render() {
+    captureSongDrafts();
+    $('who-name').textContent = state.person || '—';
+    $('admin-badge').classList.toggle('hidden', !isAdmin());
+    if (isDemo()) {
+      $('demo-member-btn').classList.toggle('active', !state.demoAdmin);
+      $('demo-admin-btn').classList.toggle('active', !!state.demoAdmin);
+    }
+    if (!isAdmin()) {
+      state.sotmEditing = false;
+      state.sotmDraft = null;
+    }
+    const main = $('main');
+    if (state.tab === 'mine') main.innerHTML = renderMine();
+    else if (state.tab === 'roster') main.innerHTML = renderRoster();
+    else main.innerHTML = renderCalendar();
+    bindMain();
+  }
+
+  function shiftMonths(delta) {
+    if (state.sliding) return;
+    const track = $('cal-track');
+    if (!track) {
+      state.windowStart = addMonths(state.windowStart || new Date(today().getFullYear(), today().getMonth(), 1), delta);
+      render();
+      return;
+    }
+    state.sliding = true;
+    track.classList.add(delta > 0 ? 'slide-next' : 'slide-prev');
+    setTimeout(() => {
+      state.windowStart = addMonths(state.windowStart, delta);
+      state.sliding = false;
+      render();
+    }, 180);
+  }
+
+  function selectDate(date, scrollPanel) {
+    state.selectedDate = date;
+    const picked = parseYmd(date);
+    const start = state.windowStart || new Date(today().getFullYear(), today().getMonth(), 1);
+    const end = addMonths(start, 3);
+    if (picked < start || picked >= end) state.windowStart = new Date(picked.getFullYear(), picked.getMonth(), 1);
+    state.tab = 'calendar';
+    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === 'calendar'));
+    render();
+    if (scrollPanel) {
+      const panel = $('day-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function bindCalendarSwipe(shell) {
+    let x0 = 0, y0 = 0, active = false;
+    shell.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+      active = true;
+    }, { passive: true });
+    shell.addEventListener('touchend', (e) => {
+      if (!active) return;
+      active = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - x0;
+      const dy = t.clientY - y0;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) shiftMonths(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  function bindMain() {
+    const add = $('add-date-btn');
+    if (add) add.onclick = openAddDate;
+    const prev = $('cal-prev');
+    if (prev) prev.onclick = () => shiftMonths(-1);
+    const next = $('cal-next');
+    if (next) next.onclick = () => shiftMonths(1);
+    const shell = $('cal-shell');
+    if (shell) bindCalendarSwipe(shell);
+    document.querySelectorAll('[data-pick-date]').forEach((btn) => {
+      btn.onclick = () => selectDate(btn.getAttribute('data-pick-date'), true);
+    });
+    document.querySelectorAll('[data-open-date]').forEach((card) => {
+      card.onclick = () => selectDate(card.getAttribute('data-open-date'), true);
+    });
+    document.querySelectorAll('[data-role-filter]').forEach((btn) => {
+      btn.onclick = () => { state.roleFilter = btn.getAttribute('data-role-filter'); render(); };
+    });
+    document.querySelectorAll('[data-toggle]').forEach((btn) => {
+      btn.onclick = () => toggleRole(btn.getAttribute('data-toggle'), btn.getAttribute('data-role'));
+    });
+    document.querySelectorAll('[data-admin-remove]').forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        adminRemoveSignup(btn.getAttribute('data-admin-remove'), btn.getAttribute('data-role'), btn.getAttribute('data-name'));
+      };
+    });
+    document.querySelectorAll('[data-remove-date]').forEach((btn) => {
+      btn.onclick = () => removeSpecialDate(btn.getAttribute('data-remove-date'));
+    });
+    document.querySelectorAll('[data-edit-setlist]').forEach((btn) => {
+      btn.onclick = () => openEditSetlist(btn.getAttribute('data-edit-setlist'));
+    });
+    const sotmEdit = $('sotm-edit');
+    if (sotmEdit) sotmEdit.onclick = () => {
+      const song = state.data.songOfTheMonth || emptySongOfTheMonth();
+      state.sotmEditing = true;
+      state.sotmDraft = { title: song.title, url: song.url, note: song.note };
+      render();
+      const title = $('sotm-title');
+      if (title) title.focus();
+    };
+    const sotmCancel = $('sotm-cancel');
+    if (sotmCancel) sotmCancel.onclick = () => {
+      state.sotmEditing = false;
+      state.sotmDraft = null;
+      render();
+    };
+    const sotmForm = $('sotm-form');
+    if (sotmForm) sotmForm.onsubmit = (e) => {
+      e.preventDefault();
+      saveSongOfTheMonth();
+    };
+    const suggestForm = $('suggest-form');
+    if (suggestForm) suggestForm.onsubmit = (e) => {
+      e.preventDefault();
+      submitSongSuggestion();
+    };
+  }
+
+  async function saveSongOfTheMonth() {
+    if (!isAdmin()) return toast('Only admin can update the Song of the Month');
+    captureSongDrafts();
+    const draft = state.sotmDraft || { title: '', url: '', note: '' };
+    const title = String(draft.title || '').trim();
+    const url = String(draft.url || '').trim();
+    const note = String(draft.note || '').trim();
+    if (!title) return toast('Enter a song title');
+    if (url && !safeHttpUrl(url)) return toast('Use a full http:// or https:// link');
+    const snapshot = JSON.stringify(state.data);
+    const next = { title, url, note, updatedAt: new Date().toISOString() };
+    state.data.songOfTheMonth = next;
+    setSync('saving', 'Saving');
+    try {
+      if (isDemo()) {
+        saveDemo(state.data);
+        setSync('demo', 'Demo');
+      } else {
+        applyData(await api('setSongOfTheMonth', next));
+        setSync('saved', 'Live');
+      }
+      state.sotmEditing = false;
+      state.sotmDraft = null;
+      render();
+      toast('Song of the Month saved');
+    } catch (err) {
+      state.data = JSON.parse(snapshot);
+      render();
+      if (err.unauthorized) return handleUnauthorized();
+      toast(err.message || 'Could not save the Song of the Month');
+    }
+  }
+
+  async function submitSongSuggestion() {
+    captureSongDrafts();
+    const draft = state.suggestDraft || { song: '', note: '', name: '' };
+    const song = String(draft.song || '').trim();
+    const note = String(draft.note || '').trim();
+    const suggestedBy = String(state.person || draft.name || '').trim().replace(/\s+/g, ' ') || 'Guest';
+    if (!song) return toast('Enter a song title');
+    const snapshot = JSON.stringify(state.data);
+    const entry = {
+      id: 'local-' + Date.now(),
+      song,
+      note,
+      suggestedBy,
+      createdAt: new Date().toISOString()
+    };
+    state.data.songSuggestions = [entry].concat(state.data.songSuggestions || []);
+    if (suggestedBy !== 'Guest' && !state.data.roster.some((r) => namesMatch(r.name, suggestedBy))) {
+      state.data.roster.push({ name: suggestedBy });
+    }
+    state.suggestDraft = { song: '', note: '', name: '' };
+    render();
+    setSync('saving', 'Saving');
+    try {
+      if (isDemo()) {
+        saveDemo(state.data);
+        setSync('demo', 'Demo');
+      } else {
+        applyData(await api('suggestSong', { song, note, suggestedBy }));
+        setSync('saved', 'Live');
+        render();
+      }
+      toast('Song suggestion saved');
+    } catch (err) {
+      state.data = JSON.parse(snapshot);
+      state.suggestDraft = { song, note, name: draft.name || '' };
+      render();
+      if (err.unauthorized) return handleUnauthorized();
+      toast(err.message || 'Could not save that song suggestion');
+    }
+  }
+
+  async function toggleRole(date, role) {
+    if (!state.person) return showName();
+    if (date < ymd(today()) || isPractice(date)) return;
+    if (ROLES.indexOf(role) === -1) return;
+    const currently = peopleFor(date, role).some((s) => namesMatch(s.name, state.person));
+    if (!currently && isSlotFull(date, role)) {
+      const taken = peopleFor(date, role).map((s) => s.name).join(', ');
+      toast(capacityFor(role) === 1 ? role + ' is filled by ' + taken : role + ' is full (' + slotCountLabel(date, role) + ')');
+      return;
+    }
+    const snapshot = JSON.stringify(state.data);
+    if (currently) {
+      state.data.signups = state.data.signups.filter((s) => !(s.date === date && s.role === role && namesMatch(s.name, state.person)));
+    } else {
+      state.data.signups.push({ date, role, name: state.person, updatedAt: new Date().toISOString() });
+      if (!state.data.roster.some((r) => namesMatch(r.name, state.person))) state.data.roster.push({ name: state.person });
+    }
+    render();
+    setSync('saving', 'Saving');
+    try {
+      if (isDemo()) {
+        saveDemo(state.data);
+        setSync('demo', 'Demo');
+      } else {
+        applyData(await api('toggle', { date, role, name: state.person }));
+        setSync('saved', 'Live');
+        render();
+      }
+    } catch (err) {
+      if (err.slotTaken) {
+        if (err.payload && err.payload.signups) applyData(err.payload);
+        else state.data = JSON.parse(snapshot);
+        render();
+        const takenBy = err.takenBy || peopleFor(date, role).map((s) => s.name).join(', ');
+        toast(capacityFor(role) === 1 && takenBy ? role + ' is filled by ' + takenBy : role + ' is full. The roster was refreshed.');
+        return;
+      }
+      state.data = JSON.parse(snapshot);
+      render();
+      if (err.unauthorized) return handleUnauthorized();
+      toast(err.message || 'Could not save that sign-up');
+    }
+  }
+
+  async function adminRemoveSignup(date, role, name) {
+    if (!isAdmin()) return toast('Only admin can remove someone else’s sign-up');
+    if (!date || !role || !name) return;
+    const snapshot = JSON.stringify(state.data);
+    state.data.signups = state.data.signups.filter((s) => !(s.date === date && s.role === role && namesMatch(s.name, name)));
+    render();
+    try {
+      if (isDemo()) {
+        saveDemo(state.data);
+      } else {
+        applyData(await api('removeSignup', { date, role, name }));
+        render();
+      }
+      toast(name + ' was removed from ' + role);
+    } catch (err) {
+      state.data = JSON.parse(snapshot);
+      render();
+      if (err.unauthorized) return handleUnauthorized();
+      toast(err.message || 'Could not remove that sign-up');
+    }
+  }
+
+  async function removeSpecialDate(date) {
+    if (!isAdmin()) return toast('Only admin can remove dates');
+    if (!confirm('Remove this date from the calendar? Existing sign-ups for the date stay in the sheet.')) return;
+    try {
+      if (isDemo()) {
+        state.data.dates = state.data.dates.filter((d) => d.date !== date);
+        saveDemo(state.data);
+      } else {
+        applyData(await api('removeDate', { date }));
+      }
+      if (state.selectedDate === date) state.selectedDate = '';
+      render();
+    } catch (err) {
+      if (err.unauthorized) return handleUnauthorized();
+      toast(err.message || 'Could not remove that date');
+    }
+  }
+
+  function openModal(html) {
+    $('modal').innerHTML = html;
+    $('modal').classList.remove('hidden');
+  }
+  function closeModal() {
+    $('modal').classList.add('hidden');
+    $('modal').innerHTML = '';
+  }
+
+  function openAddDate() {
+    if (!isAdmin()) return toast('Only admin can add dates');
+    openModal(
+      '<div class="preview-box">' +
+        '<div class="preview-header"><strong>Add Practice / Special Date</strong><button class="btn btn-ghost" id="close-modal" type="button">Close</button></div>' +
+        '<div class="preview-body">' +
+          '<form id="date-form">' +
+            '<div class="field"><label for="special-type">Type</label><select class="input" id="special-type"><option value="service">Special service</option><option value="practice">Practice / rehearsal</option></select></div>' +
+            '<div class="field"><label for="special-date">Date</label><input class="input" id="special-date" type="date" required></div>' +
+            '<div class="field"><label for="special-label">Label</label><input class="input" id="special-label" maxlength="60" placeholder="Christmas Eve" required></div>' +
+            '<div class="field"><label for="special-time">Time (optional)</label><input class="input" id="special-time" maxlength="40" placeholder="7:00 PM"></div>' +
+            '<div class="field"><label for="special-note">Note (optional)</label><input class="input" id="special-note" maxlength="80" placeholder="Meet in the sanctuary"></div>' +
+            '<button class="btn btn-copper btn-block" type="submit">Save date</button>' +
+          '</form>' +
+        '</div>' +
+      '</div>'
+    );
+    $('close-modal').onclick = closeModal;
+    $('special-type').onchange = () => {
+      $('special-label').placeholder = $('special-type').value === 'practice' ? 'Midweek rehearsal' : 'Christmas Eve';
+    };
+    $('date-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const date = $('special-date').value;
+      const label = $('special-label').value.trim();
+      const note = $('special-note').value.trim();
+      const type = $('special-type').value === 'practice' ? 'practice' : 'service';
+      const time = $('special-time').value.trim();
+      try {
+        if (isDemo()) {
+          state.data.dates = state.data.dates.filter((d) => d.date !== date).concat([{ date, label, note, type, time }]);
+          saveDemo(state.data);
+        } else {
+          applyData(await api('addDate', { date, label, note, type, time }));
+        }
+        closeModal();
+        selectDate(date, true);
+        toast(type === 'practice' ? 'Practice date saved' : 'Special date saved');
+      } catch (err) {
+        if (err.unauthorized) { closeModal(); return handleUnauthorized(); }
+        toast(err.message || 'Could not save that date');
+      }
+    };
+  }
+
+  function upsertLocalSetlist(date, patch) {
+    if (!state.data.setlists) state.data.setlists = {};
+    state.data.setlists[date] = Object.assign({}, setlistFor(date), patch, {
+      date: date,
+      updatedAt: new Date().toISOString()
+    });
+  }
+
+  function openEditSetlist(date) {
+    if (!isAdmin()) return toast('Only admin can edit the setlist');
+    if (!date) return;
+    const setlist = setlistFor(date);
+    openModal(
+      '<div class="preview-box">' +
+        '<div class="preview-header"><strong>Edit Setlist</strong><button class="btn btn-ghost" id="close-modal" type="button">Close</button></div>' +
+        '<div class="preview-body">' +
+          '<div class="card-sub" style="margin-bottom:12px">' + escapeHtml(formatLong(date)) + '</div>' +
+          '<form id="setlist-text-form">' +
+            '<div class="field">' +
+              '<label for="setlist-text">Paste setlist text</label>' +
+              '<textarea class="input" id="setlist-text" maxlength="20000" placeholder="Paste from Church Music Planner → Copy Text">' + escapeHtml(setlist.text || '') + '</textarea>' +
+              '<div class="hint">Paste from Church Music Planner → Copy Text. Line breaks and song links are kept.</div>' +
+            '</div>' +
+            '<div class="toolbar">' +
+              '<button class="btn btn-copper" type="submit">Save setlist text</button>' +
+              '<button class="btn btn-ghost" id="clear-setlist-text" type="button">Clear text</button>' +
+            '</div>' +
+          '</form>' +
+          '<div class="field">' +
+            '<label for="setlist-pdf">Upload setlist PDF</label>' +
+            '<input class="file-input" id="setlist-pdf" type="file" accept="application/pdf,.pdf">' +
+            '<div class="hint">PDF only, up to 10 MB.</div>' +
+            (setlist.pdfName ? '<div class="card-sub" style="margin-top:8px">Current PDF: ' + escapeHtml(setlist.pdfName) + '</div>' : '') +
+          '</div>' +
+          '<div class="toolbar" style="margin-bottom:0">' +
+            '<button class="btn btn-navy" id="save-setlist-pdf" type="button">Save PDF</button>' +
+            (setlist.pdfUrl || setlist.pdfName ? '<button class="btn btn-ghost" id="remove-setlist-pdf" type="button">Remove PDF</button>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+    $('close-modal').onclick = closeModal;
+    $('setlist-text-form').onsubmit = (e) => {
+      e.preventDefault();
+      saveSetlistText(date, $('setlist-text').value, false);
+    };
+    $('clear-setlist-text').onclick = () => saveSetlistText(date, '', true);
+    $('save-setlist-pdf').onclick = () => uploadSetlistPdf(date);
+    const removePdf = $('remove-setlist-pdf');
+    if (removePdf) removePdf.onclick = () => removeSetlistPdf(date);
+  }
+
+  async function saveSetlistText(date, text, clearing) {
+    if (!isAdmin()) return toast('Only admin can edit the setlist');
+    text = String(text || '');
+    if (text.length > 20000) return toast('Setlist text can be up to 20,000 characters');
+    const snapshot = JSON.stringify(state.data);
+    upsertLocalSetlist(date, { text: text });
+    setSync('saving', 'Saving');
+    try {
+      if (isDemo()) {
+        saveDemo(state.data);
+        setSync('demo', 'Demo');
+      } else {
+        applyData(await api('saveSetlistText', { date: date, text: text }));
+        setSync('saved', 'Live');
+      }
+      closeModal();
+      render();
+      toast(clearing || !text.trim() ? 'Setlist text cleared' : 'Setlist text saved');
+    } catch (err) {
+      state.data = JSON.parse(snapshot);
+      render();
+      if (err.unauthorized) { closeModal(); return handleUnauthorized(); }
+      toast(err.message || 'Could not save the setlist text');
+    }
+  }
+
+  async function uploadSetlistPdf(date) {
+    if (!isAdmin()) return toast('Only admin can edit the setlist');
+    const input = $('setlist-pdf');
+    const file = input && input.files && input.files[0];
+    if (!file) return toast('Choose a PDF first');
+    const name = String(file.name || 'setlist.pdf');
+    const type = String(file.type || '').toLowerCase();
+    if (type && type !== 'application/pdf' && !/\.pdf$/i.test(name)) return toast('Only PDF files can be uploaded');
+    if (!/\.pdf$/i.test(name) && type !== 'application/pdf') return toast('Only PDF files can be uploaded');
+    if (file.size > MAX_PDF_BYTES) return toast('PDF files can be up to 10 MB');
+    const snapshot = JSON.stringify(state.data);
+    setSync('saving', 'Saving');
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      if (isDemo()) {
+        upsertLocalSetlist(date, {
+          pdfUrl: dataUrl,
+          pdfFileId: 'demo-' + Date.now(),
+          pdfName: name
+        });
+        saveDemo(state.data);
+        setSync('demo', 'Demo');
+      } else {
+        applyData(await api('uploadSetlistPdf', {
+          date: date,
+          fileName: name,
+          base64Data: dataUrlToBase64(dataUrl)
+        }));
+        setSync('saved', 'Live');
+      }
+      closeModal();
+      render();
+      toast('Setlist PDF saved');
+    } catch (err) {
+      state.data = JSON.parse(snapshot);
+      render();
+      if (err.unauthorized) { closeModal(); return handleUnauthorized(); }
+      toast(err.message || 'Could not save that PDF');
+    }
+  }
+
+  async function removeSetlistPdf(date) {
+    if (!isAdmin()) return toast('Only admin can edit the setlist');
+    const snapshot = JSON.stringify(state.data);
+    upsertLocalSetlist(date, { pdfUrl: '', pdfFileId: '', pdfName: '' });
+    setSync('saving', 'Saving');
+    try {
+      if (isDemo()) {
+        saveDemo(state.data);
+        setSync('demo', 'Demo');
+      } else {
+        applyData(await api('removeSetlistPdf', { date: date }));
+        setSync('saved', 'Live');
+      }
+      closeModal();
+      render();
+      toast('Setlist PDF removed');
+    } catch (err) {
+      state.data = JSON.parse(snapshot);
+      render();
+      if (err.unauthorized) { closeModal(); return handleUnauthorized(); }
+      toast(err.message || 'Could not remove that PDF');
+    }
+  }
+
+  function openSetup() {
+    openModal(
+      '<div class="preview-box">' +
+        '<div class="preview-header"><strong>Google Sheets setup</strong><button class="btn btn-ghost" id="close-modal" type="button">Close</button></div>' +
+        '<div class="preview-body">' +
+          '<p style="font-size:13px;color:var(--text2);line-height:1.45;margin-bottom:12px">Paste the Apps Script Web App URL to test live sync on this phone. For the whole team, also paste the same URL into <code>APPS_SCRIPT_URL</code> in index.html. The team passcode is never stored in this app.</p>' +
+          '<div class="field"><label for="api-input">Web App URL</label><input class="input" id="api-input" placeholder="https://script.google.com/macros/s/.../exec" value="' + escapeHtml(apiUrl()) + '"></div>' +
+          '<div class="toolbar">' +
+            '<button class="btn btn-copper" id="save-api" type="button">Save URL</button>' +
+            '<button class="btn btn-ghost" id="clear-api" type="button">Use Demo Mode</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+    $('close-modal').onclick = closeModal;
+    $('save-api').onclick = () => {
+      const url = $('api-input').value.trim();
+      if (!url) return toast('Paste a Web App URL first');
+      localStorage.setItem(STORE.api, url);
+      closeModal();
+      boot();
+    };
+    $('clear-api').onclick = () => {
+      localStorage.removeItem(STORE.api);
+      closeModal();
+      boot();
+    };
+  }
+
+  function showUnlock(message) {
+    $('unlock-screen').classList.remove('hidden');
+    $('name-screen').classList.add('hidden');
+    $('main-ui').classList.add('hidden');
+    $('main-ui').style.display = 'none';
+    if (message) {
+      $('unlock-error').textContent = message;
+      $('unlock-error').classList.remove('hidden');
+    } else {
+      $('unlock-error').classList.add('hidden');
+    }
+    $('unlock-copy').textContent = isDemo()
+      ? 'This is a preview of the lock screen. Demo Mode does not need a passcode. Once Google Sheets is connected, the team or admin passcode is checked by Apps Script.'
+      : 'Enter the team or admin passcode to see who is serving and sign up for Piano, Guitar, Bass, Drums, Singing, or Soundboard.';
+    $('passcode-input').value = '';
+    $('unlock-back').classList.toggle('hidden', !isDemo());
+    setTimeout(() => $('passcode-input').focus(), 50);
+  }
+
+  function showName() {
+    $('unlock-screen').classList.add('hidden');
+    $('main-ui').classList.add('hidden');
+    $('main-ui').style.display = 'none';
+    $('name-screen').classList.remove('hidden');
+    const grid = $('name-grid');
+    grid.innerHTML = rosterNames().map((name) => '<button class="name-chip" type="button" data-pick="' + escapeHtml(name) + '">' + escapeHtml(name) + '</button>').join('');
+    grid.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.onclick = () => chooseName(btn.getAttribute('data-pick'));
+    });
+    $('name-input').value = '';
+  }
+
+  async function chooseName(name) {
+    name = String(name || '').trim().replace(/\s+/g, ' ');
+    if (!name) return toast('Enter a name to continue');
+    state.person = name;
+    localStorage.setItem(STORE.person, name);
+    try {
+      if (isDemo()) {
+        if (!state.data.roster.some((r) => namesMatch(r.name, name))) {
+          state.data.roster.push({ name });
+          saveDemo(state.data);
+        }
+      } else {
+        applyData(await api('upsertRoster', { name }));
+      }
+    } catch (err) {
+      if (err.unauthorized) return handleUnauthorized();
+    }
+    showMain();
+  }
+
+  function showMain() {
+    $('unlock-screen').classList.add('hidden');
+    $('name-screen').classList.add('hidden');
+    $('main-ui').classList.remove('hidden');
+    $('main-ui').style.display = 'flex';
+    $('demo-banner').classList.toggle('hidden', !isDemo());
+    $('live-banner').classList.toggle('hidden', isDemo());
+    $('lock-btn').classList.toggle('hidden', isDemo());
+    setSync(isDemo() ? 'demo' : 'saved', isDemo() ? 'Demo' : 'Live');
+    render();
+  }
+
+  async function boot() {
+    applyTheme(localStorage.getItem(STORE.theme) || 'light');
+    if (qsApi()) localStorage.setItem(STORE.api, qsApi());
+
+    if (!isDemo()) {
+      if (!savedPasscode()) {
+        showUnlock();
+        return;
+      }
+      try {
+        applyData(await api('getRoster'));
+      } catch (err) {
+        if (err.unauthorized) return handleUnauthorized();
+        showUnlock();
+        $('unlock-error').textContent = err.message || 'Could not reach Google Sheets.';
+        $('unlock-error').classList.remove('hidden');
+        return;
+      }
+    } else {
+      applyData(loadDemo());
+    }
+
+    if (!state.person) showName();
+    else showMain();
+    refresh(true);
+  }
+
+  $('unlock-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const passcode = $('passcode-input').value;
+    if (isDemo()) {
+      showUnlock();
+      $('unlock-error').textContent = 'Demo Mode does not check a passcode. Connect Google Sheets to use the real team lock.';
+      $('unlock-error').classList.remove('hidden');
+      return;
+    }
+    localStorage.setItem(STORE.passcode, passcode);
+    try {
+      applyData(await api('getRoster'));
+      if (!state.person) showName();
+      else showMain();
+    } catch (err) {
+      localStorage.removeItem(STORE.passcode);
+      if (err.unauthorized) showUnlock('Incorrect or updated passcode. Enter the current team or admin passcode to continue.');
+      else {
+        showUnlock();
+        $('unlock-error').textContent = err.message || 'Could not reach Google Sheets.';
+        $('unlock-error').classList.remove('hidden');
+      }
+    }
+  };
+
+  $('name-form').onsubmit = (e) => {
+    e.preventDefault();
+    chooseName($('name-input').value);
+  };
+  $('switch-btn').onclick = () => {
+    state.person = '';
+    localStorage.removeItem(STORE.person);
+    showName();
+  };
+  $('theme-btn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  $('unlock-theme').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  $('refresh-btn').onclick = () => refresh();
+  $('lock-btn').onclick = () => {
+    localStorage.removeItem(STORE.passcode);
+    showUnlock();
+  };
+  $('setup-btn').onclick = openSetup;
+  $('setup-btn-live').onclick = openSetup;
+  $('demo-member-btn').onclick = () => {
+    state.demoAdmin = false;
+    localStorage.setItem(STORE.demoAdmin, '0');
+    closeModal();
+    render();
+  };
+  $('demo-admin-btn').onclick = () => {
+    state.demoAdmin = true;
+    localStorage.setItem(STORE.demoAdmin, '1');
+    render();
+  };
+  $('preview-lock-btn').onclick = () => showUnlock();
+  $('unlock-back').onclick = () => {
+    if (!state.person) showName();
+    else showMain();
+  };
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.onclick = () => {
+      state.tab = tab.dataset.tab;
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === tab));
+      render();
+      $('main').scrollTop = 0;
+    };
+  });
+  $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) closeModal(); });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !$('main-ui').classList.contains('hidden')) refresh(true);
+  });
+  window.addEventListener('focus', () => {
+    if (!$('main-ui').classList.contains('hidden')) refresh(true);
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
