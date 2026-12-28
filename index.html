@@ -49,7 +49,6 @@
   --drum-bg:#EDE8F5;--drum-c:#6B4A8A;
   --guitar-bg:#F3E6DC;--guitar-c:#A05A2C;
   --bass-bg:#E0EEF0;--bass-c:#2A6B78;
-  --sound-bg:#E0F0E4;--sound-c:#3A6B52;
 }
 [data-theme="dark"]{
   --bg:#1C1C1E;--bg2:#2A2A2E;--bg3:#333338;--bg4:#3A3A40;
@@ -75,7 +74,6 @@
   --drum-bg:#2A2238;--drum-c:#8B7ABF;
   --guitar-bg:#2A2018;--guitar-c:#D4A07A;
   --bass-bg:#1A2A2E;--bass-c:#6BB8C4;
-  --sound-bg:#1A3020;--sound-c:#5AAE6A;
 }
 html[data-text-size="normal"]{font-size:100%}
 html[data-text-size="large"]{font-size:115%}
@@ -152,20 +150,22 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
 .role-Drums{color:var(--drum-c)}
 .role-Guitar{color:var(--guitar-c)}
 .role-Bass{color:var(--bass-c)}
-.role-Soundboard{color:var(--sound-c)}
 .pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;font-size:0.75rem;font-weight:600;margin:0 4px 4px 0}
 .pill-Piano{background:var(--piano-bg);color:var(--piano-c)}
 .pill-Singing{background:var(--sing-bg);color:var(--sing-c)}
 .pill-Drums{background:var(--drum-bg);color:var(--drum-c)}
 .pill-Guitar{background:var(--guitar-bg);color:var(--guitar-c)}
 .pill-Bass{background:var(--bass-bg);color:var(--bass-c)}
-.pill-Soundboard{background:var(--sound-bg);color:var(--sound-c)}
 .need-text{font-size:0.75rem;color:var(--orange);font-weight:600}
 .slot-count{font-size:0.6875rem;font-weight:700;color:var(--text2);margin-left:6px}
 .slot-count.full{color:var(--green)}
 .filled-by{font-size:0.75rem;color:var(--text2);font-weight:600}
-.admin-remove{background:none;border:none;color:inherit;font-size:0.75rem;font-weight:700;
-  cursor:pointer;margin-left:4px;padding:0 2px;line-height:1}
+.admin-remove,.chip-x{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-width:2.25rem;min-height:2.25rem;padding:6px 10px;border:1.5px solid var(--red);border-radius:999px;
+  background:var(--red-bg);color:var(--red);font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:700;
+  cursor:pointer;line-height:1.2;white-space:nowrap;max-width:100%}
+.admin-remove{margin:0 4px 4px 0}
+.admin-remove-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .role-btn{border:none;border-radius:8px;padding:8px 10px;font-family:'DM Sans',sans-serif;
   font-size:0.75rem;font-weight:700;cursor:pointer;white-space:normal;max-width:100%}
 .role-btn.off{background:var(--accent);color:#fff}
@@ -249,7 +249,7 @@ input[type="file"],.file-input{padding:8px 0;border:none;background:transparent}
   background:var(--card-bg);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:0.6875rem;font-weight:600;
   cursor:pointer;white-space:normal;max-width:100%}
 .role-chips{display:flex;flex-wrap:wrap;gap:6px}
-.role-chip-wrap{display:inline-flex;align-items:center;gap:2px;max-width:100%}
+.role-chip-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
 .role-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:999px;padding:6px 10px;
   font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;line-height:1.25;cursor:pointer;
   background:var(--bg3);color:var(--text);border:1.5px solid var(--border);word-break:break-word}
@@ -257,8 +257,6 @@ input[type="file"],.file-input{padding:8px 0;border:none;background:transparent}
 .role-chip.mine{background:var(--green-bg);border-color:var(--green);border-style:solid;color:var(--green-c)}
 .role-chip.filled{background:var(--bg3);border-style:solid;color:var(--text2);cursor:default}
 .role-chip:disabled{opacity:.7;cursor:default}
-.chip-x{border:none;background:none;color:inherit;font-size:0.8125rem;font-weight:700;cursor:pointer;
-  padding:0 0 0 2px;line-height:1}
 .sunday-practice-note{font-size:0.8125rem;color:var(--text2);line-height:1.4}
 .song-box{background:var(--card-bg);border-radius:10px;padding:14px 16px;margin:0 0 12px;
   box-shadow:0 1px 3px var(--shadow);border-left:3px solid var(--accent)}
@@ -315,7 +313,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     <div class="gate-card">
       <img src="icon-192.png" alt="Church Music Sign-Up">
       <h1>Church Music Sign-Up</h1>
-      <p id="unlock-copy">Enter the team or admin passcode to see who is serving and sign up for Piano, Guitar, Bass, Drums, Singing, or Soundboard.</p>
+      <p id="unlock-copy">Enter the team or admin passcode to see who is serving and sign up for Piano, Guitar, Bass, Drums, or Singing.</p>
       <div id="unlock-error" class="banner banner-error hidden"></div>
       <form id="unlock-form">
         <div class="field" style="text-align:left">
@@ -395,7 +393,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       <div class="identity-bar">
         <div>
           <div class="identity-name" id="who-name">—</div>
-          <div class="identity-sub">Tap any open role to sign up</div>
+          <div class="identity-sub" id="identity-sub">Tap any open role to sign up</div>
         </div>
         <button class="btn btn-ghost" id="switch-btn" type="button">Switch person</button>
       </div>
@@ -434,8 +432,8 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
 
 <script>
 (function () {
-  const ROLES = ['Piano', 'Guitar', 'Bass', 'Drums', 'Singing', 'Soundboard'];
-  const CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 2, Soundboard: 2 };
+  const ROLES = ['Piano', 'Guitar', 'Bass', 'Drums', 'Singing'];
+  const CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 2 };
   const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const STORE = {
     person: 'cmsu.person',
@@ -671,11 +669,26 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     if (isNaN(d.getTime())) return '';
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
+  function isKnownRole(role) {
+    return ROLES.indexOf(role) !== -1;
+  }
+  function normalizeSignup(item) {
+    if (!item) return null;
+    const date = String(item.date || '').trim();
+    const role = String(item.role || '').trim();
+    const name = String(item.name || '').trim();
+    if (!date || !name || !isKnownRole(role)) return null;
+    return { date: date, role: role, name: name, updatedAt: item.updatedAt || '' };
+  }
+  function normalizeSignups(signups) {
+    return (signups || []).map(normalizeSignup).filter(Boolean);
+  }
+
   function applyData(data) {
     if (!isDemo()) state.isAdmin = !!data.isAdmin;
     const showSuggestions = isDemo() || !!data.isAdmin;
     state.data = {
-      signups: data.signups || [],
+      signups: normalizeSignups(data.signups),
       dates: (data.dates || []).map(normalizeDateEntry),
       roster: data.roster || [],
       songOfTheMonth: normalizeSongOfTheMonth(data.songOfTheMonth),
@@ -787,7 +800,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       add(sundays[0], 'Singing', 'Sarah');
       add(sundays[0], 'Singing', 'Ruth');
       add(sundays[0], 'Guitar', 'Donny');
-      add(sundays[0], 'Soundboard', 'Caleb');
+      add(sundays[0], 'Bass', 'Caleb');
     }
     if (sundays[1]) {
       add(sundays[1], 'Singing', 'Sarah');
@@ -796,7 +809,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     if (sundays[2]) {
       add(sundays[2], 'Piano', 'Donny');
       add(sundays[2], 'Drums', 'Micah');
-      add(sundays[2], 'Soundboard', 'Caleb');
+      add(sundays[2], 'Bass', 'Caleb');
     }
     if (sundays[3]) dates.push({ date: sundays[3], label: 'Communion Sunday', note: '', type: 'service', time: '' });
     if (christmas) {
@@ -844,6 +857,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         parsed.songOfTheMonth = normalizeSongOfTheMonth(parsed.songOfTheMonth);
         parsed.songSuggestions = (parsed.songSuggestions || []).map(normalizeSuggestion);
         parsed.setlists = normalizeSetlists(parsed.setlists);
+        parsed.signups = normalizeSignups(parsed.signups);
         return parsed;
       }
     } catch (e) {}
@@ -965,7 +979,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     return entry.label;
   }
   function shortRole(role) {
-    return role === 'Soundboard' ? 'Sound' : role;
+    return role;
   }
   function monthShort(d) {
     return d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
@@ -1016,13 +1030,13 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     const full = isSlotFull(date, role);
     const cap = capacityFor(role);
     const names = people.length
-      ? people.map((s) => {
-          const remove = isAdmin() && canEdit
-            ? '<button class="admin-remove" data-admin-remove="' + date + '" data-role="' + role + '" data-name="' + escapeHtml(s.name) + '" type="button" aria-label="Remove ' + escapeHtml(s.name) + '">×</button>'
-            : '';
-          return '<span class="pill pill-' + role + '">' + escapeHtml(s.name) + remove + '</span>';
-        }).join('')
+      ? people.map((s) => '<span class="pill pill-' + role + '">' + escapeHtml(s.name) + '</span>').join('')
       : '<div class="need-text">Needs someone</div>';
+    const adminRemoves = isAdmin() && canEdit && people.length
+      ? '<div class="admin-remove-row">' + people.map((s) =>
+          '<button class="admin-remove" data-admin-remove="' + date + '" data-role="' + role + '" data-name="' + escapeHtml(s.name) + '" type="button" aria-label="Remove ' + escapeHtml(s.name) + ' from ' + role + '">Remove ' + escapeHtml(s.name) + '</button>'
+        ).join('') + '</div>'
+      : '';
     let action = '';
     if (canEdit && mine) {
       action = '<button class="role-btn on" data-toggle="' + date + '" data-role="' + role + '" type="button">I\'m on ' + role + ' ✓</button>';
@@ -1041,6 +1055,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
           '<div class="role-title role-' + role + '">' + role + '<span class="slot-count' + (full ? ' full' : '') + '">' + slotCountLabel(date, role) + '</span></div>' + action +
         '</div>' +
         '<div>' + names + '</div>' +
+        adminRemoves +
       '</div>'
     );
   }
@@ -1210,8 +1225,8 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     }
     const canTap = canEdit;
     const adminMarks = isAdmin() && canEdit
-      ? people.filter((s) => !namesMatch(s.name, state.person)).map((s) =>
-          '<button class="chip-x" data-admin-remove="' + date + '" data-role="' + role + '" data-name="' + escapeHtml(s.name) + '" type="button" aria-label="Remove ' + escapeHtml(s.name) + ' from ' + role + '">×</button>'
+      ? people.map((s) =>
+          '<button class="chip-x" data-admin-remove="' + date + '" data-role="' + role + '" data-name="' + escapeHtml(s.name) + '" type="button" aria-label="Remove ' + escapeHtml(s.name) + ' from ' + role + '">Remove ' + escapeHtml(s.name) + '</button>'
         ).join('')
       : '';
     return (
@@ -1408,7 +1423,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       return '<div class="team-card" data-open-date="' + date + '">' +
         '<div class="team-name">' + escapeHtml(formatLong(date)) + '</div>' +
         '<div class="coverage-row">' + coveragePills(date) + '</div>' +
-        (missing.length ? '<div class="need-text">Still needs ' + missing.join(', ') + '</div>' : '<div class="team-role">All six roles have someone signed up</div>') +
+        (missing.length ? '<div class="need-text">Still needs ' + missing.join(', ') + '</div>' : '<div class="team-role">All five roles have someone signed up</div>') +
       '</div>';
     }).join('');
     const practices = (state.data.dates || []).filter((d) => d.type === 'practice' && d.date >= ymd(today())).sort((a, b) => a.date.localeCompare(b.date));
@@ -1455,6 +1470,9 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   function render() {
     captureSongDrafts();
     $('who-name').textContent = state.person || '—';
+    $('identity-sub').textContent = isAdmin()
+      ? 'Tap any open role to sign up. Use Remove to take someone off a Sunday.'
+      : 'Tap any open role to sign up';
     $('admin-badge').classList.toggle('hidden', !isAdmin());
     $('live-banner').classList.toggle('hidden', isDemo() || !isAdmin());
     if (isDemo()) {
@@ -1693,6 +1711,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   async function adminRemoveSignup(date, role, name) {
     if (!isAdmin()) return toast('Only admin can remove someone else’s sign-up');
     if (!date || !role || !name) return;
+    if (!confirm('Remove ' + name + ' from ' + role + ' on ' + formatLong(date) + '?')) return;
     const snapshot = JSON.stringify(state.data);
     state.data.signups = state.data.signups.filter((s) => !(s.date === date && s.role === role && namesMatch(s.name, name)));
     render();
@@ -2085,7 +2104,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     }
     $('unlock-copy').textContent = isDemo()
       ? 'This is a preview of the lock screen. Demo Mode does not need a passcode. Once Google Sheets is connected, the team or admin passcode is checked by Apps Script.'
-      : 'Enter the team or admin passcode to see who is serving and sign up for Piano, Guitar, Bass, Drums, Singing, or Soundboard.';
+      : 'Enter the team or admin passcode to see who is serving and sign up for Piano, Guitar, Bass, Drums, or Singing.';
     $('passcode-input').value = '';
     $('unlock-back').classList.toggle('hidden', !isDemo());
     setTimeout(() => $('passcode-input').focus(), 50);

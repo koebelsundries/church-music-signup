@@ -1,6 +1,6 @@
 # Church Music Sign-Up
 
-A mobile-first progressive web app for the church music team. People open a link on their phone, pick their name, and tap to serve as **Piano**, **Guitar**, **Bass**, **Drums**, **Singing**, or **Soundboard**. The main screen is a scrollable **Sundays** list covering a rolling 4-month window from today. No app store, no personal login, and no build step.
+A mobile-first progressive web app for the church music team. People open a link on their phone, pick their name, and tap to serve as **Piano**, **Guitar**, **Bass**, **Drums**, or **Singing**. The main screen is a scrollable **Sundays** list covering a rolling 4-month window from today. No app store, no personal login, and no build step.
 
 This app is a sibling of [Church Music Planner](https://github.com/koebelsundries/church-music-planner): same parchment theme, dark mode, icons, and GitHub Pages hosting. Live sign-ups are stored in a free Google Sheet through a Google Apps Script web app.
 
@@ -10,7 +10,8 @@ This app is a sibling of [Church Music Planner](https://github.com/koebelsundrie
 - Tap **Aa** in the header (or on the lock and name screens) to choose **Normal**, **Large**, or **Extra Large** text. The phone remembers that choice.
 - The **Sundays** tab shows a vertical list of upcoming Sundays, plus any admin-added special dates and practices, from today through 4 calendar months ahead. Month pills (**All** plus each month in that window) filter the list. Saved dates outside the window stay in Google Sheets and simply stay hidden until they enter the window.
 - Above the list, a notice says: Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out). Sunday morning practice at 8:30 AM.
-- Each Sunday card has a date box on the left and one-tap role chips on the right for Piano, Guitar, Bass, Drums, Singing, and Soundboard. Tap an open chip to sign up, or tap your own chip to cancel. Multi-slot roles show who is signed up and the slot count, such as `Singing: Sarah (1/2) +`.
+- Each Sunday card has a date box on the left and one-tap role chips on the right for Piano, Guitar, Bass, Drums, and Singing. Tap an open chip to sign up, or tap your own chip to cancel. Multi-slot roles show who is signed up and the slot count, such as `Singing: Sarah (1/2) +`.
+- Admin sees a **Remove [Name]** button on each signed-up person on a Sunday. Tapping it asks for confirmation, then removes that sign-up. Regular team members do not see those buttons.
 - Optional special services and practice dates appear only when an admin adds them. Practices show the weekday in the date box and the time and label on the card.
 - Admin can set, edit, or clear a custom title on any regular Sunday, such as **Communion Sunday**. That title is stored on the existing `Dates` tab through the current `addDate` / `removeDate` actions, so `Code.gs` does not need to be re-pasted.
 - Right below the calendar, **Song of the Month** shows the current title, an optional note, and a clickable link when a full `http://` or `https://` URL is set. The link opens in a new tab.
@@ -32,9 +33,10 @@ These limits are enforced in the app and again in Apps Script while the script l
 | Bass | 1 |
 | Drums | 1 |
 | Singing | 2 |
-| Soundboard | 2 |
 
-If Piano, Guitar, Bass, or Drums is already taken, the panel shows **Filled by [Name]** and another team member cannot claim that slot. The person who signed up can cancel to reopen it. Admin can remove any sign-up.
+If Piano, Guitar, Bass, or Drums is already taken, the panel shows **Filled by [Name]** and another team member cannot claim that slot. The person who signed up can cancel to reopen it. Admin can remove any sign-up after a confirmation prompt.
+
+Soundboard is no longer an active role. If the `Signups` tab still has leftover `Soundboard` rows, the app and Apps Script ignore them so the Sundays list stays usable.
 
 If two phones try to take the last open slot at the same time, Apps Script returns `{ "ok": false, "error": "slot_taken", "takenBy": "..." }` and the app refreshes the roster with a short notice.
 
@@ -100,7 +102,7 @@ Both passcodes live only in Apps Script. They are never stored in `index.html` o
 The unlock screen is the same for everyone:
 
 - The team passcode unlocks the roster. Team members can sign up for open roles, cancel their own sign-ups, and suggest songs.
-- The admin passcode unlocks the same roster and also shows an **Admin** badge. Admin can edit Song of the Month, add or remove special dates, remove any sign-up, edit each Sunday's setlist, and view submitted song suggestions.
+- The admin passcode unlocks the same roster and also shows an **Admin** badge. Admin can edit Song of the Month, add or remove special dates, remove any sign-up from a Sunday after confirming, edit each Sunday's setlist, and view submitted song suggestions.
 - After a correct passcode, the phone remembers it.
 - **Lock** in the header forgets the passcode on that phone.
 - If you change a passcode, the next refresh returns `unauthorized`, the saved passcode is cleared, and the phone asks again.
@@ -189,7 +191,7 @@ The script checks the passcode on every `doGet` and `doPost`. A missing or wrong
 | 2026-12-27 | Singing | Sarah | … |
 | 2026-12-27 | Singing | Ruth | … |
 
-`role` is `Piano`, `Guitar`, `Bass`, `Drums`, `Singing`, or `Soundboard`. After this change, paste the updated `Code.gs` into Apps Script and deploy a new version so the server enforces the Singing cap of 2.
+`role` is `Piano`, `Guitar`, `Bass`, `Drums`, or `Singing`. After this change, paste the updated `Code.gs` into Apps Script and deploy a new version so the server drops Soundboard, keeps the Singing cap of 2, and continues to allow admin `removeSignup`. Leftover `Soundboard` rows on `Signups` are ignored.
 
 `SongSuggestions` columns: `id`, `song`, `note`, `suggestedBy`, `createdAt`, `url`. `url` is optional. Team passcode responses omit `songSuggestions`; admin passcode responses include them.
 
