@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+(function () {
+  try {
+    var size = localStorage.getItem('cms_text_size');
+    if (size === 'large' || size === 'xlarge' || size === 'normal') {
+      document.documentElement.setAttribute('data-text-size', size);
+    }
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -67,7 +77,10 @@
   --bass-bg:#1A2A2E;--bass-c:#6BB8C4;
   --sound-bg:#1A3020;--sound-c:#5AAE6A;
 }
-html,body{height:100%;height:100dvh;overflow:hidden;background:var(--bg)}
+html[data-text-size="normal"]{font-size:100%}
+html[data-text-size="large"]{font-size:115%}
+html[data-text-size="xlarge"]{font-size:130%}
+html,body{height:100%;height:100dvh;overflow:hidden;background:var(--bg);max-width:100%}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
   -webkit-font-smoothing:antialiased;overscroll-behavior:none;transition:background .25s,color .25s}
 #app{width:100%;height:100%;height:100dvh;display:flex;flex-direction:column;min-height:0}
@@ -75,54 +88,55 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
   background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}
 .app-main{flex:1;min-height:0;width:100%;max-width:500px;margin:0 auto;overflow-x:hidden;overflow-y:auto;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 24px}
-.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 9rem}
 .brand-icon{width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;
   box-shadow:0 1px 3px var(--shadow);background:var(--card-bg)}
-.logo{font-family:'DM Serif Display',serif;font-size:18px;color:var(--accent);letter-spacing:-0.3px;line-height:1.15}
-@media (min-width:420px){.logo{font-size:22px}}
-.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.logo{font-family:'DM Serif Display',serif;font-size:1.125rem;color:var(--accent);letter-spacing:-0.3px;line-height:1.15}
+@media (min-width:420px){.logo{font-size:1.375rem}}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;flex-shrink:0}
 .theme-toggle,.icon-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;
-  font-size:16px;cursor:pointer;line-height:1;color:var(--text2)}
-.icon-btn{font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;padding:6px 8px}
-.identity-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:1rem;cursor:pointer;line-height:1;color:var(--text2)}
+.icon-btn{font-size:0.75rem;font-weight:600;font-family:'DM Sans',sans-serif;padding:6px 8px}
+.identity-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   background:var(--card-bg);border-radius:10px;padding:10px 12px;margin-bottom:10px;
   box-shadow:0 1px 3px var(--shadow)}
-.identity-name{font-size:14px;font-weight:600;color:var(--text)}
-.identity-sub{font-size:12px;color:var(--text2);margin-top:1px}
-.banner{font-size:12px;line-height:1.4;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.identity-bar>div{min-width:0;flex:1 1 8rem}
+.identity-name{font-size:0.875rem;font-weight:600;color:var(--text)}
+.identity-sub{font-size:0.75rem;color:var(--text2);margin-top:1px}
+.banner{font-size:0.75rem;line-height:1.4;border-radius:8px;padding:8px 10px;margin-bottom:10px}
 .banner-demo{background:var(--note-bg);color:var(--note-c)}
 .banner-error{background:var(--red-bg);color:var(--red)}
 .practice-notice{background:var(--note-bg);color:var(--note-c);border:1px solid var(--border2);
   border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;margin-bottom:12px;
-  font-size:13px;line-height:1.45;font-weight:500;box-shadow:0 1px 3px var(--shadow)}
+  font-size:0.8125rem;line-height:1.45;font-weight:500;box-shadow:0 1px 3px var(--shadow)}
 .practice-notice p+p{margin-top:4px}
 .banner strong{font-weight:700}
 .filters{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
 .chip{flex-shrink:0;padding:6px 12px;border-radius:20px;border:1.5px solid var(--border);
-  background:var(--chip-bg);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
-  color:var(--text2);cursor:pointer;white-space:nowrap}
+  background:var(--chip-bg);font-family:'DM Sans',sans-serif;font-size:0.8125rem;font-weight:500;
+  color:var(--text2);cursor:pointer;white-space:normal;max-width:100%}
 .chip.active{border-color:var(--accent);background:var(--accent);color:#fff}
-.section-label{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;
+.section-label{font-size:0.75rem;font-weight:600;color:var(--text2);text-transform:uppercase;
   letter-spacing:0.5px;margin:4px 0 8px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .btn{padding:8px 12px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;
-  font-size:13px;font-weight:600;cursor:pointer}
+  font-size:0.8125rem;font-weight:600;cursor:pointer;white-space:normal;max-width:100%}
 .btn-copper{background:var(--accent);color:#fff}
 .btn-navy{background:var(--accent2);color:#fff}
 .btn-ghost{background:var(--ghost-bg);color:var(--ghost-c)}
 .btn-green{background:var(--green-bg);color:var(--green-c)}
-.btn-block{width:100%;padding:12px;font-size:15px;border-radius:10px}
+.btn-block{width:100%;padding:12px;font-size:0.9375rem;border-radius:10px}
 .card{background:var(--card-bg);border-radius:10px;padding:14px 16px;margin-bottom:10px;
   box-shadow:0 1px 3px var(--shadow);border-left:3px solid var(--accent2)}
 .card.needs{border-left-color:var(--orange)}
 .card.covered{border-left-color:var(--green)}
 .card.mine{border-left-color:var(--accent)}
 .card.practice{border-left-color:var(--purple)}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
-.card-date{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent);line-height:1.15}
-.card-sub{font-size:12px;color:var(--text2);margin-top:3px}
-.badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.card-date{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--accent);line-height:1.15}
+.card-sub{font-size:0.75rem;color:var(--text2);margin-top:3px}
+.badge{font-size:0.625rem;padding:2px 8px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center}
 .badge-note{background:var(--note-bg);color:var(--note-c)}
 .badge-need{background:var(--orange-bg);color:var(--orange)}
 .badge-ok{background:var(--green-bg);color:var(--green-c)}
@@ -131,145 +145,160 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
 .role-slot{background:var(--bg3);border-radius:8px;padding:10px;margin-bottom:6px}
 .role-slot.needed{outline:1.5px solid var(--orange);background:var(--orange-bg)}
 .role-slot.mine{outline:1.5px solid var(--green)}
-.role-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.role-title{font-size:13px;font-weight:700}
+.role-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.role-title{font-size:0.8125rem;font-weight:700}
 .role-Piano{color:var(--piano-c)}
 .role-Singing{color:var(--sing-c)}
 .role-Drums{color:var(--drum-c)}
 .role-Guitar{color:var(--guitar-c)}
 .role-Bass{color:var(--bass-c)}
 .role-Soundboard{color:var(--sound-c)}
-.pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;margin:0 4px 4px 0}
+.pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;font-size:0.75rem;font-weight:600;margin:0 4px 4px 0}
 .pill-Piano{background:var(--piano-bg);color:var(--piano-c)}
 .pill-Singing{background:var(--sing-bg);color:var(--sing-c)}
 .pill-Drums{background:var(--drum-bg);color:var(--drum-c)}
 .pill-Guitar{background:var(--guitar-bg);color:var(--guitar-c)}
 .pill-Bass{background:var(--bass-bg);color:var(--bass-c)}
 .pill-Soundboard{background:var(--sound-bg);color:var(--sound-c)}
-.need-text{font-size:12px;color:var(--orange);font-weight:600}
-.slot-count{font-size:11px;font-weight:700;color:var(--text2);margin-left:6px}
+.need-text{font-size:0.75rem;color:var(--orange);font-weight:600}
+.slot-count{font-size:0.6875rem;font-weight:700;color:var(--text2);margin-left:6px}
 .slot-count.full{color:var(--green)}
-.filled-by{font-size:12px;color:var(--text2);font-weight:600}
-.admin-remove{background:none;border:none;color:inherit;font-size:12px;font-weight:700;
+.filled-by{font-size:0.75rem;color:var(--text2);font-weight:600}
+.admin-remove{background:none;border:none;color:inherit;font-size:0.75rem;font-weight:700;
   cursor:pointer;margin-left:4px;padding:0 2px;line-height:1}
 .role-btn{border:none;border-radius:8px;padding:8px 10px;font-family:'DM Sans',sans-serif;
-  font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+  font-size:0.75rem;font-weight:700;cursor:pointer;white-space:normal;max-width:100%}
 .role-btn.off{background:var(--accent);color:#fff}
 .role-btn.on{background:var(--green-bg);color:var(--green-c)}
 .team-card{background:var(--card-bg);border-radius:10px;padding:14px 16px;margin-bottom:8px;
   box-shadow:0 1px 3px var(--shadow);border-left:3px solid var(--accent2)}
-.team-name{font-size:15px;font-weight:600}
-.team-role{font-size:12px;color:var(--text2);margin-top:2px}
+.team-name{font-size:0.9375rem;font-weight:600}
+.team-role{font-size:0.75rem;color:var(--text2);margin-top:2px}
 .tab-bar{position:relative;flex-shrink:0;z-index:200;background:var(--tab-bg);
   border-top:1px solid var(--tab-border);display:flex;justify-content:center;
   padding-bottom:env(safe-area-inset-bottom,8px)}
 .tab-bar-inner{display:flex;max-width:500px;width:100%}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:10px 0 6px;border:none;background:none;font-family:'DM Sans',sans-serif;
-  cursor:pointer;color:var(--text3);font-size:11px}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:10px 4px 6px;border:none;background:none;font-family:'DM Sans',sans-serif;
+  cursor:pointer;color:var(--text3);font-size:0.6875rem;text-align:center;line-height:1.2}
 .tab.active{color:var(--accent);font-weight:600}
-.tab-icon{font-size:18px}
+.tab-icon{font-size:1.125rem}
 .overlay{position:fixed;inset:0;z-index:300;background:var(--overlay);
   display:flex;align-items:center;justify-content:center;padding:16px}
 .preview-box{background:var(--preview-bg);border-radius:12px;max-width:500px;width:100%;
   max-height:85vh;overflow:auto;box-shadow:0 8px 32px var(--shadow)}
 .preview-header{padding:16px 20px;border-bottom:1px solid var(--border2);
-  display:flex;justify-content:space-between;align-items:center;gap:8px}
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.preview-header strong{min-width:0;overflow-wrap:anywhere}
 .preview-body{padding:16px 20px 20px}
-.input,select.input{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;
-  background:var(--input-bg);font-family:'DM Sans',sans-serif;font-size:16px;color:var(--text);outline:none}
+.input,select.input,textarea.input,input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;
+  background:var(--input-bg);font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--text);outline:none}
+input[type="file"],.file-input{padding:8px 0;border:none;background:transparent}
 .input:focus{border-color:var(--accent)}
 .field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.field label{display:block;font-size:0.75rem;font-weight:600;color:var(--text2);margin-bottom:6px}
 .empty{text-align:center;padding:36px 16px;color:var(--text2)}
-.sync{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+.sync{font-size:0.625rem;padding:2px 8px;border-radius:10px;font-weight:600}
 .sync-saving{background:var(--orange-bg);color:var(--orange)}
 .sync-saved{background:var(--green-bg);color:var(--green-c)}
 .sync-demo{background:var(--note-bg);color:var(--note-c)}
-.gate{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px;
-  width:100%;max-width:500px;margin:0 auto}
+.gate{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;
+  width:100%;max-width:500px;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
 .gate-card{width:100%;background:var(--card-bg);border-radius:12px;padding:24px 20px;
-  box-shadow:0 1px 3px var(--shadow);text-align:center}
+  box-shadow:0 1px 3px var(--shadow);text-align:center;max-width:100%;margin:auto 0}
 .gate-card img{width:72px;height:72px;border-radius:16px;margin-bottom:12px;box-shadow:0 1px 3px var(--shadow)}
-.gate-card h1{font-family:'DM Serif Display',serif;font-size:26px;color:var(--accent);margin-bottom:6px}
-.gate-card p{font-size:14px;color:var(--text2);line-height:1.45;margin-bottom:16px}
+.gate-card h1{font-family:'DM Serif Display',serif;font-size:1.625rem;color:var(--accent);margin-bottom:6px}
+.gate-card p{font-size:0.875rem;color:var(--text2);line-height:1.45;margin-bottom:16px}
 .name-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 .name-chip{padding:8px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--chip-bg);
-  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--text);cursor:pointer}
+  font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:600;color:var(--text);cursor:pointer}
 .hidden{display:none !important}
 .toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-  background:var(--text);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;z-index:400;
+  background:var(--text);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:0.8125rem;z-index:400;
   max-width:90%;box-shadow:0 8px 24px var(--shadow)}
-.remove-link{background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.remove-link{background:none;border:none;color:var(--text3);font-size:0.75rem;cursor:pointer;font-family:'DM Sans',sans-serif}
 .sundays-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;flex-wrap:wrap}
-.sundays-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent);line-height:1.2}
+.sundays-title{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--accent);line-height:1.2}
 .month-pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
 .month-pill{border:1px solid var(--border);background:var(--card-bg);color:var(--text2);border-radius:999px;
-  padding:5px 11px;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;line-height:1.2}
+  padding:5px 11px;font-size:0.75rem;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;line-height:1.2;
+  white-space:normal;max-width:100%}
 .month-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .sunday-card{display:flex;align-items:stretch;gap:10px;background:var(--card-bg);border-radius:12px;
   padding:10px;margin-bottom:10px;box-shadow:0 1px 3px var(--shadow);border:1px solid var(--border2);
-  max-width:100%;overflow:hidden}
+  max-width:100%;overflow:visible}
 .sunday-card.practice{border-color:var(--use-c)}
 .sunday-card.past{opacity:.62}
-.sunday-datebox{flex:0 0 58px;width:58px;background:var(--cat-bg);border-radius:10px;padding:8px 4px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:72px}
+.sunday-datebox{flex:0 0 3.625rem;width:3.625rem;min-width:3.625rem;background:var(--cat-bg);border-radius:10px;padding:0.5rem 0.25rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:4.5rem}
 .sunday-card.practice .sunday-datebox,.sunday-card.special .sunday-datebox{background:var(--use-bg)}
 .sunday-card.special .sunday-datebox{background:var(--tag-bg)}
-.sun-mon{font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--accent);text-transform:uppercase;line-height:1}
-.sun-day{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);line-height:1.05;margin:2px 0}
-.sun-dow{font-size:11px;font-weight:600;color:var(--text2);line-height:1}
+.sun-mon{font-size:0.6875rem;font-weight:700;letter-spacing:.4px;color:var(--accent);text-transform:uppercase;line-height:1}
+.sun-day{font-family:'DM Serif Display',serif;font-size:1.625rem;color:var(--text);line-height:1.05;margin:2px 0}
+.sun-dow{font-size:0.6875rem;font-weight:600;color:var(--text2);line-height:1}
 .sunday-body{flex:1;min-width:0}
-.sunday-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
-.sunday-heading{min-width:0}
-.sunday-name{font-size:15px;font-weight:700;color:var(--text);line-height:1.25;word-break:break-word}
-.sunday-custom{font-size:13px;font-weight:700;color:var(--accent);margin-top:2px;word-break:break-word}
-.sunday-meta{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.35}
-.sunday-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex-shrink:0;max-width:58%}
+.sunday-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.sunday-heading{min-width:0;flex:1 1 8rem}
+.sunday-name{font-size:0.9375rem;font-weight:700;color:var(--text);line-height:1.25;word-break:break-word}
+.sunday-custom{font-size:0.8125rem;font-weight:700;color:var(--accent);margin-top:2px;word-break:break-word}
+.sunday-meta{font-size:0.75rem;color:var(--text2);margin-top:2px;line-height:1.35}
+.sunday-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:1 1 auto;max-width:100%}
 .setlist-btn{border:none;border-radius:999px;padding:4px 9px;background:var(--use-bg);color:var(--use-c);
-  font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+  font-family:'DM Sans',sans-serif;font-size:0.6875rem;font-weight:700;cursor:pointer;white-space:normal;max-width:100%}
 .detail-btn,.title-btn,.setlist-edit-btn{border:1px solid var(--border);border-radius:999px;padding:4px 8px;
-  background:var(--card-bg);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;
-  cursor:pointer;white-space:nowrap}
+  background:var(--card-bg);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:0.6875rem;font-weight:600;
+  cursor:pointer;white-space:normal;max-width:100%}
 .role-chips{display:flex;flex-wrap:wrap;gap:6px}
 .role-chip-wrap{display:inline-flex;align-items:center;gap:2px;max-width:100%}
 .role-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:999px;padding:6px 10px;
-  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;line-height:1.25;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;line-height:1.25;cursor:pointer;
   background:var(--bg3);color:var(--text);border:1.5px solid var(--border);word-break:break-word}
 .role-chip.open{border-style:dashed;border-color:var(--accent);color:var(--accent);background:transparent}
 .role-chip.mine{background:var(--green-bg);border-color:var(--green);border-style:solid;color:var(--green-c)}
 .role-chip.filled{background:var(--bg3);border-style:solid;color:var(--text2);cursor:default}
 .role-chip:disabled{opacity:.7;cursor:default}
-.chip-x{border:none;background:none;color:inherit;font-size:13px;font-weight:700;cursor:pointer;
+.chip-x{border:none;background:none;color:inherit;font-size:0.8125rem;font-weight:700;cursor:pointer;
   padding:0 0 0 2px;line-height:1}
-.sunday-practice-note{font-size:13px;color:var(--text2);line-height:1.4}
+.sunday-practice-note{font-size:0.8125rem;color:var(--text2);line-height:1.4}
 .song-box{background:var(--card-bg);border-radius:10px;padding:14px 16px;margin:0 0 12px;
   box-shadow:0 1px 3px var(--shadow);border-left:3px solid var(--accent)}
 .song-box.suggest{border-left-color:var(--accent2)}
-.song-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.sotm-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--accent);line-height:1.2;margin-bottom:4px}
+.song-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.sotm-title{font-family:'DM Serif Display',serif;font-size:1.375rem;color:var(--accent);line-height:1.2;margin-bottom:4px}
 .song-link{display:inline-flex;align-items:center;margin-top:8px;color:var(--accent2);font-weight:600;
-  font-size:14px;text-decoration:none}
+  font-size:0.875rem;text-decoration:none}
 .song-link:hover,.song-link:focus{text-decoration:underline}
 .suggest-item{background:var(--bg3);border-radius:8px;padding:10px 12px;margin-bottom:6px}
-.suggest-song{font-size:14px;font-weight:600}
-.suggest-meta{font-size:12px;color:var(--text2);margin-top:2px}
-.admin-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;
+.suggest-song{font-size:0.875rem;font-weight:600}
+.suggest-meta{font-size:0.75rem;color:var(--text2);margin-top:2px}
+.admin-badge{font-size:0.625rem;padding:2px 8px;border-radius:10px;font-weight:700;
   background:var(--use-bg);color:var(--use-c);margin-left:4px}
 .role-toggle{display:flex;gap:6px;margin-top:8px}
 .setlist-box{background:var(--bg3);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
-.setlist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.setlist-text{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.setlist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.setlist-text{font-size:0.875rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--text)}
 .setlist-link{color:var(--accent2);font-weight:600;text-decoration:none;word-break:break-all}
 .setlist-link:hover,.setlist-link:focus{text-decoration:underline}
-.setlist-empty{font-size:12px;color:var(--text3)}
+.setlist-empty{font-size:0.75rem;color:var(--text3)}
 .setlist-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .setlist-pdf .btn{display:inline-flex;align-items:center;text-decoration:none}
-.setlist-pdf-name{font-size:12px;color:var(--text2);word-break:break-all}
-.setlist-mark{font-size:9px;line-height:1;color:var(--accent);font-weight:700}
+.setlist-pdf-name{font-size:0.75rem;color:var(--text2);word-break:break-all}
+.setlist-mark{font-size:0.5625rem;line-height:1;color:var(--accent);font-weight:700}
 textarea.input{min-height:150px;resize:vertical;line-height:1.45}
-.file-input{width:100%;font-size:13px;color:var(--text2)}
-.hint{font-size:12px;color:var(--text3);margin-top:4px;line-height:1.4}
+.file-input{width:100%;font-size:1rem;color:var(--text2)}
+.hint{font-size:0.75rem;color:var(--text3);margin-top:4px;line-height:1.4}
+.text-size-wrap{position:relative;flex-shrink:0}
+.text-size-btn{min-width:2.25rem;font-weight:700;letter-spacing:-0.03em}
+.text-size-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:260;background:var(--card-bg);
+  border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px var(--shadow);padding:6px;
+  min-width:9.75rem;max-width:min(12rem,calc(100vw - 24px));display:flex;flex-direction:column;gap:2px}
+.text-size-menu button{border:none;background:none;text-align:left;padding:8px 10px;border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:0.8125rem;font-weight:600;color:var(--text);cursor:pointer;width:100%}
+.text-size-menu button.active,.text-size-menu button[aria-checked="true"]{background:var(--accent);color:#fff}
+.gate-tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+.gate-tools .text-size-menu{right:auto;left:50%;transform:translateX(-50%)}
+.role-toggle{flex-wrap:wrap}
+.identity-name,.identity-sub,.sunday-name,.team-name,.sotm-title,.logo{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -296,7 +325,17 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         <button class="btn btn-copper btn-block" type="submit">Unlock</button>
       </form>
       <button class="btn btn-ghost hidden" id="unlock-back" type="button" style="margin-top:12px">Back to Demo Mode</button>
-      <button class="btn btn-ghost" id="unlock-theme" type="button" style="margin-top:12px">Toggle theme</button>
+      <div class="gate-tools">
+        <div class="text-size-wrap">
+          <button class="icon-btn text-size-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Text size" title="Text size">Aa</button>
+          <div class="text-size-menu hidden" role="menu" aria-label="Text size">
+            <button type="button" role="menuitemradio" data-text-size-option="normal" aria-checked="true">Normal</button>
+            <button type="button" role="menuitemradio" data-text-size-option="large" aria-checked="false">Large</button>
+            <button type="button" role="menuitemradio" data-text-size-option="xlarge" aria-checked="false">Extra Large</button>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="unlock-theme" type="button">Toggle theme</button>
+      </div>
     </div>
   </div>
 
@@ -313,6 +352,16 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         </div>
         <button class="btn btn-copper btn-block" type="submit">Continue</button>
       </form>
+      <div class="gate-tools">
+        <div class="text-size-wrap">
+          <button class="icon-btn text-size-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Text size" title="Text size">Aa</button>
+          <div class="text-size-menu hidden" role="menu" aria-label="Text size">
+            <button type="button" role="menuitemradio" data-text-size-option="normal" aria-checked="true">Normal</button>
+            <button type="button" role="menuitemradio" data-text-size-option="large" aria-checked="false">Large</button>
+            <button type="button" role="menuitemradio" data-text-size-option="xlarge" aria-checked="false">Extra Large</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -332,6 +381,14 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         <div class="header-actions">
           <button class="icon-btn" id="refresh-btn" type="button" title="Refresh">Refresh</button>
           <button class="icon-btn hidden" id="lock-btn" type="button">Lock</button>
+          <div class="text-size-wrap">
+            <button class="icon-btn text-size-btn" id="text-size-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Text size" title="Text size">Aa</button>
+            <div class="text-size-menu hidden" id="text-size-menu" role="menu" aria-label="Text size">
+              <button type="button" role="menuitemradio" data-text-size-option="normal" aria-checked="true">Normal</button>
+              <button type="button" role="menuitemradio" data-text-size-option="large" aria-checked="false">Large</button>
+              <button type="button" role="menuitemradio" data-text-size-option="xlarge" aria-checked="false">Extra Large</button>
+            </div>
+          </div>
           <button class="theme-toggle" id="theme-btn" type="button" aria-label="Toggle theme">☾</button>
         </div>
       </div>
@@ -378,7 +435,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
 <script>
 (function () {
   const ROLES = ['Piano', 'Guitar', 'Bass', 'Drums', 'Singing', 'Soundboard'];
-  const CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 3, Soundboard: 2 };
+  const CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 2, Soundboard: 2 };
   const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const STORE = {
     person: 'cmsu.person',
@@ -635,6 +692,58 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     const dark = theme === 'dark';
     $('theme-btn').textContent = dark ? '☀' : '☾';
     document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1C1C1E' : '#ECEAE6');
+  }
+
+  const TEXT_SIZE_KEY = 'cms_text_size';
+  const TEXT_SIZES = ['normal', 'large', 'xlarge'];
+
+  function currentTextSize() {
+    const saved = localStorage.getItem(TEXT_SIZE_KEY);
+    return TEXT_SIZES.indexOf(saved) >= 0 ? saved : 'normal';
+  }
+
+  function applyTextSize(size) {
+    size = TEXT_SIZES.indexOf(size) >= 0 ? size : 'normal';
+    document.documentElement.setAttribute('data-text-size', size);
+    localStorage.setItem(TEXT_SIZE_KEY, size);
+    document.querySelectorAll('[data-text-size-option]').forEach((btn) => {
+      const on = btn.getAttribute('data-text-size-option') === size;
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      btn.classList.toggle('active', on);
+    });
+  }
+
+  function closeTextSizeMenus() {
+    document.querySelectorAll('.text-size-menu').forEach((menu) => menu.classList.add('hidden'));
+    document.querySelectorAll('.text-size-btn').forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+  }
+
+  function bindTextSizeControls() {
+    document.querySelectorAll('.text-size-wrap').forEach((wrap) => {
+      const btn = wrap.querySelector('.text-size-btn');
+      const menu = wrap.querySelector('.text-size-menu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = menu.classList.contains('hidden');
+        closeTextSizeMenus();
+        if (open) {
+          menu.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      menu.querySelectorAll('[data-text-size-option]').forEach((opt) => {
+        opt.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyTextSize(opt.getAttribute('data-text-size-option'));
+          closeTextSizeMenus();
+        });
+      });
+    });
+    document.addEventListener('click', closeTextSizeMenus);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeTextSizeMenus();
+    });
   }
 
   function toast(msg) {
@@ -1939,7 +2048,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       '<div class="preview-box">' +
         '<div class="preview-header"><strong>Google Sheets setup</strong><button class="btn btn-ghost" id="close-modal" type="button">Close</button></div>' +
         '<div class="preview-body">' +
-          '<p style="font-size:13px;color:var(--text2);line-height:1.45;margin-bottom:12px">Paste the Apps Script Web App URL to test live sync on this phone. For the whole team, also paste the same URL into <code>APPS_SCRIPT_URL</code> in index.html. The team passcode is never stored in this app.</p>' +
+          '<p style="font-size:0.8125rem;color:var(--text2);line-height:1.45;margin-bottom:12px">Paste the Apps Script Web App URL to test live sync on this phone. For the whole team, also paste the same URL into <code>APPS_SCRIPT_URL</code> in index.html. The team passcode is never stored in this app.</p>' +
           '<div class="field"><label for="api-input">Web App URL</label><input class="input" id="api-input" placeholder="https://script.google.com/macros/s/.../exec" value="' + escapeHtml(apiUrl()) + '"></div>' +
           '<div class="toolbar">' +
             '<button class="btn btn-copper" id="save-api" type="button">Save URL</button>' +
@@ -2029,6 +2138,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
 
   async function boot() {
     applyTheme(localStorage.getItem(STORE.theme) || 'light');
+    applyTextSize(currentTextSize());
     if (qsApi()) localStorage.setItem(STORE.api, qsApi());
 
     if (!isDemo()) {
@@ -2090,6 +2200,8 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   };
   $('theme-btn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   $('unlock-theme').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  bindTextSizeControls();
+  applyTextSize(currentTextSize());
   $('refresh-btn').onclick = () => refresh();
   $('lock-btn').onclick = () => {
     localStorage.removeItem(STORE.passcode);

@@ -19,7 +19,7 @@
  *   suggestion, but state responses omit the suggestion list for them.
  *
  * ROLE CAPACITY PER SUNDAY
- *   Piano 1, Guitar 1, Bass 1, Drums 1, Singing 3, Soundboard 2.
+ *   Piano 1, Guitar 1, Bass 1, Drums 1, Singing 2, Soundboard 2.
  *   Capacity is checked inside LockService.getScriptLock() so two phones
  *   cannot double-book a full slot.
  *
@@ -51,7 +51,7 @@ const TEAM_PASSCODE = 'CHANGE_ME';
 const ADMIN_PASSCODE = 'CHANGE_ADMIN';
 
 var SIGNUP_ROLES = ['Piano', 'Guitar', 'Bass', 'Drums', 'Singing', 'Soundboard'];
-var ROLE_CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 3, Soundboard: 2 };
+var ROLE_CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 2, Soundboard: 2 };
 var SIGNUPS_HEADERS = ['date', 'role', 'name', 'updatedAt'];
 var DATES_HEADERS = ['date', 'label', 'note', 'type', 'time'];
 var ROSTER_HEADERS = ['name', 'updatedAt'];
