@@ -14,7 +14,7 @@ This app is a sibling of [Church Music Planner](https://github.com/koebelsundrie
 - Optional special services and practice dates appear only when an admin adds them. Practices use a distinct **PRAC** badge and show the time and label when tapped.
 - Right below the calendar, **Song of the Month** shows the current title, an optional note, and a clickable link when a full `http://` or `https://` URL is set. The link opens in a new tab.
 - Each Sunday / service date panel includes a **Setlist** section. If Donny has pasted setlist text, it appears with the original line breaks, and any `http://` or `https://` song links are clickable and open in a new tab. If a setlist PDF is attached, the panel shows a **View Setlist PDF** button and the filename. Sundays with a posted setlist also show a small ♪ cue on the calendar.
-- **Suggest a Song** sits on the same main screen. Anyone can send a title plus an optional note (artist, hymnal number, or Sunday). The suggestion is tagged with the selected name, and recent suggestions appear underneath.
+- **Suggest a Song** sits on the same main screen. Anyone can send a title plus an optional note (artist, hymnal number, or Sunday) and an optional `http://` or `https://` link (YouTube, Spotify, or sheet music). The suggestion is tagged with the selected name. Team members get a confirmation after they submit. Only admin sees the submitted suggestions list, including clickable links.
 - **My Dates** and **Team Roster** stay one tap away so the music director can scan upcoming Sunday coverage.
 - One person can take more than one role on the same day.
 
@@ -99,7 +99,7 @@ Both passcodes live only in Apps Script. They are never stored in `index.html` o
 The unlock screen is the same for everyone:
 
 - The team passcode unlocks the roster. Team members can sign up for open roles, cancel their own sign-ups, and suggest songs.
-- The admin passcode unlocks the same roster and also shows an **Admin** badge. Admin can edit Song of the Month, add or remove special dates, remove any sign-up, and edit each Sunday's setlist.
+- The admin passcode unlocks the same roster and also shows an **Admin** badge. Admin can edit Song of the Month, add or remove special dates, remove any sign-up, edit each Sunday's setlist, and view submitted song suggestions.
 - After a correct passcode, the phone remembers it.
 - **Lock** in the header forgets the passcode on that phone.
 - If you change a passcode, the next refresh returns `unauthorized`, the saved passcode is cleared, and the phone asks again.
@@ -159,13 +159,19 @@ In live mode, Apps Script stores the setlist on the `Setlists` tab and saves upl
 
 ## Song suggestions
 
-Team members submit suggestions from the **Suggest a Song** box. Each suggestion is stored on the `SongSuggestions` tab:
+Team members submit suggestions from the **Suggest a Song** box. The form includes an optional link field. Only a full `http://` or `https://` URL is stored; other schemes such as `javascript:` are rejected. After a successful submit, the member sees a confirmation. The submitted list stays hidden from team members.
 
-| id | song | note | suggestedBy | createdAt |
-|----|------|------|-------------|-----------|
-| … | Great Is Thy Faithfulness | Hymnal 44 | Sarah | … |
+Admin sees the submitted suggestions, including clickable links that open in a new tab. Apps Script returns `songSuggestions` only when the caller is authenticated as admin. A team passcode still allows `suggestSong` writes, but `state` / `getRoster` responses include an empty `songSuggestions` array.
 
-The team or admin passcode is required for song reads and writes. Updating Song of the Month still requires the admin passcode.
+Each suggestion is stored on the `SongSuggestions` tab:
+
+| id | song | note | suggestedBy | createdAt | url |
+|----|------|------|-------------|-----------|-----|
+| … | Great Is Thy Faithfulness | Hymnal 44 | Sarah | … | https://www.youtube.com/watch?v=XXXXXXXXXXX |
+
+Older `SongSuggestions` sheets without a `url` column are migrated automatically. Existing rows keep a blank link.
+
+The team or admin passcode is required to submit a suggestion. Reading the submitted list requires the admin passcode. Updating Song of the Month still requires the admin passcode.
 
 ## How Google Sheets sync works
 
@@ -183,7 +189,7 @@ The script checks the passcode on every `doGet` and `doPost`. A missing or wrong
 
 `role` is `Piano`, `Guitar`, `Bass`, `Drums`, `Singing`, or `Soundboard`.
 
-`SongSuggestions` columns: `id`, `song`, `note`, `suggestedBy`, `createdAt`.
+`SongSuggestions` columns: `id`, `song`, `note`, `suggestedBy`, `createdAt`, `url`. `url` is optional. Team passcode responses omit `songSuggestions`; admin passcode responses include them.
 
 `Settings` columns: `key`, `title`, `url`, `note`, `updatedAt`. The current Song of the Month lives on the `songOfTheMonth` row.
 
