@@ -201,49 +201,48 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
   background:var(--text);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;z-index:400;
   max-width:90%;box-shadow:0 8px 24px var(--shadow)}
 .remove-link{background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
-.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.cal-nav button{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;
-  font-size:16px;cursor:pointer;color:var(--accent2);font-family:'DM Sans',sans-serif;min-width:40px}
-.cal-month-label{font-family:'DM Serif Display',serif;font-size:18px;color:var(--accent);text-align:center;flex:1;line-height:1.2}
-.cal-pills{display:flex;justify-content:center;align-items:center;gap:6px;margin:0 0 10px}
-.cal-pill{border:1px solid var(--border);background:var(--card-bg);color:var(--text2);border-radius:999px;
-  padding:4px 10px;font-size:11px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;line-height:1.2}
-.cal-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.cal-shell{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;
-  margin-bottom:10px;scrollbar-width:none}
-.cal-shell::-webkit-scrollbar{display:none;height:0}
-.cal-track{display:flex;align-items:stretch}
-.cal-month{background:var(--card-bg);border-radius:10px;padding:8px 8px 6px;margin-bottom:0;
-  box-shadow:0 1px 3px var(--shadow);flex:0 0 100%;min-width:100%;max-width:100%;
-  scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
-.cal-month-title{font-family:'DM Serif Display',serif;font-size:16px;color:var(--accent);margin:0 4px 6px}
-.cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.cal-weekdays span{text-align:center;font-size:10px;font-weight:700;color:var(--text3);padding:2px 0}
-.cal-day{min-height:42px;border:none;background:transparent;border-radius:8px;padding:2px 1px 3px;
-  font-family:'DM Sans',sans-serif;color:var(--text3);cursor:default;display:flex;flex-direction:column;
-  align-items:center;justify-content:flex-start;gap:2px}
-.cal-day .num{font-size:12px;font-weight:600;line-height:1.2}
-.cal-day.sunday,.cal-day.service,.cal-day.practice{cursor:pointer;color:var(--text)}
-.cal-day.sunday{background:var(--cat-bg)}
-.cal-day.service:not(.sunday){background:var(--tag-bg)}
-.cal-day.practice{background:var(--use-bg)}
-.cal-day.selected{outline:2px solid var(--accent);outline-offset:-2px}
-.cal-day.today .num{color:var(--accent2)}
-.cal-day.past{opacity:.55}
-.cal-day.muted{visibility:hidden}
-.dots{display:flex;gap:1px;justify-content:center;min-height:6px}
-.dot{width:4px;height:4px;border-radius:50%;background:var(--border)}
-.dot.on-Piano{background:var(--piano-c)}
-.dot.on-Singing{background:var(--sing-c)}
-.dot.on-Drums{background:var(--drum-c)}
-.dot.on-Guitar{background:var(--guitar-c)}
-.dot.on-Bass{background:var(--bass-c)}
-.dot.on-Soundboard{background:var(--sound-c)}
-.practice-mark{font-size:8px;font-weight:700;letter-spacing:.3px;color:var(--use-c);line-height:1}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:11px;color:var(--text2)}
-.legend span{display:inline-flex;align-items:center;gap:4px}
-.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sundays-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;flex-wrap:wrap}
+.sundays-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent);line-height:1.2}
+.month-pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.month-pill{border:1px solid var(--border);background:var(--card-bg);color:var(--text2);border-radius:999px;
+  padding:5px 11px;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;line-height:1.2}
+.month-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.sunday-card{display:flex;align-items:stretch;gap:10px;background:var(--card-bg);border-radius:12px;
+  padding:10px;margin-bottom:10px;box-shadow:0 1px 3px var(--shadow);border:1px solid var(--border2);
+  max-width:100%;overflow:hidden}
+.sunday-card.practice{border-color:var(--use-c)}
+.sunday-card.past{opacity:.62}
+.sunday-datebox{flex:0 0 58px;width:58px;background:var(--cat-bg);border-radius:10px;padding:8px 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:72px}
+.sunday-card.practice .sunday-datebox,.sunday-card.special .sunday-datebox{background:var(--use-bg)}
+.sunday-card.special .sunday-datebox{background:var(--tag-bg)}
+.sun-mon{font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--accent);text-transform:uppercase;line-height:1}
+.sun-day{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);line-height:1.05;margin:2px 0}
+.sun-dow{font-size:11px;font-weight:600;color:var(--text2);line-height:1}
+.sunday-body{flex:1;min-width:0}
+.sunday-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.sunday-heading{min-width:0}
+.sunday-name{font-size:15px;font-weight:700;color:var(--text);line-height:1.25;word-break:break-word}
+.sunday-custom{font-size:13px;font-weight:700;color:var(--accent);margin-top:2px;word-break:break-word}
+.sunday-meta{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.35}
+.sunday-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex-shrink:0;max-width:58%}
+.setlist-btn{border:none;border-radius:999px;padding:4px 9px;background:var(--use-bg);color:var(--use-c);
+  font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.detail-btn,.title-btn,.setlist-edit-btn{border:1px solid var(--border);border-radius:999px;padding:4px 8px;
+  background:var(--card-bg);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;
+  cursor:pointer;white-space:nowrap}
+.role-chips{display:flex;flex-wrap:wrap;gap:6px}
+.role-chip-wrap{display:inline-flex;align-items:center;gap:2px;max-width:100%}
+.role-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:999px;padding:6px 10px;
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;line-height:1.25;cursor:pointer;
+  background:var(--bg3);color:var(--text);border:1.5px solid var(--border);word-break:break-word}
+.role-chip.open{border-style:dashed;border-color:var(--accent);color:var(--accent);background:transparent}
+.role-chip.mine{background:var(--green-bg);border-color:var(--green);border-style:solid;color:var(--green-c)}
+.role-chip.filled{background:var(--bg3);border-style:solid;color:var(--text2);cursor:default}
+.role-chip:disabled{opacity:.7;cursor:default}
+.chip-x{border:none;background:none;color:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  padding:0 0 0 2px;line-height:1}
+.sunday-practice-note{font-size:13px;color:var(--text2);line-height:1.4}
 .song-box{background:var(--card-bg);border-radius:10px;padding:14px 16px;margin:0 0 12px;
   box-shadow:0 1px 3px var(--shadow);border-left:3px solid var(--accent)}
 .song-box.suggest{border-left-color:var(--accent2)}
@@ -339,7 +338,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       <div class="identity-bar">
         <div>
           <div class="identity-name" id="who-name">—</div>
-          <div class="identity-sub">Tap a Sunday to sign up</div>
+          <div class="identity-sub">Tap any open role to sign up</div>
         </div>
         <button class="btn btn-ghost" id="switch-btn" type="button">Switch person</button>
       </div>
@@ -365,7 +364,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
 
     <nav class="tab-bar">
       <div class="tab-bar-inner">
-        <button class="tab active" data-tab="calendar" type="button"><span class="tab-icon">📅</span>Calendar</button>
+        <button class="tab active" data-tab="calendar" type="button"><span class="tab-icon">📅</span>Sundays</button>
         <button class="tab" data-tab="mine" type="button"><span class="tab-icon">✓</span>My Dates</button>
         <button class="tab" data-tab="roster" type="button"><span class="tab-icon">👥</span>Team Roster</button>
       </div>
@@ -394,7 +393,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   const state = {
     tab: 'calendar',
     windowStart: null,
-    monthIndex: 0,
+    monthFilter: 'all',
     selectedDate: '',
     roleFilter: 'All',
     person: localStorage.getItem(STORE.person) || '',
@@ -403,7 +402,8 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     sotmDraft: null,
     suggestDraft: { song: '', note: '', url: '', name: '' },
     isAdmin: false,
-    demoAdmin: localStorage.getItem('cmsu.demoAdmin') !== '0'
+    demoAdmin: localStorage.getItem('cmsu.demoAdmin') !== '0',
+    detailDate: ''
   };
 
   function qsApi() {
@@ -430,6 +430,23 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   }
   function addMonths(d, n) {
     return new Date(d.getFullYear(), d.getMonth() + n, 1);
+  }
+  function addCalendarMonths(d, n) {
+    const day = d.getDate();
+    const result = new Date(d.getFullYear(), d.getMonth() + n, 1);
+    const last = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+    result.setDate(Math.min(day, last));
+    return result;
+  }
+  function signupWindowEnd() {
+    return addCalendarMonths(today(), 4);
+  }
+  function inSignupWindow(date) {
+    const todayStr = ymd(today());
+    return date >= todayStr && date <= ymd(signupWindowEnd());
+  }
+  function monthKey(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
   }
   function monthLabel(d) {
     return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -672,6 +689,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       add(sundays[2], 'Drums', 'Micah');
       add(sundays[2], 'Soundboard', 'Caleb');
     }
+    if (sundays[3]) dates.push({ date: sundays[3], label: 'Communion Sunday', note: '', type: 'service', time: '' });
     if (christmas) {
       add(christmas, 'Piano', 'Donny');
       add(christmas, 'Singing', 'Sarah');
@@ -822,6 +840,27 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     if (isPractice(date)) return false;
     return parseYmd(date).getDay() === 0 || !!(entryFor(date) && entryFor(date).type === 'service');
   }
+  function isRegularSunday(date) {
+    return parseYmd(date).getDay() === 0 && !isPractice(date);
+  }
+  function isRemovableSpecialDate(date) {
+    const entry = entryFor(date);
+    if (!entry) return false;
+    if (entry.type === 'practice') return true;
+    return entry.type === 'service' && parseYmd(date).getDay() !== 0;
+  }
+  function customTitle(date) {
+    const entry = entryFor(date);
+    if (!entry || !entry.label) return '';
+    if (isRegularSunday(date) && (entry.label === 'Special service' || entry.label === 'Sunday service')) return '';
+    return entry.label;
+  }
+  function shortRole(role) {
+    return role === 'Soundboard' ? 'Sound' : role;
+  }
+  function monthShort(d) {
+    return d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+  }
 
   function peopleFor(date, role) {
     return (state.data.signups || []).filter((s) => s.date === date && s.role === role);
@@ -904,9 +943,12 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     const past = date < ymd(today());
     const cls = mine.length ? 'mine' : missing.length ? 'needs' : 'covered';
     const count = (state.data.signups || []).filter((s) => s.date === date).length;
-    const label = special && special.type === 'service'
-      ? (special.label || 'Special service') + (special.time ? ' · ' + special.time : '') + (special.note ? ' · ' + special.note : '')
-      : 'Sunday service';
+    const title = customTitle(date);
+    const label = title
+      ? title + (special && special.time ? ' · ' + special.time : '') + (special && special.note ? ' · ' + special.note : '')
+      : (special && special.type === 'service' && !isRegularSunday(date)
+        ? (special.label || 'Special service') + (special.time ? ' · ' + special.time : '') + (special.note ? ' · ' + special.note : '')
+        : 'Sunday service');
     return (
       '<article class="card ' + cls + '" id="day-panel">' +
         '<div class="card-top">' +
@@ -916,12 +958,13 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
           '</div>' +
           '<div>' +
             (missing.length ? '<span class="badge badge-need">' + missing.length + ' role' + (missing.length > 1 ? 's' : '') + ' open</span>' : '<span class="badge badge-ok">Covered</span>') +
-            (isAdmin() && special && special.type === 'service' ? ' <button class="remove-link" data-remove-date="' + date + '" type="button">Remove</button>' : '') +
+            (isAdmin() && isRemovableSpecialDate(date) ? ' <button class="remove-link" data-remove-date="' + date + '" type="button">Remove</button>' : '') +
+            (isAdmin() && !isPractice(date) ? ' <button class="remove-link" data-edit-title="' + date + '" type="button">Edit title</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="coverage-row">' + coveragePills(date) + '</div>' +
         '<div class="card-sub" style="margin-bottom:8px">' + count + ' sign-up' + (count === 1 ? '' : 's') + (past ? ' · past date' : '') + '</div>' +
-        ROLES.map((role) => roleSlotHtml(date, role, !past)).join('') +
+        ROLES.map((role) => roleSlotHtml(date, role, !past && inSignupWindow(date))).join('') +
         setlistHtml(date) +
       '</article>'
     );
@@ -973,103 +1016,181 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     return isPractice(date) ? practicePanelHtml(date) : servicePanelHtml(date);
   }
 
-  function ensureCalendarState() {
-    if (!state.windowStart) state.windowStart = new Date(today().getFullYear(), today().getMonth(), 1);
-    if (state.monthIndex == null || state.monthIndex < 0 || state.monthIndex > 2) state.monthIndex = 0;
-    if (!state.selectedDate) {
-      const todayStr = ymd(today());
-      if (isServiceDay(todayStr) || isPractice(todayStr)) state.selectedDate = todayStr;
-      else state.selectedDate = upcomingSundayList(1)[0];
+  function ensureSundaysState() {
+    if (state.monthFilter !== 'all') {
+      const keys = windowMonthStarts().map(monthKey);
+      if (keys.indexOf(state.monthFilter) === -1) state.monthFilter = 'all';
     }
   }
 
-  function visibleMonthDate() {
-    ensureCalendarState();
-    return addMonths(state.windowStart, state.monthIndex || 0);
+  function windowMonthStarts() {
+    const start = today();
+    const end = signupWindowEnd();
+    const months = [];
+    let cursor = new Date(start.getFullYear(), start.getMonth(), 1);
+    const last = new Date(end.getFullYear(), end.getMonth(), 1);
+    while (cursor <= last) {
+      months.push(new Date(cursor));
+      cursor = addMonths(cursor, 1);
+    }
+    return months;
   }
 
-  function monthIndexForDate(date) {
-    const picked = typeof date === 'string' ? parseYmd(date) : date;
-    const start = state.windowStart || new Date(today().getFullYear(), today().getMonth(), 1);
-    return (picked.getFullYear() - start.getFullYear()) * 12 + (picked.getMonth() - start.getMonth());
-  }
-
-  function monthGridHtml(monthDate) {
-    const year = monthDate.getFullYear();
-    const month = monthDate.getMonth();
-    const firstDow = new Date(year, month, 1).getDay();
-    const last = new Date(year, month + 1, 0).getDate();
+  function listWindowDates() {
+    ensureSundaysState();
     const todayStr = ymd(today());
-    let cells = '';
-    for (let i = 0; i < firstDow; i++) cells += '<button class="cal-day muted" type="button" tabindex="-1"></button>';
-    for (let day = 1; day <= last; day++) {
-      const date = ymd(new Date(year, month, day));
-      const sunday = new Date(year, month, day).getDay() === 0;
-      const practice = isPractice(date);
-      const service = isServiceDay(date);
-      const selectable = sunday || practice || service;
-      const cls = [
-        'cal-day',
-        sunday ? 'sunday' : '',
-        service && !sunday ? 'service' : '',
-        practice ? 'practice' : '',
-        date === state.selectedDate ? 'selected' : '',
-        date === todayStr ? 'today' : '',
-        date < todayStr ? 'past' : ''
-      ].filter(Boolean).join(' ');
-      const extra = practice
-        ? '<span class="practice-mark">PRAC</span>'
-        : (sunday || service
-          ? coverageDots(date) + (hasSetlist(date) ? '<span class="setlist-mark" title="Setlist posted">♪</span>' : '')
-          : '<span class="dots"></span>');
-      cells += '<button class="' + cls + '" type="button"' + (selectable ? ' data-pick-date="' + date + '"' : ' disabled') + '>' +
-        '<span class="num">' + day + '</span>' + extra + '</button>';
+    const lastStr = ymd(signupWindowEnd());
+    const dates = [];
+    const cursor = new Date(today());
+    if (cursor.getDay() !== 0) cursor.setDate(cursor.getDate() + (7 - cursor.getDay()));
+    while (ymd(cursor) <= lastStr) {
+      dates.push(ymd(cursor));
+      cursor.setDate(cursor.getDate() + 7);
     }
-    return '<section class="cal-month"><div class="cal-month-title">' + escapeHtml(monthLabel(monthDate)) + '</div>' +
-      '<div class="cal-weekdays">' + WEEKDAYS.map((d) => '<span>' + d + '</span>').join('') + '</div>' +
-      '<div class="cal-grid">' + cells + '</div></section>';
+    (state.data.dates || []).forEach((d) => {
+      if (d.date >= todayStr && d.date <= lastStr && dates.indexOf(d.date) === -1) dates.push(d.date);
+    });
+    dates.sort();
+    return dates;
+  }
+
+  function filteredWindowDates() {
+    const dates = listWindowDates();
+    if (state.monthFilter === 'all') return dates;
+    return dates.filter((date) => monthKey(parseYmd(date)) === state.monthFilter);
+  }
+
+  function dateBoxHtml(date) {
+    const d = parseYmd(date);
+    return (
+      '<div class="sunday-datebox">' +
+        '<span class="sun-mon">' + escapeHtml(monthShort(d)) + '</span>' +
+        '<span class="sun-day">' + d.getDate() + '</span>' +
+        '<span class="sun-dow">' + WEEKDAYS[d.getDay()] + '</span>' +
+      '</div>'
+    );
+  }
+
+  function roleChipHtml(date, role, canEdit) {
+    const people = peopleFor(date, role);
+    const mine = people.some((s) => namesMatch(s.name, state.person));
+    const cap = capacityFor(role);
+    const n = people.length;
+    const full = n >= cap;
+    const short = shortRole(role);
+    let cls = 'role-chip';
+    let label = '';
+    if (mine) {
+      cls += ' mine';
+      label = cap === 1
+        ? short + ': ' + people.filter((s) => namesMatch(s.name, state.person)).map((s) => s.name)[0] + ' ✓'
+        : short + ': ' + people.map((s) => s.name).join(', ') + ' (' + n + '/' + cap + ') ✓';
+    } else if (n === 0) {
+      cls += canEdit ? ' open' : ' filled';
+      label = cap === 1 ? '+ ' + short : '+ ' + short + ' (0/' + cap + ')';
+    } else if (!full && canEdit) {
+      cls += ' open';
+      label = cap === 1
+        ? short + ': ' + people[0].name
+        : short + ': ' + people.map((s) => s.name).join(', ') + ' (' + n + '/' + cap + ') +';
+    } else {
+      cls += ' filled';
+      label = cap === 1
+        ? short + ': ' + people[0].name
+        : short + ': ' + people.map((s) => s.name).join(', ') + ' (' + n + '/' + cap + ')';
+    }
+    const canTap = canEdit;
+    const adminMarks = isAdmin() && canEdit
+      ? people.filter((s) => !namesMatch(s.name, state.person)).map((s) =>
+          '<button class="chip-x" data-admin-remove="' + date + '" data-role="' + role + '" data-name="' + escapeHtml(s.name) + '" type="button" aria-label="Remove ' + escapeHtml(s.name) + ' from ' + role + '">×</button>'
+        ).join('')
+      : '';
+    return (
+      '<span class="role-chip-wrap">' +
+        '<button class="' + cls + '" type="button" data-chip-toggle="' + date + '" data-role="' + role + '"' +
+          (canTap ? '' : ' disabled') +
+          ' aria-label="' + escapeHtml(role + ' ' + label) + '">' +
+          escapeHtml(label) +
+        '</button>' + adminMarks +
+      '</span>'
+    );
+  }
+
+  function sundayCardHtml(date) {
+    const entry = entryFor(date) || {};
+    const past = date < ymd(today());
+    const practice = isPractice(date);
+    const special = !practice && parseYmd(date).getDay() !== 0;
+    const title = customTitle(date);
+    const heading = practice
+      ? (entry.label || 'Practice')
+      : special
+        ? (entry.label || 'Special service')
+        : formatLong(date).replace(/, \d{4}$/, '');
+    const metaBits = [];
+    if (entry.time) metaBits.push(entry.time);
+    if (entry.note) metaBits.push(entry.note);
+    if (practice && !metaBits.length) metaBits.push('Rehearsal date');
+    const cls = ['sunday-card', practice ? 'practice' : '', special ? 'special' : '', past ? 'past' : ''].filter(Boolean).join(' ');
+    let actions = '';
+    if (!practice && hasSetlist(date)) {
+      actions += '<button class="setlist-btn" type="button" data-open-detail="' + date + '">♪ View Setlist</button>';
+    }
+    actions += '<button class="detail-btn" type="button" data-open-detail="' + date + '">Details</button>';
+    if (isAdmin() && !practice) {
+      actions += '<button class="title-btn" type="button" data-edit-title="' + date + '">Edit title</button>';
+      actions += '<button class="setlist-edit-btn" type="button" data-edit-setlist="' + date + '">' + (hasSetlist(date) ? 'Edit setlist' : 'Add setlist') + '</button>';
+    }
+    if (isAdmin() && isRemovableSpecialDate(date)) {
+      actions += '<button class="remove-link" data-remove-date="' + date + '" type="button">Remove</button>';
+    }
+    let body = '';
+    if (practice) {
+      body = '<div class="sunday-practice-note">' + escapeHtml(metaBits.join(' · ') || 'Practice') + '</div>';
+    } else {
+      body = '<div class="role-chips">' + ROLES.map((role) => roleChipHtml(date, role, !past && inSignupWindow(date))).join('') + '</div>';
+    }
+    return (
+      '<article class="' + cls + '" data-sunday-card="' + date + '">' +
+        dateBoxHtml(date) +
+        '<div class="sunday-body">' +
+          '<div class="sunday-top">' +
+            '<div class="sunday-heading">' +
+              '<div class="sunday-name">' + escapeHtml(heading) + '</div>' +
+              (!practice && title ? '<div class="sunday-custom">' + escapeHtml(title) + '</div>' : '') +
+              (!practice && metaBits.length ? '<div class="sunday-meta">' + escapeHtml(metaBits.join(' · ')) + '</div>' : '') +
+            '</div>' +
+            '<div class="sunday-actions">' + actions + '</div>' +
+          '</div>' +
+          body +
+        '</div>' +
+      '</article>'
+    );
   }
 
   function renderCalendar() {
-    ensureCalendarState();
-    const start = state.windowStart;
-    const visible = visibleMonthDate();
+    ensureSundaysState();
     let html = '<div class="practice-notice" id="practice-notice"><p>Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out).</p><p>Sunday morning practice at 8:30 AM.</p></div>';
-    html += '<div class="cal-nav">' +
-      '<button id="cal-prev" type="button" aria-label="Previous month">‹</button>' +
-      '<div class="cal-month-label" id="cal-month-label" aria-live="polite">' + escapeHtml(monthLabel(visible)) + '</div>' +
-      '<button id="cal-next" type="button" aria-label="Next month">›</button>' +
-    '</div>';
-    html += '<div class="cal-pills" id="cal-pills" role="tablist" aria-label="Months in this 3-month window">';
-    for (let i = 0; i < 3; i++) {
-      const monthDate = addMonths(start, i);
-      const active = i === (state.monthIndex || 0);
-      html += '<button class="cal-pill' + (active ? ' active' : '') + '" type="button" role="tab" data-month-index="' + i + '"' +
+    html += '<div class="sundays-head"><div class="sundays-title">Upcoming Sundays</div></div>';
+    html += '<div class="month-pills" id="month-pills" role="tablist" aria-label="Filter Sundays by month">';
+    html += '<button class="month-pill' + (state.monthFilter === 'all' ? ' active' : '') + '" type="button" role="tab" data-month-filter="all"' +
+      (state.monthFilter === 'all' ? ' aria-current="true"' : '') + '>All</button>';
+    windowMonthStarts().forEach((monthDate) => {
+      const key = monthKey(monthDate);
+      const active = state.monthFilter === key;
+      html += '<button class="month-pill' + (active ? ' active' : '') + '" type="button" role="tab" data-month-filter="' + key + '"' +
         (active ? ' aria-current="true"' : '') + ' aria-label="' + escapeHtml(monthLabel(monthDate)) + '">' +
         escapeHtml(monthDate.toLocaleDateString('en-US', { month: 'short' })) + '</button>';
-    }
+    });
     html += '</div>';
-    html += '<div class="legend">' +
-      '<span><i style="background:var(--accent)"></i>Sunday</span>' +
-      '<span><i class="dot on-Piano"></i>Piano</span>' +
-      '<span><i class="dot on-Guitar"></i>Guitar</span>' +
-      '<span><i class="dot on-Bass"></i>Bass</span>' +
-      '<span><i class="dot on-Drums"></i>Drums</span>' +
-      '<span><i class="dot on-Singing"></i>Singing</span>' +
-      '<span><i class="dot on-Soundboard"></i>Soundboard</span>' +
-      '<span><i style="background:var(--purple)"></i>Practice</span>' +
-      '<span>♪ Setlist</span>' +
-    '</div>';
     if (isAdmin()) html += '<div class="toolbar"><button class="btn btn-copper" id="add-date-btn" type="button">Add Practice / Special Date</button></div>';
-    html += '<div class="cal-shell" id="cal-shell" tabindex="0" aria-label="Calendar months. Swipe sideways to change month."><div class="cal-track" id="cal-track">';
-    for (let i = 0; i < 3; i++) html += monthGridHtml(addMonths(start, i));
-    html += '</div></div>';
-    html += songOfTheMonthHtml();
-    if (state.selectedDate && (isServiceDay(state.selectedDate) || isPractice(state.selectedDate))) {
-      html += dateCardHtml(state.selectedDate);
+    const dates = filteredWindowDates();
+    if (!dates.length) {
+      html += '<div class="empty">No upcoming Sundays in this month.</div>';
     } else {
-      html += '<div class="empty" id="day-panel">Tap a Sunday to sign up, or tap a practice date to see its time.</div>';
+      html += dates.map(sundayCardHtml).join('');
     }
+    html += songOfTheMonthHtml();
     html += suggestSongHtml();
     return html;
   }
@@ -1155,13 +1276,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   }
 
   function summaryDates() {
-    const todayStr = ymd(today());
-    const dates = upcomingSundayList(12);
-    (state.data.dates || []).forEach((d) => {
-      if (d.date >= todayStr && d.type === 'service' && dates.indexOf(d.date) === -1) dates.push(d.date);
-    });
-    dates.sort();
-    return dates;
+    return listWindowDates().filter((date) => isServiceDay(date));
   }
 
   function renderMine() {
@@ -1171,7 +1286,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       .map((s) => s.date)
       .filter((d, i, arr) => arr.indexOf(d) === i)
       .sort();
-    if (!dates.length) return '<div class="empty">You are not signed up for any upcoming dates yet. Open Calendar, tap a Sunday, and choose a role.</div>';
+    if (!dates.length) return '<div class="empty">You are not signed up for any upcoming dates yet. Open Sundays and tap an open role.</div>';
     return dates.map(dateCardHtml).join('');
   }
 
@@ -1248,137 +1363,42 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     bindMain();
   }
 
-  function sizeCalendarPages() {
-    const shell = $('cal-shell');
-    if (!shell) return;
-    const width = shell.clientWidth;
-    if (!width) return;
-    shell.querySelectorAll('.cal-month').forEach((month) => {
-      month.style.flexBasis = width + 'px';
-      month.style.width = width + 'px';
-      month.style.minWidth = width + 'px';
-      month.style.maxWidth = width + 'px';
-    });
-  }
-
-  function updateMonthChrome() {
-    const label = $('cal-month-label');
-    if (label) label.textContent = monthLabel(visibleMonthDate());
-    document.querySelectorAll('.cal-pill').forEach((btn) => {
-      const active = Number(btn.getAttribute('data-month-index')) === (state.monthIndex || 0);
-      btn.classList.toggle('active', active);
-      if (active) btn.setAttribute('aria-current', 'true');
-      else btn.removeAttribute('aria-current');
-    });
-  }
-
-  function restoreCalendarScroll() {
-    const shell = $('cal-shell');
-    if (!shell) return;
-    sizeCalendarPages();
-    const width = shell.clientWidth;
-    if (!width) return;
-    shell.scrollLeft = (state.monthIndex || 0) * width;
-    updateMonthChrome();
-  }
-
-  function syncMonthFromScroll() {
-    const shell = $('cal-shell');
-    if (!shell || !shell.clientWidth) return;
-    const idx = Math.max(0, Math.min(2, Math.round(shell.scrollLeft / shell.clientWidth)));
-    if (idx !== (state.monthIndex || 0)) {
-      state.monthIndex = idx;
-      updateMonthChrome();
-    }
-  }
-
-  function scrollToMonth(index, smooth) {
-    const shell = $('cal-shell');
-    const idx = Math.max(0, Math.min(2, index));
-    state.monthIndex = idx;
-    updateMonthChrome();
-    if (!shell) return;
-    sizeCalendarPages();
-    shell.scrollTo({ left: idx * shell.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
-  }
-
-  function shiftMonths(delta) {
-    ensureCalendarState();
-    const next = (state.monthIndex || 0) + delta;
-    if (next >= 0 && next <= 2) {
-      scrollToMonth(next, true);
-      return;
-    }
-    if (delta > 0) {
-      state.windowStart = addMonths(state.windowStart, 1);
-      state.monthIndex = 2;
-    } else {
-      state.windowStart = addMonths(state.windowStart, -1);
-      state.monthIndex = 0;
-    }
-    render();
-  }
-
   function selectDate(date, scrollPanel) {
     state.selectedDate = date;
-    ensureCalendarState();
-    const picked = parseYmd(date);
-    const start = state.windowStart;
-    const end = addMonths(start, 3);
-    if (picked < start || picked >= end) {
-      state.windowStart = new Date(picked.getFullYear(), picked.getMonth(), 1);
-      state.monthIndex = 0;
-    } else {
-      state.monthIndex = monthIndexForDate(picked);
-    }
     state.tab = 'calendar';
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === 'calendar'));
+    if (inSignupWindow(date)) {
+      const key = monthKey(parseYmd(date));
+      if (state.monthFilter !== 'all' && state.monthFilter !== key) state.monthFilter = 'all';
+    }
     render();
     if (scrollPanel) {
-      const panel = $('day-panel');
-      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const card = document.querySelector('[data-sunday-card="' + date + '"]');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (isServiceDay(date) || isPractice(date)) openDateDetail(date);
     }
-  }
-
-  function bindCalendarCarousel() {
-    const shell = $('cal-shell');
-    if (!shell) return;
-    restoreCalendarScroll();
-    requestAnimationFrame(() => restoreCalendarScroll());
-    let ticking = false;
-    shell.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        syncMonthFromScroll();
-      });
-    }, { passive: true });
-    shell.addEventListener('scrollend', syncMonthFromScroll);
-    shell.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        shiftMonths(1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        shiftMonths(-1);
-      }
-    });
   }
 
   function bindMain() {
     const add = $('add-date-btn');
     if (add) add.onclick = openAddDate;
-    const prev = $('cal-prev');
-    if (prev) prev.onclick = () => shiftMonths(-1);
-    const next = $('cal-next');
-    if (next) next.onclick = () => shiftMonths(1);
-    document.querySelectorAll('.cal-pill').forEach((btn) => {
-      btn.onclick = () => scrollToMonth(Number(btn.getAttribute('data-month-index')), true);
+    document.querySelectorAll('[data-month-filter]').forEach((btn) => {
+      btn.onclick = () => {
+        state.monthFilter = btn.getAttribute('data-month-filter') || 'all';
+        render();
+      };
     });
-    bindCalendarCarousel();
-    document.querySelectorAll('[data-pick-date]').forEach((btn) => {
-      btn.onclick = () => selectDate(btn.getAttribute('data-pick-date'), true);
+    document.querySelectorAll('[data-open-detail]').forEach((btn) => {
+      btn.onclick = () => openDateDetail(btn.getAttribute('data-open-detail'));
+    });
+    document.querySelectorAll('[data-edit-title]').forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        openEditTitle(btn.getAttribute('data-edit-title'));
+      };
+    });
+    document.querySelectorAll('[data-chip-toggle]').forEach((btn) => {
+      btn.onclick = () => toggleRole(btn.getAttribute('data-chip-toggle'), btn.getAttribute('data-role'));
     });
     document.querySelectorAll('[data-open-date]').forEach((card) => {
       card.onclick = () => selectDate(card.getAttribute('data-open-date'), true);
@@ -1513,6 +1533,10 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   async function toggleRole(date, role) {
     if (!state.person) return showName();
     if (date < ymd(today()) || isPractice(date)) return;
+    if (!inSignupWindow(date)) {
+      toast('Sign-up is open for the next 4 months only');
+      return;
+    }
     if (ROLES.indexOf(role) === -1) return;
     const currently = peopleFor(date, role).some((s) => namesMatch(s.name, state.person));
     if (!currently && isSlotFull(date, role)) {
@@ -1538,17 +1562,20 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         setSync('saved', 'Live');
         render();
       }
+      refreshDetailIfOpen();
     } catch (err) {
       if (err.slotTaken) {
         if (err.payload && err.payload.signups) applyData(err.payload);
         else state.data = JSON.parse(snapshot);
         render();
+        refreshDetailIfOpen();
         const takenBy = err.takenBy || peopleFor(date, role).map((s) => s.name).join(', ');
         toast(capacityFor(role) === 1 && takenBy ? role + ' is filled by ' + takenBy : role + ' is full. The roster was refreshed.');
         return;
       }
       state.data = JSON.parse(snapshot);
       render();
+      refreshDetailIfOpen();
       if (err.unauthorized) return handleUnauthorized();
       toast(err.message || 'Could not save that sign-up');
     }
@@ -1567,6 +1594,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         applyData(await api('removeSignup', { date, role, name }));
         render();
       }
+      refreshDetailIfOpen();
       toast(name + ' was removed from ' + role);
     } catch (err) {
       state.data = JSON.parse(snapshot);
@@ -1601,6 +1629,121 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   function closeModal() {
     $('modal').classList.add('hidden');
     $('modal').innerHTML = '';
+    state.detailDate = '';
+  }
+
+  function bindDetailModal(date) {
+    const close = $('close-modal');
+    if (close) close.onclick = closeModal;
+    document.querySelectorAll('#modal [data-toggle]').forEach((btn) => {
+      btn.onclick = () => toggleRole(btn.getAttribute('data-toggle'), btn.getAttribute('data-role'));
+    });
+    document.querySelectorAll('#modal [data-admin-remove]').forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        adminRemoveSignup(btn.getAttribute('data-admin-remove'), btn.getAttribute('data-role'), btn.getAttribute('data-name'));
+      };
+    });
+    document.querySelectorAll('#modal [data-edit-setlist]').forEach((btn) => {
+      btn.onclick = () => openEditSetlist(btn.getAttribute('data-edit-setlist'));
+    });
+    document.querySelectorAll('#modal [data-edit-title]').forEach((btn) => {
+      btn.onclick = () => openEditTitle(btn.getAttribute('data-edit-title'));
+    });
+    document.querySelectorAll('#modal [data-remove-date]').forEach((btn) => {
+      btn.onclick = () => removeSpecialDate(btn.getAttribute('data-remove-date'));
+    });
+  }
+
+  function openDateDetail(date) {
+    if (!date) return;
+    state.detailDate = date;
+    openModal(
+      '<div class="preview-box">' +
+        '<div class="preview-header"><strong>' + escapeHtml(formatLong(date)) + '</strong><button class="btn btn-ghost" id="close-modal" type="button">Close</button></div>' +
+        '<div class="preview-body">' + dateCardHtml(date) + '</div>' +
+      '</div>'
+    );
+    bindDetailModal(date);
+  }
+
+  function refreshDetailIfOpen() {
+    if (state.detailDate && !$('modal').classList.contains('hidden') && $('modal').querySelector('#day-panel')) {
+      openDateDetail(state.detailDate);
+    }
+  }
+
+  function openEditTitle(date) {
+    if (!isAdmin()) return toast('Only admin can edit a Sunday title');
+    if (!date || isPractice(date)) return;
+    const current = customTitle(date);
+    openModal(
+      '<div class="preview-box">' +
+        '<div class="preview-header"><strong>Edit Sunday title</strong><button class="btn btn-ghost" id="close-modal" type="button">Close</button></div>' +
+        '<div class="preview-body">' +
+          '<div class="card-sub" style="margin-bottom:12px">' + escapeHtml(formatLong(date)) + '</div>' +
+          '<form id="title-form">' +
+            '<div class="field"><label for="sunday-title">Custom title</label><input class="input" id="sunday-title" maxlength="60" placeholder="Communion Sunday" value="' + escapeHtml(current) + '"></div>' +
+            '<div class="hint">Leave blank to clear the title. The Sunday itself stays on the list.</div>' +
+            '<div class="toolbar" style="margin:12px 0 0">' +
+              '<button class="btn btn-copper" type="submit">Save title</button>' +
+              '<button class="btn btn-ghost" id="clear-sunday-title" type="button">Clear title</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>' +
+      '</div>'
+    );
+    $('close-modal').onclick = closeModal;
+    $('title-form').onsubmit = (e) => {
+      e.preventDefault();
+      saveSundayTitle(date, $('sunday-title').value);
+    };
+    $('clear-sunday-title').onclick = () => saveSundayTitle(date, '');
+    setTimeout(() => $('sunday-title') && $('sunday-title').focus(), 40);
+  }
+
+  async function saveSundayTitle(date, title) {
+    if (!isAdmin()) return toast('Only admin can edit a Sunday title');
+    title = String(title || '').trim();
+    if (title.length > 60) return toast('Titles can be up to 60 characters');
+    const existing = entryFor(date) || {};
+    const snapshot = JSON.stringify(state.data);
+    try {
+      if (!title) {
+        if (isRegularSunday(date)) {
+          if (isDemo()) {
+            state.data.dates = state.data.dates.filter((d) => d.date !== date);
+            saveDemo(state.data);
+          } else if (existing.date || existing.label) {
+            applyData(await api('removeDate', { date }));
+          }
+        } else {
+          return toast('Special dates need a title');
+        }
+      } else {
+        const entry = {
+          date: date,
+          label: title,
+          note: existing.note || '',
+          type: existing.type === 'practice' ? 'practice' : 'service',
+          time: existing.time || ''
+        };
+        if (isDemo()) {
+          state.data.dates = state.data.dates.filter((d) => d.date !== date).concat([entry]);
+          saveDemo(state.data);
+        } else {
+          applyData(await api('addDate', entry));
+        }
+      }
+      closeModal();
+      render();
+      toast(title ? 'Sunday title saved' : 'Sunday title cleared');
+    } catch (err) {
+      state.data = JSON.parse(snapshot);
+      render();
+      if (err.unauthorized) { closeModal(); return handleUnauthorized(); }
+      toast(err.message || 'Could not save that title');
+    }
   }
 
   function openAddDate() {
@@ -1947,9 +2090,6 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   };
   $('theme-btn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   $('unlock-theme').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  window.addEventListener('resize', () => {
-    if (state.tab === 'calendar' && $('cal-shell')) restoreCalendarScroll();
-  });
   $('refresh-btn').onclick = () => refresh();
   $('lock-btn').onclick = () => {
     localStorage.removeItem(STORE.passcode);

@@ -1,19 +1,19 @@
 # Church Music Sign-Up
 
-A mobile-first progressive web app for the church music team. People open a link on their phone, pick their name, and tap to serve as **Piano**, **Guitar**, **Bass**, **Drums**, **Singing**, or **Soundboard**. The main screen is a one-month calendar focused on Sundays, with side-scroll through a 3-month window. No app store, no personal login, and no build step.
+A mobile-first progressive web app for the church music team. People open a link on their phone, pick their name, and tap to serve as **Piano**, **Guitar**, **Bass**, **Drums**, **Singing**, or **Soundboard**. The main screen is a scrollable **Sundays** list covering a rolling 4-month window from today. No app store, no personal login, and no build step.
 
 This app is a sibling of [Church Music Planner](https://github.com/koebelsundries/church-music-planner): same parchment theme, dark mode, icons, and GitHub Pages hosting. Live sign-ups are stored in a free Google Sheet through a Google Apps Script web app.
 
 ## What the team sees
 
 - Pick a name from the roster, or type a new name. The phone remembers it.
-- The **Calendar** tab shows one month at a time inside a 3-month window. Swipe or side-scroll to the next month, or use the previous/next buttons and month pills.
-- Above the calendar, a notice says: Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out). Sunday morning practice at 8:30 AM.
-- Sundays are highlighted with six coverage dots for Piano, Guitar, Bass, Drums, Singing, and Soundboard. Tap a Sunday to open the sign-up panel under the calendar.
-- Each role shows a slot count such as `1/3` or `2/2 Full`.
-- Optional special services and practice dates appear only when an admin adds them. Practices use a distinct **PRAC** badge and show the time and label when tapped.
+- The **Sundays** tab shows a vertical list of upcoming Sundays, plus any admin-added special dates and practices, from today through 4 calendar months ahead. Month pills (**All** plus each month in that window) filter the list. Saved dates outside the window stay in Google Sheets and simply stay hidden until they enter the window.
+- Above the list, a notice says: Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out). Sunday morning practice at 8:30 AM.
+- Each Sunday card has a date box on the left and one-tap role chips on the right for Piano, Guitar, Bass, Drums, Singing, and Soundboard. Tap an open chip to sign up, or tap your own chip to cancel. Multi-slot roles show who is signed up and the slot count, such as `Singing: Sarah (1/3) +`.
+- Optional special services and practice dates appear only when an admin adds them. Practices show the weekday in the date box and the time and label on the card.
+- Admin can set, edit, or clear a custom title on any regular Sunday, such as **Communion Sunday**. That title is stored on the existing `Dates` tab through the current `addDate` / `removeDate` actions, so `Code.gs` does not need to be re-pasted.
 - Right below the calendar, **Song of the Month** shows the current title, an optional note, and a clickable link when a full `http://` or `https://` URL is set. The link opens in a new tab.
-- Each Sunday / service date panel includes a **Setlist** section. If Donny has pasted setlist text, it appears with the original line breaks, and any `http://` or `https://` song links are clickable and open in a new tab. If a setlist PDF is attached, the panel shows a **View Setlist PDF** button and the filename. Sundays with a posted setlist also show a small ♪ cue on the calendar.
+- Each Sunday / service date can include a **Setlist**. If Donny has pasted setlist text, **♪ View Setlist** opens it with the original line breaks, and any `http://` or `https://` song links are clickable and open in a new tab. If a setlist PDF is attached, the detail view shows a **View Setlist PDF** button and the filename.
 - **Suggest a Song** sits on the same main screen. Anyone can send a title plus an optional note (artist, hymnal number, or Sunday) and an optional `http://` or `https://` link (YouTube, Spotify, or sheet music). The suggestion is tagged with the selected name. Team members get a confirmation after they submit. Only admin sees the submitted suggestions list, including clickable links.
 - **My Dates** and **Team Roster** stay one tap away so the music director can scan upcoming Sunday coverage.
 - One person can take more than one role on the same day.
@@ -112,7 +112,7 @@ To rotate a passcode later:
 
 ## Adding a practice or special date
 
-Sundays are generated automatically. Extra dates stay optional, so the calendar stays focused on Sundays. The app does not create a weekly rehearsal series. Only admin can add or remove these dates in the app.
+Sundays are generated automatically for the rolling 4-month signup window. Extra dates stay optional, so the list stays focused on Sundays. The app does not create a weekly rehearsal series. Only admin can add or remove these dates in the app. Dates saved beyond the 4-month window stay in the sheet and appear once they fall inside the window.
 
 Any of these work:
 
@@ -143,7 +143,8 @@ The app shows a clickable link only when `url` starts with `http://` or `https:/
 
 Each Sunday / service date can have a setlist. Team members see it read-only. Only the admin passcode can change it, both in the app and in Apps Script.
 
-- Unlock with the admin passcode, tap a Sunday, then tap **Edit Setlist**.
+- Unlock with the admin passcode, tap **Add setlist** or **Edit setlist** on a Sunday card, or open **Details** and tap **Edit Setlist**.
+- Admin can also tap **Edit title** on a Sunday to add, change, or clear a custom title such as Communion Sunday.
 - **Paste setlist text** into the textarea. A handy source is Church Music Planner → **Copy Text**. Save the text, or clear it.
 - **Upload a PDF** with the file picker (`application/pdf`, up to 10 MB). Save the PDF, or remove it later.
 - Pasted `http://` and `https://` links become clickable after the text is HTML-escaped, so copied song URLs open safely in a new tab.
@@ -214,7 +215,7 @@ No build step. From this folder:
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`. With the live `APPS_SCRIPT_URL` set, the app asks for the team or admin passcode and talks to Google Sheets. Leave `APPS_SCRIPT_URL` blank only when you want Demo Mode: the one-month calendar with side-scroll, Sunday role sign-ups and capacity limits, optional practice dates, Song of the Month, Sunday setlists (paste text and upload PDF), song suggestions, roster filters, Member vs Admin view, and a preview of the lock screen.
+Open `http://localhost:8080`. With the live `APPS_SCRIPT_URL` set, the app asks for the team or admin passcode and talks to Google Sheets. Leave `APPS_SCRIPT_URL` blank only when you want Demo Mode: the Sundays list with month filters, one-tap role chips and capacity limits, optional practice dates, custom Sunday titles, Song of the Month, Sunday setlists (paste text and upload PDF), song suggestions, roster filters, Member vs Admin view, and a preview of the lock screen.
 
 ## License
 
