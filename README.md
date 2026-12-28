@@ -7,9 +7,10 @@ This app is a sibling of [Church Music Planner](https://github.com/koebelsundrie
 ## What the team sees
 
 - Pick a name from the roster, or type a new name. The phone remembers it.
+- Tap **Aa** in the header (or on the lock and name screens) to choose **Normal**, **Large**, or **Extra Large** text. The phone remembers that choice.
 - The **Sundays** tab shows a vertical list of upcoming Sundays, plus any admin-added special dates and practices, from today through 4 calendar months ahead. Month pills (**All** plus each month in that window) filter the list. Saved dates outside the window stay in Google Sheets and simply stay hidden until they enter the window.
 - Above the list, a notice says: Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out). Sunday morning practice at 8:30 AM.
-- Each Sunday card has a date box on the left and one-tap role chips on the right for Piano, Guitar, Bass, Drums, Singing, and Soundboard. Tap an open chip to sign up, or tap your own chip to cancel. Multi-slot roles show who is signed up and the slot count, such as `Singing: Sarah (1/3) +`.
+- Each Sunday card has a date box on the left and one-tap role chips on the right for Piano, Guitar, Bass, Drums, Singing, and Soundboard. Tap an open chip to sign up, or tap your own chip to cancel. Multi-slot roles show who is signed up and the slot count, such as `Singing: Sarah (1/2) +`.
 - Optional special services and practice dates appear only when an admin adds them. Practices show the weekday in the date box and the time and label on the card.
 - Admin can set, edit, or clear a custom title on any regular Sunday, such as **Communion Sunday**. That title is stored on the existing `Dates` tab through the current `addDate` / `removeDate` actions, so `Code.gs` does not need to be re-pasted.
 - Right below the calendar, **Song of the Month** shows the current title, an optional note, and a clickable link when a full `http://` or `https://` URL is set. The link opens in a new tab.
@@ -30,7 +31,7 @@ These limits are enforced in the app and again in Apps Script while the script l
 | Guitar | 1 |
 | Bass | 1 |
 | Drums | 1 |
-| Singing | 3 |
+| Singing | 2 |
 | Soundboard | 2 |
 
 If Piano, Guitar, Bass, or Drums is already taken, the panel shows **Filled by [Name]** and another team member cannot claim that slot. The person who signed up can cancel to reopen it. Admin can remove any sign-up.
@@ -188,7 +189,7 @@ The script checks the passcode on every `doGet` and `doPost`. A missing or wrong
 | 2026-12-27 | Singing | Sarah | … |
 | 2026-12-27 | Singing | Ruth | … |
 
-`role` is `Piano`, `Guitar`, `Bass`, `Drums`, `Singing`, or `Soundboard`.
+`role` is `Piano`, `Guitar`, `Bass`, `Drums`, `Singing`, or `Soundboard`. After this change, paste the updated `Code.gs` into Apps Script and deploy a new version so the server enforces the Singing cap of 2.
 
 `SongSuggestions` columns: `id`, `song`, `note`, `suggestedBy`, `createdAt`, `url`. `url` is optional. Team passcode responses omit `songSuggestions`; admin passcode responses include them.
 
