@@ -19,9 +19,10 @@
  *   suggestion, but state responses omit the suggestion list for them.
  *
  * ROLE CAPACITY PER SUNDAY
- *   Piano 1, Guitar 1, Bass 1, Drums 1, Singing 2, Soundboard 2.
+ *   Piano 1, Guitar 1, Bass 1, Drums 1, Singing 2.
  *   Capacity is checked inside LockService.getScriptLock() so two phones
  *   cannot double-book a full slot.
+ *   Legacy Soundboard rows on the Signups tab are ignored.
  *
  * Tabs created automatically if missing:
  *   Signups         — date, role, name, updatedAt
@@ -50,8 +51,8 @@ var SPREADSHEET_ID = '';
 const TEAM_PASSCODE = 'CHANGE_ME';
 const ADMIN_PASSCODE = 'CHANGE_ADMIN';
 
-var SIGNUP_ROLES = ['Piano', 'Guitar', 'Bass', 'Drums', 'Singing', 'Soundboard'];
-var ROLE_CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 2, Soundboard: 2 };
+var SIGNUP_ROLES = ['Piano', 'Guitar', 'Bass', 'Drums', 'Singing'];
+var ROLE_CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 2 };
 var SIGNUPS_HEADERS = ['date', 'role', 'name', 'updatedAt'];
 var DATES_HEADERS = ['date', 'label', 'note', 'type', 'time'];
 var ROSTER_HEADERS = ['name', 'updatedAt'];
@@ -360,6 +361,7 @@ function readSignups_() {
     var date = formatDate_(values[i][0]);
     var role = normalizeRole_(values[i][1]);
     var name = String(values[i][2] || '').trim();
+    // Skip incomplete rows and retired roles such as Soundboard.
     if (!date || !role || !name) continue;
     out.push({
       date: date,
@@ -424,7 +426,7 @@ function toggleSignup_(payload) {
   var role = normalizeRole_(payload.role);
   if (!date) throw new Error('A valid service date is required.');
   if (!name) throw new Error('A name is required to sign up.');
-  if (!role) throw new Error('Role must be Piano, Guitar, Bass, Drums, Singing, or Soundboard.');
+  if (!role) throw new Error('Role must be Piano, Guitar, Bass, Drums, or Singing.');
 
   var sheet = getSheet_('Signups');
   var values = sheet.getDataRange().getValues();
@@ -468,7 +470,7 @@ function removeSignup_(payload) {
   var role = normalizeRole_(payload.role);
   if (!date) throw new Error('A valid service date is required.');
   if (!name) throw new Error('A name is required.');
-  if (!role) throw new Error('Role must be Piano, Guitar, Bass, Drums, Singing, or Soundboard.');
+  if (!role) throw new Error('Role must be Piano, Guitar, Bass, Drums, or Singing.');
 
   var sheet = getSheet_('Signups');
   var values = sheet.getDataRange().getValues();
