@@ -1485,6 +1485,10 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       state.data.roster.push({ name: suggestedBy });
     }
     state.suggestDraft = { song: '', note: '', url: '', name: '' };
+    if ($('suggest-title')) $('suggest-title').value = '';
+    if ($('suggest-note')) $('suggest-note').value = '';
+    if ($('suggest-url')) $('suggest-url').value = '';
+    if ($('suggest-name')) $('suggest-name').value = '';
     render();
     setSync('saving', 'Saving');
     try {
