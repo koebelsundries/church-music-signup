@@ -18,7 +18,7 @@ This app is a sibling of [Church Music Planner](https://github.com/koebelsundrie
 - **My Dates** and **Team Roster** stay one tap away so the music director can scan upcoming Sunday coverage.
 - One person can take more than one role on the same day.
 
-Until a Google Apps Script URL is configured, the app runs in **Preview / Demo Mode** with sample Sundays, one sample practice, a sample Song of the Month, a sample setlist, song suggestions, and names stored only on that device. Demo Mode includes a **Member view** / **Admin view** toggle. Admin can paste setlist text and upload a PDF in Demo Mode without Google Sheets.
+The app is connected to the live Google Apps Script backend. Opening it asks for the team or admin passcode, then loads the shared roster from Google Sheets. Leave `APPS_SCRIPT_URL` blank in `index.html` only if you want **Preview / Demo Mode** with sample Sundays, one sample practice, a sample Song of the Month, a sample setlist, song suggestions, and names stored only on that device. Demo Mode includes a **Member view** / **Admin view** toggle. Admin can paste setlist text and upload a PDF in Demo Mode without Google Sheets.
 
 ## Role capacity per Sunday
 
@@ -76,16 +76,10 @@ Use the `/exec` URL, not the `/dev` test URL.
 Open `index.html` and find this clearly marked line near the top:
 
 ```javascript
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykEwIUkoAI-kI6QHCeGUnGc-SDOtyyEuAOVl0JP8kQfo9UIlFykZlM67zUShZhIVbPrw/exec";
 ```
 
-Paste the Web App URL between the quotes:
-
-```javascript
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/XXXXXXXX/exec";
-```
-
-Save the file. Every phone that opens the GitHub Pages link will then talk to the same sheet.
+That is the live Web App URL. If you deploy a new Apps Script project, paste the new `/exec` URL between the quotes and bump `CACHE_NAME` in `sw.js`. Every phone that opens the GitHub Pages link talks to the same sheet.
 
 The in-app setup screen can also store a URL on **one** device for testing. That does not configure anyone else's phone. Production should use the constant in `index.html`.
 
@@ -214,7 +208,7 @@ No build step. From this folder:
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`. With `APPS_SCRIPT_URL` left blank, Demo Mode lets you try the 3-month calendar, Sunday role sign-ups and capacity limits, optional practice dates, Song of the Month, Sunday setlists (paste text and upload PDF), song suggestions, roster filters, Member vs Admin view, and a preview of the lock screen.
+Open `http://localhost:8080`. With the live `APPS_SCRIPT_URL` set, the app asks for the team or admin passcode and talks to Google Sheets. Leave `APPS_SCRIPT_URL` blank only when you want Demo Mode: the 3-month calendar, Sunday role sign-ups and capacity limits, optional practice dates, Song of the Month, Sunday setlists (paste text and upload PDF), song suggestions, roster filters, Member vs Admin view, and a preview of the lock screen.
 
 ## License
 
