@@ -1,19 +1,19 @@
 # Church Music Sign-Up
 
-A mobile-first progressive web app for the church music team. People open a link on their phone, pick their name, and tap to serve as **Piano**, **Guitar**, **Bass**, **Drums**, **Singing**, or **Soundboard**. The main screen is a 3-month calendar focused on Sundays. No app store, no personal login, and no build step.
+A mobile-first progressive web app for the church music team. People open a link on their phone, pick their name, and tap to serve as **Piano**, **Guitar**, **Bass**, **Drums**, **Singing**, or **Soundboard**. The main screen is a one-month calendar focused on Sundays, with side-scroll through a 3-month window. No app store, no personal login, and no build step.
 
 This app is a sibling of [Church Music Planner](https://github.com/koebelsundries/church-music-planner): same parchment theme, dark mode, icons, and GitHub Pages hosting. Live sign-ups are stored in a free Google Sheet through a Google Apps Script web app.
 
 ## What the team sees
 
 - Pick a name from the roster, or type a new name. The phone remembers it.
-- The **Calendar** tab shows three months at a time. Swipe sideways on a phone, or use the previous/next buttons, to move month by month.
+- The **Calendar** tab shows one month at a time inside a 3-month window. Swipe or side-scroll to the next month, or use the previous/next buttons and month pills.
 - Above the calendar, a notice says: Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out). Sunday morning practice at 8:30 AM.
 - Sundays are highlighted with six coverage dots for Piano, Guitar, Bass, Drums, Singing, and Soundboard. Tap a Sunday to open the sign-up panel under the calendar.
 - Each role shows a slot count such as `1/3` or `2/2 Full`.
 - Optional special services and practice dates appear only when an admin adds them. Practices use a distinct **PRAC** badge and show the time and label when tapped.
 - Right below the calendar, **Song of the Month** shows the current title, an optional note, and a clickable link when a full `http://` or `https://` URL is set. The link opens in a new tab.
-- Each Sunday / service date panel includes a **Setlist** section. If Donny has pasted setlist text, it appears with the original line breaks, and any `http://` or `https://` song links are clickable and open in a new tab. If a setlist PDF is attached, the panel shows a **View Setlist PDF** button and the filename. Sundays with a posted setlist also show a small ♪ cue on the 3-month calendar.
+- Each Sunday / service date panel includes a **Setlist** section. If Donny has pasted setlist text, it appears with the original line breaks, and any `http://` or `https://` song links are clickable and open in a new tab. If a setlist PDF is attached, the panel shows a **View Setlist PDF** button and the filename. Sundays with a posted setlist also show a small ♪ cue on the calendar.
 - **Suggest a Song** sits on the same main screen. Anyone can send a title plus an optional note (artist, hymnal number, or Sunday). The suggestion is tagged with the selected name, and recent suggestions appear underneath.
 - **My Dates** and **Team Roster** stay one tap away so the music director can scan upcoming Sunday coverage.
 - One person can take more than one role on the same day.
@@ -208,7 +208,7 @@ No build step. From this folder:
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`. With the live `APPS_SCRIPT_URL` set, the app asks for the team or admin passcode and talks to Google Sheets. Leave `APPS_SCRIPT_URL` blank only when you want Demo Mode: the 3-month calendar, Sunday role sign-ups and capacity limits, optional practice dates, Song of the Month, Sunday setlists (paste text and upload PDF), song suggestions, roster filters, Member vs Admin view, and a preview of the lock screen.
+Open `http://localhost:8080`. With the live `APPS_SCRIPT_URL` set, the app asks for the team or admin passcode and talks to Google Sheets. Leave `APPS_SCRIPT_URL` blank only when you want Demo Mode: the one-month calendar with side-scroll, Sunday role sign-ups and capacity limits, optional practice dates, Song of the Month, Sunday setlists (paste text and upload PDF), song suggestions, roster filters, Member vs Admin view, and a preview of the lock screen.
 
 ## License
 

@@ -73,7 +73,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
 #app{width:100%;height:100%;height:100dvh;display:flex;flex-direction:column;min-height:0}
 .header{flex-shrink:0;width:100%;max-width:500px;margin:0 auto;position:relative;z-index:100;
   background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}
-.app-main{flex:1;min-height:0;width:100%;max-width:500px;margin:0 auto;overflow-y:auto;
+.app-main{flex:1;min-height:0;width:100%;max-width:500px;margin:0 auto;overflow-x:hidden;overflow-y:auto;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 24px}
 .header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -201,16 +201,22 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
   background:var(--text);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;z-index:400;
   max-width:90%;box-shadow:0 8px 24px var(--shadow)}
 .remove-link{background:none;border:none;color:var(--text3);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
-.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .cal-nav button{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;
   font-size:16px;cursor:pointer;color:var(--accent2);font-family:'DM Sans',sans-serif;min-width:40px}
-.cal-range{font-size:14px;font-weight:600;color:var(--accent2);text-align:center;flex:1}
-.cal-shell{overflow:hidden;touch-action:pan-y;margin-bottom:10px}
-.cal-track{transition:transform .28s ease,opacity .28s ease}
-.cal-track.slide-next{transform:translateX(-28px);opacity:.2}
-.cal-track.slide-prev{transform:translateX(28px);opacity:.2}
-.cal-month{background:var(--card-bg);border-radius:10px;padding:8px 8px 6px;margin-bottom:8px;
-  box-shadow:0 1px 3px var(--shadow)}
+.cal-month-label{font-family:'DM Serif Display',serif;font-size:18px;color:var(--accent);text-align:center;flex:1;line-height:1.2}
+.cal-pills{display:flex;justify-content:center;align-items:center;gap:6px;margin:0 0 10px}
+.cal-pill{border:1px solid var(--border);background:var(--card-bg);color:var(--text2);border-radius:999px;
+  padding:4px 10px;font-size:11px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;line-height:1.2}
+.cal-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.cal-shell{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;
+  margin-bottom:10px;scrollbar-width:none}
+.cal-shell::-webkit-scrollbar{display:none;height:0}
+.cal-track{display:flex;align-items:stretch}
+.cal-month{background:var(--card-bg);border-radius:10px;padding:8px 8px 6px;margin-bottom:0;
+  box-shadow:0 1px 3px var(--shadow);flex:0 0 100%;min-width:100%;max-width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
 .cal-month-title{font-family:'DM Serif Display',serif;font-size:16px;color:var(--accent);margin:0 4px 6px}
 .cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .cal-weekdays span{text-align:center;font-size:10px;font-weight:700;color:var(--text3);padding:2px 0}
@@ -388,11 +394,11 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   const state = {
     tab: 'calendar',
     windowStart: null,
+    monthIndex: 0,
     selectedDate: '',
     roleFilter: 'All',
     person: localStorage.getItem(STORE.person) || '',
     data: { signups: [], dates: [], roster: [], songOfTheMonth: emptySongOfTheMonth(), songSuggestions: [], setlists: {} },
-    sliding: false,
     sotmEditing: false,
     sotmDraft: null,
     suggestDraft: { song: '', note: '', name: '' },
@@ -427,9 +433,6 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   }
   function monthLabel(d) {
     return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-  }
-  function shortMonth(d) {
-    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   }
   function formatLong(dateStr) {
     return parseYmd(dateStr).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
@@ -968,11 +971,23 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
 
   function ensureCalendarState() {
     if (!state.windowStart) state.windowStart = new Date(today().getFullYear(), today().getMonth(), 1);
+    if (state.monthIndex == null || state.monthIndex < 0 || state.monthIndex > 2) state.monthIndex = 0;
     if (!state.selectedDate) {
       const todayStr = ymd(today());
       if (isServiceDay(todayStr) || isPractice(todayStr)) state.selectedDate = todayStr;
       else state.selectedDate = upcomingSundayList(1)[0];
     }
+  }
+
+  function visibleMonthDate() {
+    ensureCalendarState();
+    return addMonths(state.windowStart, state.monthIndex || 0);
+  }
+
+  function monthIndexForDate(date) {
+    const picked = typeof date === 'string' ? parseYmd(date) : date;
+    const start = state.windowStart || new Date(today().getFullYear(), today().getMonth(), 1);
+    return (picked.getFullYear() - start.getFullYear()) * 12 + (picked.getMonth() - start.getMonth());
   }
 
   function monthGridHtml(monthDate) {
@@ -1014,13 +1029,22 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   function renderCalendar() {
     ensureCalendarState();
     const start = state.windowStart;
-    const end = addMonths(start, 2);
+    const visible = visibleMonthDate();
     let html = '<div class="practice-notice" id="practice-notice"><p>Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out).</p><p>Sunday morning practice at 8:30 AM.</p></div>';
     html += '<div class="cal-nav">' +
       '<button id="cal-prev" type="button" aria-label="Previous month">‹</button>' +
-      '<div class="cal-range">' + escapeHtml(shortMonth(start) + ' – ' + shortMonth(end)) + '</div>' +
+      '<div class="cal-month-label" id="cal-month-label" aria-live="polite">' + escapeHtml(monthLabel(visible)) + '</div>' +
       '<button id="cal-next" type="button" aria-label="Next month">›</button>' +
     '</div>';
+    html += '<div class="cal-pills" id="cal-pills" role="tablist" aria-label="Months in this 3-month window">';
+    for (let i = 0; i < 3; i++) {
+      const monthDate = addMonths(start, i);
+      const active = i === (state.monthIndex || 0);
+      html += '<button class="cal-pill' + (active ? ' active' : '') + '" type="button" role="tab" data-month-index="' + i + '"' +
+        (active ? ' aria-current="true"' : '') + ' aria-label="' + escapeHtml(monthLabel(monthDate)) + '">' +
+        escapeHtml(monthDate.toLocaleDateString('en-US', { month: 'short' })) + '</button>';
+    }
+    html += '</div>';
     html += '<div class="legend">' +
       '<span><i style="background:var(--accent)"></i>Sunday</span>' +
       '<span><i class="dot on-Piano"></i>Piano</span>' +
@@ -1033,7 +1057,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       '<span>♪ Setlist</span>' +
     '</div>';
     if (isAdmin()) html += '<div class="toolbar"><button class="btn btn-copper" id="add-date-btn" type="button">Add Practice / Special Date</button></div>';
-    html += '<div class="cal-shell" id="cal-shell"><div class="cal-track" id="cal-track">';
+    html += '<div class="cal-shell" id="cal-shell" tabindex="0" aria-label="Calendar months. Swipe sideways to change month."><div class="cal-track" id="cal-track">';
     for (let i = 0; i < 3; i++) html += monthGridHtml(addMonths(start, i));
     html += '</div></div>';
     html += songOfTheMonthHtml();
@@ -1208,29 +1232,89 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     bindMain();
   }
 
+  function sizeCalendarPages() {
+    const shell = $('cal-shell');
+    if (!shell) return;
+    const width = shell.clientWidth;
+    if (!width) return;
+    shell.querySelectorAll('.cal-month').forEach((month) => {
+      month.style.flexBasis = width + 'px';
+      month.style.width = width + 'px';
+      month.style.minWidth = width + 'px';
+      month.style.maxWidth = width + 'px';
+    });
+  }
+
+  function updateMonthChrome() {
+    const label = $('cal-month-label');
+    if (label) label.textContent = monthLabel(visibleMonthDate());
+    document.querySelectorAll('.cal-pill').forEach((btn) => {
+      const active = Number(btn.getAttribute('data-month-index')) === (state.monthIndex || 0);
+      btn.classList.toggle('active', active);
+      if (active) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+
+  function restoreCalendarScroll() {
+    const shell = $('cal-shell');
+    if (!shell) return;
+    sizeCalendarPages();
+    const width = shell.clientWidth;
+    if (!width) return;
+    shell.scrollLeft = (state.monthIndex || 0) * width;
+    updateMonthChrome();
+  }
+
+  function syncMonthFromScroll() {
+    const shell = $('cal-shell');
+    if (!shell || !shell.clientWidth) return;
+    const idx = Math.max(0, Math.min(2, Math.round(shell.scrollLeft / shell.clientWidth)));
+    if (idx !== (state.monthIndex || 0)) {
+      state.monthIndex = idx;
+      updateMonthChrome();
+    }
+  }
+
+  function scrollToMonth(index, smooth) {
+    const shell = $('cal-shell');
+    const idx = Math.max(0, Math.min(2, index));
+    state.monthIndex = idx;
+    updateMonthChrome();
+    if (!shell) return;
+    sizeCalendarPages();
+    shell.scrollTo({ left: idx * shell.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+  }
+
   function shiftMonths(delta) {
-    if (state.sliding) return;
-    const track = $('cal-track');
-    if (!track) {
-      state.windowStart = addMonths(state.windowStart || new Date(today().getFullYear(), today().getMonth(), 1), delta);
-      render();
+    ensureCalendarState();
+    const next = (state.monthIndex || 0) + delta;
+    if (next >= 0 && next <= 2) {
+      scrollToMonth(next, true);
       return;
     }
-    state.sliding = true;
-    track.classList.add(delta > 0 ? 'slide-next' : 'slide-prev');
-    setTimeout(() => {
-      state.windowStart = addMonths(state.windowStart, delta);
-      state.sliding = false;
-      render();
-    }, 180);
+    if (delta > 0) {
+      state.windowStart = addMonths(state.windowStart, 1);
+      state.monthIndex = 2;
+    } else {
+      state.windowStart = addMonths(state.windowStart, -1);
+      state.monthIndex = 0;
+    }
+    render();
   }
 
   function selectDate(date, scrollPanel) {
     state.selectedDate = date;
+    ensureCalendarState();
     const picked = parseYmd(date);
-    const start = state.windowStart || new Date(today().getFullYear(), today().getMonth(), 1);
+    const start = state.windowStart;
     const end = addMonths(start, 3);
-    if (picked < start || picked >= end) state.windowStart = new Date(picked.getFullYear(), picked.getMonth(), 1);
+    if (picked < start || picked >= end) {
+      state.windowStart = new Date(picked.getFullYear(), picked.getMonth(), 1);
+      state.monthIndex = 0;
+    } else {
+      state.monthIndex = monthIndexForDate(picked);
+    }
     state.tab = 'calendar';
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === 'calendar'));
     render();
@@ -1240,22 +1324,30 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     }
   }
 
-  function bindCalendarSwipe(shell) {
-    let x0 = 0, y0 = 0, active = false;
-    shell.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      x0 = e.touches[0].clientX;
-      y0 = e.touches[0].clientY;
-      active = true;
+  function bindCalendarCarousel() {
+    const shell = $('cal-shell');
+    if (!shell) return;
+    restoreCalendarScroll();
+    requestAnimationFrame(() => restoreCalendarScroll());
+    let ticking = false;
+    shell.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        syncMonthFromScroll();
+      });
     }, { passive: true });
-    shell.addEventListener('touchend', (e) => {
-      if (!active) return;
-      active = false;
-      const t = e.changedTouches[0];
-      const dx = t.clientX - x0;
-      const dy = t.clientY - y0;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) shiftMonths(dx < 0 ? 1 : -1);
-    }, { passive: true });
+    shell.addEventListener('scrollend', syncMonthFromScroll);
+    shell.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        shiftMonths(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        shiftMonths(-1);
+      }
+    });
   }
 
   function bindMain() {
@@ -1265,8 +1357,10 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     if (prev) prev.onclick = () => shiftMonths(-1);
     const next = $('cal-next');
     if (next) next.onclick = () => shiftMonths(1);
-    const shell = $('cal-shell');
-    if (shell) bindCalendarSwipe(shell);
+    document.querySelectorAll('.cal-pill').forEach((btn) => {
+      btn.onclick = () => scrollToMonth(Number(btn.getAttribute('data-month-index')), true);
+    });
+    bindCalendarCarousel();
     document.querySelectorAll('[data-pick-date]').forEach((btn) => {
       btn.onclick = () => selectDate(btn.getAttribute('data-pick-date'), true);
     });
@@ -1829,6 +1923,9 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   };
   $('theme-btn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   $('unlock-theme').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  window.addEventListener('resize', () => {
+    if (state.tab === 'calendar' && $('cal-shell')) restoreCalendarScroll();
+  });
   $('refresh-btn').onclick = () => refresh();
   $('lock-btn').onclick = () => {
     localStorage.removeItem(STORE.passcode);
