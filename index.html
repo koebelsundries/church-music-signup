@@ -1217,6 +1217,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     captureSongDrafts();
     $('who-name').textContent = state.person || '—';
     $('admin-badge').classList.toggle('hidden', !isAdmin());
+    $('live-banner').classList.toggle('hidden', isDemo() || !isAdmin());
     if (isDemo()) {
       $('demo-member-btn').classList.toggle('active', !state.demoAdmin);
       $('demo-admin-btn').classList.toggle('active', !!state.demoAdmin);
@@ -1854,7 +1855,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     $('main-ui').classList.remove('hidden');
     $('main-ui').style.display = 'flex';
     $('demo-banner').classList.toggle('hidden', !isDemo());
-    $('live-banner').classList.toggle('hidden', isDemo());
+    $('live-banner').classList.toggle('hidden', isDemo() || !isAdmin());
     $('lock-btn').classList.toggle('hidden', isDemo());
     setSync(isDemo() ? 'demo' : 'saved', isDemo() ? 'Demo' : 'Live');
     render();
