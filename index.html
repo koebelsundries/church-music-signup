@@ -401,7 +401,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     data: { signups: [], dates: [], roster: [], songOfTheMonth: emptySongOfTheMonth(), songSuggestions: [], setlists: {} },
     sotmEditing: false,
     sotmDraft: null,
-    suggestDraft: { song: '', note: '', name: '' },
+    suggestDraft: { song: '', note: '', url: '', name: '' },
     isAdmin: false,
     demoAdmin: localStorage.getItem('cmsu.demoAdmin') !== '0'
   };
@@ -469,6 +469,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       id: String(item.id || ''),
       song: String(item.song || '').trim(),
       note: String(item.note || '').trim(),
+      url: safeHttpUrl(item.url),
       suggestedBy: String(item.suggestedBy || '').trim(),
       createdAt: String(item.createdAt || '')
     };
@@ -597,15 +598,18 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
   function applyData(data) {
+    if (!isDemo()) state.isAdmin = !!data.isAdmin;
+    const showSuggestions = isDemo() || !!data.isAdmin;
     state.data = {
       signups: data.signups || [],
       dates: (data.dates || []).map(normalizeDateEntry),
       roster: data.roster || [],
       songOfTheMonth: normalizeSongOfTheMonth(data.songOfTheMonth),
-      songSuggestions: (data.songSuggestions || []).map(normalizeSuggestion).filter((s) => s.song),
+      songSuggestions: showSuggestions
+        ? (data.songSuggestions || []).map(normalizeSuggestion).filter((s) => s.song)
+        : [],
       setlists: normalizeSetlists(data.setlists)
     };
-    if (!isDemo()) state.isAdmin = !!data.isAdmin;
   }
 
   function applyTheme(theme) {
@@ -680,8 +684,8 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       updatedAt: now
     };
     const songSuggestions = [
-      { id: 'demo-song-1', song: 'Great Is Thy Faithfulness', note: 'Hymnal 44 · good for Communion Sunday', suggestedBy: 'Sarah', createdAt: now },
-      { id: 'demo-song-2', song: '10,000 Reasons', note: 'Matt Redman', suggestedBy: 'Micah', createdAt: now }
+      { id: 'demo-song-1', song: 'Great Is Thy Faithfulness', note: 'Hymnal 44 · good for Communion Sunday', url: 'https://www.youtube.com/results?search_query=Great+Is+Thy+Faithfulness+hymn', suggestedBy: 'Sarah', createdAt: now },
+      { id: 'demo-song-2', song: '10,000 Reasons', note: 'Matt Redman', url: 'https://open.spotify.com/search/10%2C000%20Reasons', suggestedBy: 'Micah', createdAt: now }
     ];
     const setlists = {};
     if (sundays[0]) {
@@ -1111,31 +1115,41 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   }
 
   function suggestSongHtml() {
-    const draft = state.suggestDraft || { song: '', note: '', name: '' };
+    const draft = state.suggestDraft || { song: '', note: '', url: '', name: '' };
     const nameField = state.person
       ? '<div class="card-sub" style="margin-bottom:10px">Suggesting as <strong>' + escapeHtml(state.person) + '</strong></div>'
       : '<div class="field"><label for="suggest-name">Your name (optional)</label><input class="input" id="suggest-name" maxlength="40" placeholder="Your name" value="' + escapeHtml(draft.name || '') + '"></div>';
-    const items = (state.data.songSuggestions || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-    const list = items.length
-      ? items.map((item) =>
-          '<div class="suggest-item">' +
-            '<div class="suggest-song">' + escapeHtml(item.song) + '</div>' +
-            (item.note ? '<div class="suggest-meta">' + escapeHtml(item.note) + '</div>' : '') +
-            '<div class="suggest-meta">' + escapeHtml(item.suggestedBy || 'Guest') + (item.createdAt ? ' · ' + escapeHtml(formatWhen(item.createdAt)) : '') + '</div>' +
-          '</div>'
-        ).join('')
-      : '<div class="empty" style="padding:16px 8px">No song suggestions yet. Be the first to share one.</div>';
+    let adminList = '';
+    if (isAdmin()) {
+      const items = (state.data.songSuggestions || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      const list = items.length
+        ? items.map((item) => {
+            const href = safeHttpUrl(item.url);
+            return (
+              '<div class="suggest-item">' +
+                '<div class="suggest-song">' + escapeHtml(item.song) + '</div>' +
+                (item.note ? '<div class="suggest-meta">' + escapeHtml(item.note) + '</div>' : '') +
+                (href ? '<a class="song-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">Open song link</a>' : '') +
+                '<div class="suggest-meta">' + escapeHtml(item.suggestedBy || 'Guest') + (item.createdAt ? ' · ' + escapeHtml(formatWhen(item.createdAt)) : '') + '</div>' +
+              '</div>'
+            );
+          }).join('')
+        : '<div class="empty" style="padding:16px 8px">No song suggestions yet. Be the first to share one.</div>';
+      adminList =
+        '<div class="section-label" style="margin-top:14px">Recent suggestions</div>' +
+        list;
+    }
     return (
       '<section class="song-box suggest" id="suggest-song">' +
         '<div class="section-label">Suggest a Song</div>' +
         '<form id="suggest-form">' +
           '<div class="field"><label for="suggest-title">Song title</label><input class="input" id="suggest-title" maxlength="80" required placeholder="Song title" value="' + escapeHtml(draft.song || '') + '"></div>' +
           '<div class="field"><label for="suggest-note">Note (optional)</label><input class="input" id="suggest-note" maxlength="120" placeholder="Artist, hymnal number, or Sunday" value="' + escapeHtml(draft.note || '') + '"></div>' +
+          '<div class="field"><label for="suggest-url">Link (optional)</label><input class="input" id="suggest-url" maxlength="500" inputmode="url" placeholder="YouTube, Spotify, or sheet music" value="' + escapeHtml(draft.url || '') + '"></div>' +
           nameField +
           '<button class="btn btn-copper btn-block" type="submit">Suggest Song</button>' +
         '</form>' +
-        '<div class="section-label" style="margin-top:14px">Recent suggestions</div>' +
-        list +
+        adminList +
       '</section>'
     );
   }
@@ -1201,6 +1215,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
       state.suggestDraft = {
         song: $('suggest-title').value,
         note: $('suggest-note') ? $('suggest-note').value : '',
+        url: $('suggest-url') ? $('suggest-url').value : '',
         name: $('suggest-name') ? $('suggest-name').value : (state.suggestDraft && state.suggestDraft.name) || ''
       };
     }
@@ -1448,16 +1463,20 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
 
   async function submitSongSuggestion() {
     captureSongDrafts();
-    const draft = state.suggestDraft || { song: '', note: '', name: '' };
+    const draft = state.suggestDraft || { song: '', note: '', url: '', name: '' };
     const song = String(draft.song || '').trim();
     const note = String(draft.note || '').trim();
+    const rawUrl = String(draft.url || '').trim();
+    const url = rawUrl ? safeHttpUrl(rawUrl) : '';
     const suggestedBy = String(state.person || draft.name || '').trim().replace(/\s+/g, ' ') || 'Guest';
     if (!song) return toast('Enter a song title');
+    if (rawUrl && !url) return toast('Use a full http:// or https:// link');
     const snapshot = JSON.stringify(state.data);
     const entry = {
       id: 'local-' + Date.now(),
       song,
       note,
+      url,
       suggestedBy,
       createdAt: new Date().toISOString()
     };
@@ -1465,7 +1484,11 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     if (suggestedBy !== 'Guest' && !state.data.roster.some((r) => namesMatch(r.name, suggestedBy))) {
       state.data.roster.push({ name: suggestedBy });
     }
-    state.suggestDraft = { song: '', note: '', name: '' };
+    state.suggestDraft = { song: '', note: '', url: '', name: '' };
+    if ($('suggest-title')) $('suggest-title').value = '';
+    if ($('suggest-note')) $('suggest-note').value = '';
+    if ($('suggest-url')) $('suggest-url').value = '';
+    if ($('suggest-name')) $('suggest-name').value = '';
     render();
     setSync('saving', 'Saving');
     try {
@@ -1473,14 +1496,14 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         saveDemo(state.data);
         setSync('demo', 'Demo');
       } else {
-        applyData(await api('suggestSong', { song, note, suggestedBy }));
+        applyData(await api('suggestSong', { song, note, url, suggestedBy }));
         setSync('saved', 'Live');
         render();
       }
-      toast('Song suggestion saved');
+      toast('Thanks! Your song suggestion was sent.');
     } catch (err) {
       state.data = JSON.parse(snapshot);
-      state.suggestDraft = { song, note, name: draft.name || '' };
+      state.suggestDraft = { song, note, url: rawUrl, name: draft.name || '' };
       render();
       if (err.unauthorized) return handleUnauthorized();
       toast(err.message || 'Could not save that song suggestion');

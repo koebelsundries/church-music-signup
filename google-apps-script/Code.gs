@@ -13,8 +13,10 @@
  *   constant, so you can rotate a passcode later without editing this file.
  *   After rotating, phones will be asked to enter the new passcode.
  *   Use two different passcodes. The admin passcode unlocks Song of the Month
- *   edits, adding or removing special dates, removing any sign-up, and
- *   posting or clearing a Sunday setlist (pasted text or PDF).
+ *   edits, adding or removing special dates, removing any sign-up,
+ *   posting or clearing a Sunday setlist (pasted text or PDF), and
+ *   viewing submitted song suggestions. Team members can still submit a
+ *   suggestion, but state responses omit the suggestion list for them.
  *
  * ROLE CAPACITY PER SUNDAY
  *   Piano 1, Guitar 1, Bass 1, Drums 1, Singing 3, Soundboard 2.
@@ -27,7 +29,9 @@
  *                     columns: date, label, note, type, time
  *                     type is "service" or "practice"
  *   Roster          — team names remembered from sign-ups
- *   SongSuggestions — id, song, note, suggestedBy, createdAt
+ *   SongSuggestions — id, song, note, suggestedBy, createdAt, url
+ *                     url is optional. Older sheets without this column
+ *                     are migrated automatically; existing rows keep a blank url.
  *   Settings        — key, title, url, note, updatedAt
  *                     the songOfTheMonth row holds the current Song of the Month
  *   Setlists        — date, text, pdfUrl, pdfFileId, pdfName, updatedAt
@@ -51,7 +55,7 @@ var ROLE_CAPACITY = { Piano: 1, Guitar: 1, Bass: 1, Drums: 1, Singing: 3, Soundb
 var SIGNUPS_HEADERS = ['date', 'role', 'name', 'updatedAt'];
 var DATES_HEADERS = ['date', 'label', 'note', 'type', 'time'];
 var ROSTER_HEADERS = ['name', 'updatedAt'];
-var SONG_SUGGESTIONS_HEADERS = ['id', 'song', 'note', 'suggestedBy', 'createdAt'];
+var SONG_SUGGESTIONS_HEADERS = ['id', 'song', 'note', 'suggestedBy', 'createdAt', 'url'];
 var SETTINGS_HEADERS = ['key', 'title', 'url', 'note', 'updatedAt'];
 var SETLISTS_HEADERS = ['date', 'text', 'pdfUrl', 'pdfFileId', 'pdfName', 'updatedAt'];
 var SONG_OF_THE_MONTH_KEY = 'songOfTheMonth';
@@ -225,6 +229,7 @@ function ensureSheets_() {
   migrateDatesHeaders_();
   migrateSettingsHeaders_();
   migrateSetlistsHeaders_();
+  migrateSongSuggestionsHeaders_();
   ensureSongOfTheMonthRow_();
 }
 
@@ -288,6 +293,41 @@ function migrateSetlistsHeaders_() {
   }
 }
 
+function migrateSongSuggestionsHeaders_() {
+  var sheet = getSheet_('SongSuggestions');
+  if (!sheet) return;
+  var lastCol = Math.max(sheet.getLastColumn(), 1);
+  var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) {
+    return String(h || '').trim().toLowerCase();
+  });
+  if (headers[0] !== 'id') return;
+  var hasUrl = false;
+  for (var i = 0; i < headers.length; i++) {
+    if (headers[i] === 'url') hasUrl = true;
+  }
+  if (hasUrl) return;
+  var col = headers.length;
+  while (col > 0 && headers[col - 1] === '') col--;
+  sheet.getRange(1, col + 1).setValue('url').setFontWeight('bold');
+}
+
+function songSuggestionColumns_(sheet) {
+  var lastCol = Math.max(sheet.getLastColumn(), SONG_SUGGESTIONS_HEADERS.length);
+  var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) {
+    return String(h || '').trim().toLowerCase();
+  });
+  var map = { id: 0, song: 1, note: 2, suggestedBy: 3, createdAt: 4, url: -1 };
+  for (var i = 0; i < headers.length; i++) {
+    if (headers[i] === 'id') map.id = i;
+    else if (headers[i] === 'song') map.song = i;
+    else if (headers[i] === 'note') map.note = i;
+    else if (headers[i] === 'suggestedby') map.suggestedBy = i;
+    else if (headers[i] === 'createdat') map.createdAt = i;
+    else if (headers[i] === 'url') map.url = i;
+  }
+  return map;
+}
+
 function ensureSongOfTheMonthRow_() {
   var sheet = getSheet_('Settings');
   var values = sheet.getDataRange().getValues();
@@ -307,7 +347,7 @@ function getState_(isAdmin) {
     dates: readDates_(),
     roster: readRoster_(),
     songOfTheMonth: readSongOfTheMonth_(),
-    songSuggestions: readSongSuggestions_(),
+    songSuggestions: isAdmin ? readSongSuggestions_() : [],
     setlists: readSetlists_()
   };
 }
@@ -503,16 +543,19 @@ function readSongOfTheMonth_() {
 function readSongSuggestions_() {
   var sheet = getSheet_('SongSuggestions');
   var values = sheet.getDataRange().getValues();
+  var cols = songSuggestionColumns_(sheet);
   var out = [];
   for (var i = 1; i < values.length; i++) {
-    var song = String(values[i][1] || '').trim();
+    var song = String(values[i][cols.song] || '').trim();
     if (!song) continue;
+    var url = cols.url >= 0 ? safeStoredHttpUrl_(values[i][cols.url]) : '';
     out.push({
-      id: String(values[i][0] || '').trim(),
+      id: String(values[i][cols.id] || '').trim(),
       song: song,
-      note: String(values[i][2] || '').trim(),
-      suggestedBy: String(values[i][3] || '').trim(),
-      createdAt: formatTimestamp_(values[i][4])
+      note: String(values[i][cols.note] || '').trim(),
+      url: url,
+      suggestedBy: String(values[i][cols.suggestedBy] || '').trim(),
+      createdAt: formatTimestamp_(values[i][cols.createdAt])
     });
   }
   out.sort(function (a, b) {
@@ -524,6 +567,7 @@ function readSongSuggestions_() {
 function suggestSong_(payload) {
   var song = String(payload.song || '').trim().replace(/\s+/g, ' ');
   var note = String(payload.note || '').trim();
+  var url = optionalHttpUrl_(payload.url);
   var suggestedBy = String(payload.suggestedBy || payload.name || '').trim().replace(/\s+/g, ' ');
   if (!song) throw new Error('A song title is required.');
   if (song.length > 80) throw new Error('Song titles can be up to 80 characters.');
@@ -533,9 +577,26 @@ function suggestSong_(payload) {
 
   var id = Utilities.getUuid();
   var createdAt = new Date();
-  getSheet_('SongSuggestions').appendRow([id, song, note, suggestedBy, createdAt]);
+  appendSongSuggestion_(id, song, note, suggestedBy, createdAt, url);
   if (suggestedBy !== 'Guest') upsertRoster_(suggestedBy);
-  return { ok: true, id: id, song: song, note: note, suggestedBy: suggestedBy };
+  return { ok: true, id: id, song: song, note: note, url: url, suggestedBy: suggestedBy };
+}
+
+function appendSongSuggestion_(id, song, note, suggestedBy, createdAt, url) {
+  var sheet = getSheet_('SongSuggestions');
+  migrateSongSuggestionsHeaders_();
+  var cols = songSuggestionColumns_(sheet);
+  var width = Math.max(sheet.getLastColumn(), SONG_SUGGESTIONS_HEADERS.length);
+  if (cols.url >= 0) width = Math.max(width, cols.url + 1);
+  var row = [];
+  for (var i = 0; i < width; i++) row.push('');
+  row[cols.id] = id;
+  row[cols.song] = song;
+  row[cols.note] = note;
+  row[cols.suggestedBy] = suggestedBy;
+  row[cols.createdAt] = createdAt;
+  if (cols.url >= 0) row[cols.url] = url;
+  sheet.appendRow(row);
 }
 
 function setSongOfTheMonth_(payload) {
@@ -689,6 +750,19 @@ function requireHttpUrl_(url) {
   if (!/^https?:\/\//i.test(raw)) {
     throw new Error('Song links must start with http:// or https://.');
   }
+  return raw;
+}
+
+function optionalHttpUrl_(url) {
+  var raw = String(url || '').trim();
+  if (!raw) return '';
+  return requireHttpUrl_(raw);
+}
+
+function safeStoredHttpUrl_(url) {
+  var raw = String(url || '').trim();
+  if (!raw || raw.length > 500) return '';
+  if (!/^https?:\/\//i.test(raw)) return '';
   return raw;
 }
 
