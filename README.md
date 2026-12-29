@@ -11,7 +11,7 @@ This app is a sibling of [Church Music Planner](https://github.com/koebelsundrie
 - The **Sundays** tab shows a vertical list of upcoming Sundays, plus any admin-added special dates and practices, from today through 4 calendar months ahead. Month pills (**All** plus each month in that window) filter the list. Saved dates outside the window stay in Google Sheets and simply stay hidden until they enter the window.
 - Above the list, a notice says: Practices are Friday evenings at 5:00 PM at the church (if practice time changes, Donny will reach out). Sunday morning practice at 8:30 AM.
 - Each Sunday card has a date box on the left and one-tap role chips on the right for Piano, Guitar, Bass, Drums, and Singing. Tap an open chip to sign up, or tap your own chip to cancel. Multi-slot roles show who is signed up and the slot count, such as `Singing: Sarah (1/2) +`.
-- Admin sees a **Remove [Name]** button on each signed-up person on a Sunday. Tapping it asks for confirmation, then removes that sign-up. Regular team members do not see those buttons.
+- Admin sees an **Edit sign-ups** switch under the name bar. It starts **off**, so the Sundays list stays as clean as a regular member’s view. Turn it **on** to show a **Remove [Name]** button on each signed-up person. Tapping Remove asks for confirmation, then removes that sign-up. The phone remembers the switch. Regular team members never see the switch or the Remove buttons. Admin can still sign themselves up or cancel their own chips while the switch is off.
 - Optional special services and practice dates appear only when an admin adds them. Practices show the weekday in the date box and the time and label on the card.
 - Admin can set, edit, or clear a custom title on any regular Sunday, such as **Communion Sunday**. That title is stored on the existing `Dates` tab through the current `addDate` / `removeDate` actions, so `Code.gs` does not need to be re-pasted.
 - Right below the calendar, **Song of the Month** shows the current title, an optional note, and a clickable link when a full `http://` or `https://` URL is set. The link opens in a new tab.
@@ -20,7 +20,7 @@ This app is a sibling of [Church Music Planner](https://github.com/koebelsundrie
 - **My Dates** and **Team Roster** stay one tap away so the music director can scan upcoming Sunday coverage.
 - One person can take more than one role on the same day.
 
-The app is connected to the live Google Apps Script backend. Opening it asks for the team or admin passcode, then loads the shared roster from Google Sheets. Leave `APPS_SCRIPT_URL` blank in `index.html` only if you want **Preview / Demo Mode** with sample Sundays, one sample practice, a sample Song of the Month, a sample setlist, song suggestions, and names stored only on that device. Demo Mode includes a **Member view** / **Admin view** toggle. Admin can paste setlist text and upload a PDF in Demo Mode without Google Sheets.
+The app is connected to the live Google Apps Script backend. Opening it asks for the team or admin passcode, then loads the shared roster from Google Sheets. Leave `APPS_SCRIPT_URL` blank in `index.html` only if you want **Preview / Demo Mode** with sample Sundays, one sample practice, a sample Song of the Month, a sample setlist, song suggestions, and names stored only on that device. Demo Mode includes a **Member view** / **Admin view** toggle. In Admin view, **Edit sign-ups** starts off and can be turned on to show Remove buttons. Admin can paste setlist text and upload a PDF in Demo Mode without Google Sheets.
 
 ## Role capacity per Sunday
 
@@ -34,7 +34,7 @@ These limits are enforced in the app and again in Apps Script while the script l
 | Drums | 1 |
 | Singing | 2 |
 
-If Piano, Guitar, Bass, or Drums is already taken, the panel shows **Filled by [Name]** and another team member cannot claim that slot. The person who signed up can cancel to reopen it. Admin can remove any sign-up after a confirmation prompt.
+If Piano, Guitar, Bass, or Drums is already taken, the panel shows **Filled by [Name]** and another team member cannot claim that slot. The person who signed up can cancel to reopen it. Admin can remove any sign-up after a confirmation prompt, once **Edit sign-ups** is turned on.
 
 Soundboard is no longer an active role. If the `Signups` tab still has leftover `Soundboard` rows, the app and Apps Script ignore them so the Sundays list stays usable.
 
@@ -102,7 +102,7 @@ Both passcodes live only in Apps Script. They are never stored in `index.html` o
 The unlock screen is the same for everyone:
 
 - The team passcode unlocks the roster. Team members can sign up for open roles, cancel their own sign-ups, and suggest songs.
-- The admin passcode unlocks the same roster and also shows an **Admin** badge. Admin can edit Song of the Month, add or remove special dates, remove any sign-up from a Sunday after confirming, edit each Sunday's setlist, and view submitted song suggestions.
+- The admin passcode unlocks the same roster and also shows an **Admin** badge. Admin can edit Song of the Month, add or remove special dates, edit each Sunday's setlist, and view submitted song suggestions. To remove someone else’s sign-up, turn on **Edit sign-ups**, then tap **Remove [Name]** and confirm.
 - After a correct passcode, the phone remembers it.
 - **Lock** in the header forgets the passcode on that phone.
 - If you change a passcode, the next refresh returns `unauthorized`, the saved passcode is cleared, and the phone asks again.
