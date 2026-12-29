@@ -2,7 +2,7 @@
 // automatically. Bump CACHE_NAME when you replace another precached file
 // (an icon or the manifest). Every URL below has to exist in the repo —
 // cache.addAll aborts the install if any request 404s.
-const CACHE_NAME = 'church-music-signup-v11';
+const CACHE_NAME = 'church-music-signup-v12';
 const ASSETS = [
   './',
   './index.html',

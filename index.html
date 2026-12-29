@@ -99,6 +99,21 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
 .identity-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   background:var(--card-bg);border-radius:10px;padding:10px 12px;margin-bottom:10px;
   box-shadow:0 1px 3px var(--shadow)}
+.admin-edit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card-bg);border-radius:10px;padding:10px 12px;margin-bottom:10px;
+  box-shadow:0 1px 3px var(--shadow);border:1.5px solid var(--border);cursor:pointer;
+  min-height:3rem;-webkit-user-select:none;user-select:none}
+.admin-edit-bar.is-on{border-color:var(--accent);background:var(--note-bg)}
+.admin-edit-copy{min-width:0;flex:1}
+.admin-edit-label{font-size:0.875rem;font-weight:700;color:var(--text)}
+.admin-edit-hint{font-size:0.75rem;color:var(--text2);margin-top:1px;line-height:1.35}
+.admin-edit-bar.is-on .admin-edit-hint{color:var(--note-c);font-weight:600}
+.switch{position:relative;flex-shrink:0;width:3.25rem;height:2rem;border:none;border-radius:999px;
+  background:var(--ghost-bg);cursor:pointer;padding:0}
+.switch[aria-checked="true"]{background:var(--accent)}
+.switch-knob{position:absolute;top:3px;left:3px;width:1.625rem;height:1.625rem;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px var(--shadow);transition:transform .15s ease}
+.switch[aria-checked="true"] .switch-knob{transform:translateX(1.25rem)}
 .identity-bar>div{min-width:0;flex:1 1 8rem}
 .identity-name{font-size:0.875rem;font-weight:600;color:var(--text)}
 .identity-sub{font-size:0.75rem;color:var(--text2);margin-top:1px}
@@ -397,6 +412,15 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         </div>
         <button class="btn btn-ghost" id="switch-btn" type="button">Switch person</button>
       </div>
+      <div id="admin-edit-bar" class="admin-edit-bar hidden" role="group" aria-labelledby="admin-edit-label">
+        <div class="admin-edit-copy">
+          <div class="admin-edit-label" id="admin-edit-label">Edit sign-ups</div>
+          <div class="admin-edit-hint" id="admin-edit-hint">Off · list stays clean</div>
+        </div>
+        <button class="switch" id="admin-edit-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="admin-edit-label">
+          <span class="switch-knob" aria-hidden="true"></span>
+        </button>
+      </div>
       <div id="demo-banner" class="banner banner-demo hidden">
         <strong>Preview / Demo Mode.</strong> Sample data stays on this phone.
         <div class="toolbar" style="margin:8px 0 0">
@@ -441,7 +465,8 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     passcode: 'cmsu.passcode',
     api: 'cmsu.apiUrl',
     demo: 'cmsu.demo.v3',
-    demoAdmin: 'cmsu.demoAdmin'
+    demoAdmin: 'cmsu.demoAdmin',
+    editSignups: 'cmsu.editSignups'
   };
 
   const $ = (id) => document.getElementById(id);
@@ -458,6 +483,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     suggestDraft: { song: '', note: '', url: '', name: '' },
     isAdmin: false,
     demoAdmin: localStorage.getItem('cmsu.demoAdmin') !== '0',
+    editSignups: localStorage.getItem('cmsu.editSignups') === '1',
     detailDate: ''
   };
 
@@ -471,6 +497,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   function isDemo() { return !apiUrl(); }
   function savedPasscode() { return localStorage.getItem(STORE.passcode) || ''; }
   function isAdmin() { return isDemo() ? !!state.demoAdmin : !!state.isAdmin; }
+  function canManageSignups() { return isAdmin() && !!state.editSignups; }
 
   function ymd(d) {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1032,7 +1059,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     const names = people.length
       ? people.map((s) => '<span class="pill pill-' + role + '">' + escapeHtml(s.name) + '</span>').join('')
       : '<div class="need-text">Needs someone</div>';
-    const adminRemoves = isAdmin() && canEdit && people.length
+    const adminRemoves = canManageSignups() && canEdit && people.length
       ? '<div class="admin-remove-row">' + people.map((s) =>
           '<button class="admin-remove" data-admin-remove="' + date + '" data-role="' + role + '" data-name="' + escapeHtml(s.name) + '" type="button" aria-label="Remove ' + escapeHtml(s.name) + ' from ' + role + '">Remove ' + escapeHtml(s.name) + '</button>'
         ).join('') + '</div>'
@@ -1224,7 +1251,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
         : short + ': ' + people.map((s) => s.name).join(', ') + ' (' + n + '/' + cap + ')';
     }
     const canTap = canEdit;
-    const adminMarks = isAdmin() && canEdit
+    const adminMarks = canManageSignups() && canEdit
       ? people.map((s) =>
           '<button class="chip-x" data-admin-remove="' + date + '" data-role="' + role + '" data-name="' + escapeHtml(s.name) + '" type="button" aria-label="Remove ' + escapeHtml(s.name) + ' from ' + role + '">Remove ' + escapeHtml(s.name) + '</button>'
         ).join('')
@@ -1470,10 +1497,13 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   function render() {
     captureSongDrafts();
     $('who-name').textContent = state.person || '—';
-    $('identity-sub').textContent = isAdmin()
-      ? 'Tap any open role to sign up. Use Remove to take someone off a Sunday.'
-      : 'Tap any open role to sign up';
+    $('identity-sub').textContent = canManageSignups()
+      ? 'Edit sign-ups is on. Use Remove to take someone off a Sunday.'
+      : isAdmin()
+        ? 'Tap any open role to sign up. Turn on Edit sign-ups to manage other people.'
+        : 'Tap any open role to sign up';
     $('admin-badge').classList.toggle('hidden', !isAdmin());
+    syncAdminEditBar();
     $('live-banner').classList.toggle('hidden', isDemo() || !isAdmin());
     if (isDemo()) {
       $('demo-member-btn').classList.toggle('active', !state.demoAdmin);
@@ -1710,6 +1740,7 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
 
   async function adminRemoveSignup(date, role, name) {
     if (!isAdmin()) return toast('Only admin can remove someone else’s sign-up');
+    if (!canManageSignups()) return toast('Turn on Edit sign-ups to remove someone');
     if (!date || !role || !name) return;
     if (!confirm('Remove ' + name + ' from ' + role + ' on ' + formatLong(date) + '?')) return;
     const snapshot = JSON.stringify(state.data);
@@ -2152,7 +2183,32 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
     $('live-banner').classList.toggle('hidden', isDemo() || !isAdmin());
     $('lock-btn').classList.toggle('hidden', isDemo());
     setSync(isDemo() ? 'demo' : 'saved', isDemo() ? 'Demo' : 'Live');
+    syncAdminEditBar();
     render();
+  }
+
+  function syncAdminEditBar() {
+    const bar = $('admin-edit-bar');
+    const toggle = $('admin-edit-toggle');
+    const hint = $('admin-edit-hint');
+    if (!bar || !toggle || !hint) return;
+    const show = isAdmin();
+    bar.classList.toggle('hidden', !show);
+    if (!show) return;
+    const on = !!state.editSignups;
+    bar.classList.toggle('is-on', on);
+    toggle.setAttribute('aria-checked', on ? 'true' : 'false');
+    hint.textContent = on
+      ? 'On · Remove buttons are showing'
+      : 'Off · list stays clean';
+  }
+
+  function setEditSignups(on) {
+    state.editSignups = !!on;
+    try { localStorage.setItem(STORE.editSignups, state.editSignups ? '1' : '0'); } catch (e) {}
+    syncAdminEditBar();
+    render();
+    refreshDetailIfOpen();
   }
 
   async function boot() {
@@ -2228,6 +2284,15 @@ textarea.input{min-height:150px;resize:vertical;line-height:1.45}
   };
   $('setup-btn').onclick = openSetup;
   $('setup-btn-live').onclick = openSetup;
+  $('admin-edit-bar').onclick = () => {
+    if (!isAdmin()) return;
+    setEditSignups(!state.editSignups);
+  };
+  $('admin-edit-toggle').onclick = (e) => {
+    e.stopPropagation();
+    if (!isAdmin()) return;
+    setEditSignups(!state.editSignups);
+  };
   $('demo-member-btn').onclick = () => {
     state.demoAdmin = false;
     localStorage.setItem(STORE.demoAdmin, '0');
